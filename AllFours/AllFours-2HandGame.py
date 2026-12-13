@@ -415,41 +415,66 @@ def get_highest_Trump_card_played():
 
 def dealer_chooses_card():
 
-    # Determine if dealer has a card in the same suit that Player 1 played.
+    # Determine's which card the dealer will play:
 
-    # Get which suit was played by Player 1:
-    suit_to_find = board_hand[0].card_suit
+    if board_hand[0] is not None:
 
-    # Create a list of indexes for computer hand with  cards in same suit played by Player 1:
-    list_of_indexes = []
-    for cardindex in range (0,6):
-        if computer_hand[cardindex] != None and computer_hand[cardindex].card_suit == suit_to_find:
-            list_of_indexes.append (cardindex)
+        # Get which suit was played by Player 1:
+        suit_to_find = board_hand[0].card_suit
 
-    # Determine card to playL:
-    if len(list_of_indexes)  > 0:
+        # Create a list of indexes for computer hand with  cards in same suit played by Player 1:
+        list_of_indexes = []
+        for cardindex in range (0,6):
+            if computer_hand[cardindex] != None and computer_hand[cardindex].card_suit == suit_to_find:
+                list_of_indexes.append (cardindex)
 
-        # If computer hand has card with the same suit Player 1 played, choose one of those cards:
-        random_card_index = list_of_indexes[0]
+        # Determine card to play:
+        if len(list_of_indexes) > 0:
 
-    else:
-        # Computer hand does not have any cards in the same suit Player I played, so randomly choose any of the cards:
-        random_card_index = random.randint(0,5)
+            # If computer hand has card with the same suit Player 1 played, choose one of those cards:
+            random_card_index = list_of_indexes[0]
 
-        # Keep getting random cards from Computer hand until you get a valid one:
-        while computer_hand[random_card_index] == None:
+        else:
+            # Computer hand does not have any cards in the same suit Player 1 played, so randomly choose any of the cards:
             random_card_index = random.randint(0,5)
 
-    # Replace the dealer card with NULL:
-    card_to_return = computer_hand[random_card_index]
+            # Keep getting random cards from Computer hand until you get a valid one:
+            while computer_hand[random_card_index] == None:
+                random_card_index = random.randint(0,5)
 
-    #print ("dealer chooses card - card value...")
-    #print(computer_hand[random_card_index].card_value)
+        # This is the card to return:
+        card_to_return = computer_hand[random_card_index]
 
-    #print ("dealer chooses card - board position...")
-    #print(computer_hand[random_card_index].board_location)
+        #print ("dealer chooses card - card value...")
+        #print(computer_hand[random_card_index].card_value)
 
-    computer_hand[random_card_index] = None 
+        #print ("dealer chooses card - board position...")
+        #print(computer_hand[random_card_index].board_location)
+
+        # Remove the randomly picked card from the computer hand, so it cannot be played again:
+        computer_hand[random_card_index] = None 
+
+    elif board_hand[0] is None:
+
+        # If Player 1 has not played a card yet, then randomly choose any of the cards in the computer hand:
+        
+        # Create a list of indexes for computer hand:
+        list_of_indexes = []
+        for cardindex in range (0,6):
+            if computer_hand[cardindex] != None:
+                list_of_indexes.append (cardindex)
+
+        # Determine card to play:
+        if len(list_of_indexes) > 0:
+
+            # If computer hand has card with the same suit Player 1 played, choose one of those cards:
+            random_card_index = list_of_indexes[0]
+
+        # This is the card to return:
+        card_to_return = computer_hand[random_card_index]
+
+        # Remove the randomly picked card from the computer hand, so it cannot be played again:
+        computer_hand[random_card_index] = None 
 
     return card_to_return
 
@@ -462,6 +487,10 @@ def clear_board_for_next_round():
     # Get image for blank card:
     my_image = resize_card_image("blank_card")
 
+    # Replace board cards with NULL:
+    board_hand[0] = None
+    board_hand[1] = None
+    
     # Replace both cards on the board with a blank card:
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image 
@@ -711,7 +740,7 @@ def player_frame_card_0_click (event):
     print("Determining winner of this hand...")
     print (determine_winner_of_this_hand())
 
-    # Update the round summary with the results:
+    # Update the round summary with the results of this hand:
     update_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
@@ -725,8 +754,18 @@ def player_frame_card_0_click (event):
         # It is the computer's turn to play:
         play_turn ('COMPUTER') 
 
-    # After that, it will be Player 1's turn to play a card:
-    play_turn ('PLAYER1') 
+        # After that, it will be Player 1's turn to play a card:
+        play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        play_turn ('PLAYER1') 
 
 ###########################################################################################
 
