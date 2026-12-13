@@ -54,7 +54,7 @@ deck_of_cards = []
 used_deck_of_cards = []
 player_1_hand = []
 computer_hand = []
-board_hand = ["placeholder1", "placeholder2"]
+board_hand = [None, None]
 trump_card = []
 
 ###########################################################################################
@@ -546,7 +546,7 @@ def play_turn (player_or_computer):
     elif player_or_computer.upper() == 'COMPUTER':
         
         # If Computer's turn to play, disable Player 1's ability to click cards:
-        print ("Disabling Player 1...")
+        print ("Disabling Player 1, so computer can play...")
         enable_or_disable_player_1 ('DISABLE')
 
         # Now is the computer's turn to play a card, so move the card from the computer hand to the board:
@@ -661,9 +661,22 @@ def is_current_hand_over():
 
 ###########################################################################################
 
+def show_board_hand():
+
+    print ("\n Board hand....")
+
+    if board_hand[0] is not None:
+        print (board_hand[0].card_name)
+    if board_hand[1] is not None:
+        print (board_hand[1].card_name)        
+
+###########################################################################################
+
 def player_frame_card_0_click (event):
 
     print("Frame 0 was clicked")
+
+    show_board_hand()
 
     global current_round_high_card_value
     global current_round_high_card_name
@@ -730,8 +743,10 @@ def player_frame_card_0_click (event):
     player_frame_card_0_label.configure(image=my_image)
     player_frame_card_0_label.image = my_image 
 
+    show_board_hand()
+
     # Determine if the current hand is over: 
-    if not is_current_hand_over():
+    if board_hand[1] is None:
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -767,11 +782,15 @@ def player_frame_card_0_click (event):
 
         play_turn ('PLAYER1') 
 
+    print ("Exitings player_frame_card_0_click")
+
 ###########################################################################################
 
 def player_frame_card_1_click (event):
 
     print("Frame 1 was clicked")
+
+    show_board_hand()
 
     global current_round_high_card_value
     global current_round_high_card_name
@@ -837,8 +856,8 @@ def player_frame_card_1_click (event):
     player_frame_card_1_label.image = my_image 
 
     # Determine if the current hand is over: 
-    if not is_current_hand_over():
-        
+    if board_hand[1] is None:
+
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
 
@@ -860,14 +879,28 @@ def player_frame_card_1_click (event):
         # It is the computer's turn to play:
         play_turn ('COMPUTER') 
 
-    # After that, it will be Player 1's turn to play a card:
-    play_turn ('PLAYER1') 
+        # After that, it will be Player 1's turn to play a card:
+        play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_1_click")
     
 ###########################################################################################
 
 def player_frame_card_2_click (event):
 
     print("Frame 2 was clicked")
+
+    show_board_hand()
 
     global current_round_high_card_value
     global current_round_high_card_name
@@ -932,7 +965,7 @@ def player_frame_card_2_click (event):
     player_frame_card_2_label.image = my_image 
 
     # Determine if the current hand is over: 
-    if not is_current_hand_over():
+    if board_hand[1] is None:
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -955,14 +988,28 @@ def player_frame_card_2_click (event):
         # It is the computer's turn to play:
         play_turn ('COMPUTER') 
 
-    # After that, it will be Player 1's turn to play a card:
-    play_turn ('PLAYER1') 
+        # After that, it will be Player 1's turn to play a card:
+        play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_2_click")
 
 ###########################################################################################
 
 def player_frame_card_3_click (event):
     
     print("Frame was 3 clicked")
+
+    show_board_hand()
 
     global current_round_high_card_value
     global current_round_high_card_name
@@ -1027,7 +1074,7 @@ def player_frame_card_3_click (event):
     player_frame_card_3_label.image = my_image 
 
     # Determine if the current hand is over: 
-    if not is_current_hand_over():
+    if board_hand[1] is None:
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -1050,14 +1097,28 @@ def player_frame_card_3_click (event):
         # It is the computer's turn to play:
         play_turn ('COMPUTER') 
 
-    # After that, it will be Player 1's turn to play a card:
-    play_turn ('PLAYER1') 
+        # After that, it will be Player 1's turn to play a card:
+        play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_3_click")
 
 ###########################################################################################
 
 def player_frame_card_4_click (event):
 
     print("Frame was 4 clicked")
+
+    show_board_hand()
 
     global current_round_high_card_value
     global current_round_high_card_name
@@ -1122,7 +1183,7 @@ def player_frame_card_4_click (event):
     player_frame_card_4_label.image = my_image 
 
     # Determine if the current hand is over: 
-    if not is_current_hand_over():
+    if board_hand[1] is None:
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -1145,20 +1206,28 @@ def player_frame_card_4_click (event):
         # It is the computer's turn to play:
         play_turn ('COMPUTER') 
 
-    # After that, it will be Player 1's turn to play a card:
-    play_turn ('PLAYER1') 
+        # After that, it will be Player 1's turn to play a card:
+        play_turn ('PLAYER1') 
 
-    # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-    messagebox.showinfo("Player 1 won this hand", "Player 1 won this hand, so Player 1 will play first in the next hand.")
+    elif determine_winner_of_this_hand() == 'PLAYER1':
 
-    # Clear the board for the next round of play:
-    clear_board_for_next_round()
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_4_click")
 
 ###########################################################################################
 
 def player_frame_card_5_click (event):
 
     print("Frame 5 was clicked")
+
+    show_board_hand()
 
     global current_round_high_card_value
     global current_round_high_card_name
@@ -1223,7 +1292,7 @@ def player_frame_card_5_click (event):
     player_frame_card_5_label.image = my_image 
 
     # Determine if the current hand is over: 
-    if not is_current_hand_over():
+    if board_hand[1] is None:
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -1246,8 +1315,20 @@ def player_frame_card_5_click (event):
         # It is the computer's turn to play:
         play_turn ('COMPUTER') 
 
-    # After that, it will be Player 1's turn to play a card:
-    play_turn ('PLAYER1') 
+        # After that, it will be Player 1's turn to play a card:
+        play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_5_click")
 
 ###########################################################################################
 
