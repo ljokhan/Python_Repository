@@ -457,7 +457,16 @@ def dealer_chooses_card():
 
 def clear_board_for_next_round():
 
-    pass
+    # This function clears the board for the next round of play. It replaces the cards on the board with blank cards.
+    
+    # Get image for blank card:
+    my_image = resize_card_image("blank_card")
+
+    # Replace both cards on the board with a blank card:
+    round_frame_card_0_label.configure(image=my_image)
+    round_frame_card_0_label.image = my_image 
+    round_frame_card_1_label.configure(image=my_image)
+    round_frame_card_1_label.image = my_image 
 
 ###########################################################################################
 
@@ -613,6 +622,16 @@ def play_turn (player_or_computer):
 
 ###########################################################################################
 
+def is_current_hand_over():
+
+    # This function determines if the current hand is over. A hand is over when both players have played a card.
+    if board_hand[0] is None and board_hand[1] is None:
+        return True
+    else:
+        return False
+
+###########################################################################################
+
 def player_frame_card_0_click (event):
 
     print("Frame 0 was clicked")
@@ -682,14 +701,32 @@ def player_frame_card_0_click (event):
     player_frame_card_0_label.configure(image=my_image)
     player_frame_card_0_label.image = my_image 
 
-    # It is the computer's turn to play:
-    play_turn ('COMPUTER')
+    # Determine if the current hand is over: 
+    if not is_current_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
 
     # Determine who won this hand:
-    determine_winner_of_this_hand()
+    print("Determining winner of this hand...")
+    print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
     update_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER') 
+
+    # After that, it will be Player 1's turn to play a card:
+    play_turn ('PLAYER1') 
 
 ###########################################################################################
 
@@ -760,10 +797,32 @@ def player_frame_card_1_click (event):
     player_frame_card_1_label.configure(image=my_image)
     player_frame_card_1_label.image = my_image 
 
-    determine_winner_of_this_hand()
+    # Determine if the current hand is over: 
+    if not is_current_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
 
-    # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-    play_turn ('COMPUTER')
+    # Determine who won this hand:
+    print("Determining winner of this hand...")
+    print (determine_winner_of_this_hand())
+
+    # Update the round summary with the results:
+    update_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER') 
+
+    # After that, it will be Player 1's turn to play a card:
+    play_turn ('PLAYER1') 
     
 ###########################################################################################
 
@@ -833,10 +892,32 @@ def player_frame_card_2_click (event):
     player_frame_card_2_label.configure(image=my_image)
     player_frame_card_2_label.image = my_image 
 
-    determine_winner_of_this_hand()
+    # Determine if the current hand is over: 
+    if not is_current_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
 
-    # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-    play_turn ('COMPUTER')
+    # Determine who won this hand:
+    print("Determining winner of this hand...")
+    print (determine_winner_of_this_hand())
+
+    # Update the round summary with the results:
+    update_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER') 
+
+    # After that, it will be Player 1's turn to play a card:
+    play_turn ('PLAYER1') 
 
 ###########################################################################################
 
@@ -906,10 +987,32 @@ def player_frame_card_3_click (event):
     player_frame_card_3_label.configure(image=my_image)
     player_frame_card_3_label.image = my_image 
 
-    determine_winner_of_this_hand()    
+    # Determine if the current hand is over: 
+    if not is_current_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
 
-    # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-    play_turn ('COMPUTER')
+    # Determine who won this hand:
+    print("Determining winner of this hand...")
+    print (determine_winner_of_this_hand())
+
+    # Update the round summary with the results:
+    update_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER') 
+
+    # After that, it will be Player 1's turn to play a card:
+    play_turn ('PLAYER1') 
 
 ###########################################################################################
 
@@ -979,13 +1082,38 @@ def player_frame_card_4_click (event):
     player_frame_card_4_label.configure(image=my_image)
     player_frame_card_4_label.image = my_image 
 
-    determine_winner_of_this_hand()    
+    # Determine if the current hand is over: 
+    if not is_current_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
 
-    # Determine if this round is over:
-    is_this_round_over()
+    # Determine who won this hand:
+    print("Determining winner of this hand...")
+    print (determine_winner_of_this_hand())
+
+    # Update the round summary with the results:
+    update_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER') 
+
+    # After that, it will be Player 1's turn to play a card:
+    play_turn ('PLAYER1') 
 
     # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-    play_turn ('COMPUTER')
+    messagebox.showinfo("Player 1 won this hand", "Player 1 won this hand, so Player 1 will play first in the next hand.")
+
+    # Clear the board for the next round of play:
+    clear_board_for_next_round()
 
 ###########################################################################################
 
@@ -1055,10 +1183,32 @@ def player_frame_card_5_click (event):
     player_frame_card_5_label.configure(image=my_image)
     player_frame_card_5_label.image = my_image 
 
-    determine_winner_of_this_hand()     
+    # Determine if the current hand is over: 
+    if not is_current_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
 
-    # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-    play_turn ('COMPUTER')
+    # Determine who won this hand:
+    print("Determining winner of this hand...")
+    print (determine_winner_of_this_hand())
+
+    # Update the round summary with the results:
+    update_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER') 
+
+    # After that, it will be Player 1's turn to play a card:
+    play_turn ('PLAYER1') 
 
 ###########################################################################################
 
