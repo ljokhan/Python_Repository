@@ -1501,20 +1501,27 @@ def update_round_summary ():
     # Get highest Trump card played this round:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
     if my_highest_Trump_card_played is None:
-        temp2 = '' 
+        my_highest_Trump_card_played_text = '' 
     elif my_highest_Trump_card_played.card_name is None:
-        temp2 = ''
+        my_highest_Trump_card_played_text = ''
     else:
-        temp2 = my_highest_Trump_card_played.card_name
+        my_highest_Trump_card_played_text = my_highest_Trump_card_played.card_name
 
     # Get lowest Trump card played this round:
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+    if my_lowest_Trump_card_played is None:
+        my_lowest_Trump_card_played_text = '' 
+    elif my_lowest_Trump_card_played.card_name is None:
+        my_lowest_Trump_card_played_text = ''
+    else:
+        my_lowest_Trump_card_played_text = my_lowest_Trump_card_played.card_name
+
 
     # Generate summary of points in this round:
     summary = '\n              Current round ' \
                 + ' \n\n  Dealer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
-                + ' \n\n  High card: ' + temp2 \
-                + ' \n\n  Low card: '   \
+                + ' \n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
+                + ' \n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
                 + ' \n\n  Pass jack:  \n\n  Hang jack:'
 
     # Update summary box which list all points this round:
