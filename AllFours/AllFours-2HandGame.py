@@ -564,6 +564,10 @@ def play_turn (player_or_computer):
         round_frame_card_1_label.configure(image=my_image)
         round_frame_card_1_label.image = my_image
 
+        # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+        if board_hand[0] is None:
+            board_hand[1].played_first_this_round = True
+
         # Get highest Trump card played from history of all cards played so far:
         my_highest_Trump_card_played = get_highest_Trump_card_played()
 
@@ -745,8 +749,8 @@ def player_frame_card_0_click (event):
 
     show_board_hand()
 
-    # Determine if the current hand is over: 
-    if board_hand[1] is None:
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -755,7 +759,7 @@ def player_frame_card_0_click (event):
     print("Determining winner of this hand...")
     print (determine_winner_of_this_hand())
 
-    # Update the round summary with the results of this hand:
+    # Update the round summary with the results:
     update_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
@@ -767,10 +771,12 @@ def player_frame_card_0_click (event):
         clear_board_for_next_round()
 
         # It is the computer's turn to play:
-        play_turn ('COMPUTER') 
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
 
         # After that, it will be Player 1's turn to play a card:
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
 
@@ -780,7 +786,9 @@ def player_frame_card_0_click (event):
         # Clear the board for the next round of play:
         clear_board_for_next_round()
 
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
 
     print ("Exitings player_frame_card_0_click")
 
@@ -855,9 +863,9 @@ def player_frame_card_1_click (event):
     player_frame_card_1_label.configure(image=my_image)
     player_frame_card_1_label.image = my_image 
 
-    # Determine if the current hand is over: 
-    if board_hand[1] is None:
-
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
+        
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
 
@@ -877,10 +885,12 @@ def player_frame_card_1_click (event):
         clear_board_for_next_round()
 
         # It is the computer's turn to play:
-        play_turn ('COMPUTER') 
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
 
         # After that, it will be Player 1's turn to play a card:
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
 
@@ -890,7 +900,9 @@ def player_frame_card_1_click (event):
         # Clear the board for the next round of play:
         clear_board_for_next_round()
 
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
 
     print ("Exitings player_frame_card_1_click")
     
@@ -964,8 +976,8 @@ def player_frame_card_2_click (event):
     player_frame_card_2_label.configure(image=my_image)
     player_frame_card_2_label.image = my_image 
 
-    # Determine if the current hand is over: 
-    if board_hand[1] is None:
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -986,10 +998,12 @@ def player_frame_card_2_click (event):
         clear_board_for_next_round()
 
         # It is the computer's turn to play:
-        play_turn ('COMPUTER') 
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
 
         # After that, it will be Player 1's turn to play a card:
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
 
@@ -999,7 +1013,9 @@ def player_frame_card_2_click (event):
         # Clear the board for the next round of play:
         clear_board_for_next_round()
 
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
 
     print ("Exitings player_frame_card_2_click")
 
@@ -1073,8 +1089,8 @@ def player_frame_card_3_click (event):
     player_frame_card_3_label.configure(image=my_image)
     player_frame_card_3_label.image = my_image 
 
-    # Determine if the current hand is over: 
-    if board_hand[1] is None:
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -1095,10 +1111,12 @@ def player_frame_card_3_click (event):
         clear_board_for_next_round()
 
         # It is the computer's turn to play:
-        play_turn ('COMPUTER') 
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
 
         # After that, it will be Player 1's turn to play a card:
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
 
@@ -1108,7 +1126,9 @@ def player_frame_card_3_click (event):
         # Clear the board for the next round of play:
         clear_board_for_next_round()
 
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
 
     print ("Exitings player_frame_card_3_click")
 
@@ -1182,8 +1202,8 @@ def player_frame_card_4_click (event):
     player_frame_card_4_label.configure(image=my_image)
     player_frame_card_4_label.image = my_image 
 
-    # Determine if the current hand is over: 
-    if board_hand[1] is None:
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -1204,10 +1224,12 @@ def player_frame_card_4_click (event):
         clear_board_for_next_round()
 
         # It is the computer's turn to play:
-        play_turn ('COMPUTER') 
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
 
         # After that, it will be Player 1's turn to play a card:
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
 
@@ -1217,7 +1239,9 @@ def player_frame_card_4_click (event):
         # Clear the board for the next round of play:
         clear_board_for_next_round()
 
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
 
     print ("Exitings player_frame_card_4_click")
 
@@ -1291,8 +1315,8 @@ def player_frame_card_5_click (event):
     player_frame_card_5_label.configure(image=my_image)
     player_frame_card_5_label.image = my_image 
 
-    # Determine if the current hand is over: 
-    if board_hand[1] is None:
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
@@ -1313,10 +1337,12 @@ def player_frame_card_5_click (event):
         clear_board_for_next_round()
 
         # It is the computer's turn to play:
-        play_turn ('COMPUTER') 
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
 
         # After that, it will be Player 1's turn to play a card:
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
 
@@ -1326,7 +1352,8 @@ def player_frame_card_5_click (event):
         # Clear the board for the next round of play:
         clear_board_for_next_round()
 
-        play_turn ('PLAYER1') 
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
 
     print ("Exitings player_frame_card_5_click")
 
@@ -1451,11 +1478,13 @@ def determine_winner_of_this_hand ():
 
 ###########################################################################################
 
-def is_this_round_over ():
+def is_this_hand_over ():
 
-    if player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and \
-        player_1_hand [4] is None and player_1_hand [5] is None:
-        messagebox.showinfo ("", "This hand is over")
+    if player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
+        and computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None:
+        return True
+    else:
+        return False  
 
 ###########################################################################################
 
