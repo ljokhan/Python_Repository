@@ -1499,7 +1499,7 @@ def create_new_deck ():
     # Create class to store each playing card:
     class class_playing_card:
         def __init__(self, card_name, card_value, card_suit, card_image_path, board_location, highest_Trump_card_played, highest_Trump_card_played_by, 
-                     lowest_Trump_card_played, lowest_Trump_card_played_by):
+                     lowest_Trump_card_played, lowest_Trump_card_played_by, played_first_this_round):
             self.card_name = card_name
             self.card_value = card_value
             self.card_suit = card_suit
@@ -1509,6 +1509,7 @@ def create_new_deck ():
             self.highest_Trump_card_played_by = highest_Trump_card_played_by
             self.lowest_Trump_card_played = lowest_Trump_card_played
             self.lowest_Trump_card_played_by = lowest_Trump_card_played_by
+            self.played_first_this_round = played_first_this_round
     
     # Create suits and individual cards:
     suits = ["Hearts","Diamonds","Clubs","Spades"]
@@ -1530,7 +1531,7 @@ def create_new_deck ():
             #deck_of_cards.append(tempcard)
 
             # Generate one instance of the playing card class:
-            one_card = class_playing_card (tempcard, one_card_value, one_suit, "./AllFours/PlayingCardImages/" + tempcard + ".png", None, None, None, None, None)
+            one_card = class_playing_card (tempcard, one_card_value, one_suit, "./AllFours/PlayingCardImages/" + tempcard + ".png", None, None, None, None, None, None)
 
             # Append playing card to list:
             deck_of_cards.append(one_card)
