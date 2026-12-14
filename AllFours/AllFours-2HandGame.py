@@ -567,6 +567,8 @@ def play_turn (player_or_computer):
         # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
         if board_hand[0] is None:
             board_hand[1].played_first_this_round = True
+        else:
+            board_hand[1].played_first_this_round = False 
 
         # Get highest Trump card played from history of all cards played so far:
         my_highest_Trump_card_played = get_highest_Trump_card_played()
@@ -695,6 +697,12 @@ def player_frame_card_0_click (event):
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image 
 
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
     # Get highest Trump card played from history of all cards played:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
 
@@ -813,6 +821,12 @@ def player_frame_card_1_click (event):
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image
 
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
     # Get highest Trump card played from history of all cards played:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
 
@@ -927,6 +941,12 @@ def player_frame_card_2_click (event):
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image
 
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
     # Get highest Trump card played from history of all cards played:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
 
@@ -1039,6 +1059,12 @@ def player_frame_card_3_click (event):
     my_image = resize_card_image(board_hand[0].card_name)
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image
+
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
 
     # Get highest Trump card played from history of all cards played:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
@@ -1153,6 +1179,12 @@ def player_frame_card_4_click (event):
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image
 
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
     # Get highest Trump card played from history of all cards played:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
 
@@ -1265,6 +1297,12 @@ def player_frame_card_5_click (event):
     my_image = resize_card_image(board_hand[0].card_name)
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image
+
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
 
     # Get highest Trump card played from history of all cards played:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
@@ -1415,6 +1453,8 @@ def determine_winner_of_this_hand ():
     global points_this_round_computer
 
     winner = "* ERROR - NO WINNER CALCULATED*"
+
+    print "Displaying who played first..."
 
     # Determine if player or dealer wins this round:
     if (board_hand[0].card_suit == trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit):
