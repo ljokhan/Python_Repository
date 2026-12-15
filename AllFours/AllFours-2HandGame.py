@@ -767,12 +767,13 @@ def player_frame_card_0_click (event):
     ####print("Determining winner of this hand...")
     ####print (determine_winner_of_this_hand())
 
-    # Update the round summary with the results:
-    refresh_round_summary()
-
-
     # Determine who won this hand:
     if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
@@ -789,6 +790,11 @@ def player_frame_card_0_click (event):
             play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
@@ -890,9 +896,14 @@ def player_frame_card_1_click (event):
     #print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    refresh_round_summary()
+    #refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
@@ -909,6 +920,11 @@ def player_frame_card_1_click (event):
             play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
@@ -1009,9 +1025,14 @@ def player_frame_card_2_click (event):
     #print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    refresh_round_summary()
+    #refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
@@ -1028,6 +1049,11 @@ def player_frame_card_2_click (event):
             play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
@@ -1128,9 +1154,14 @@ def player_frame_card_3_click (event):
     #print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    refresh_round_summary()
+    #refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
@@ -1147,6 +1178,11 @@ def player_frame_card_3_click (event):
             play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
@@ -1251,6 +1287,11 @@ def player_frame_card_4_click (event):
 
     if determine_winner_of_this_hand() == 'COMPUTER':
 
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
         
@@ -1266,6 +1307,11 @@ def player_frame_card_4_click (event):
             play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
@@ -1370,6 +1416,11 @@ def player_frame_card_5_click (event):
 
     if determine_winner_of_this_hand() == 'COMPUTER':
 
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+    
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
         
@@ -1385,6 +1436,11 @@ def player_frame_card_5_click (event):
             play_turn ('PLAYER1') 
 
     elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
@@ -1449,6 +1505,36 @@ def calculate_points_per_hand ():
 
 ###########################################################################################
 
+def calculate_points_this_round (winner):
+
+    global points_this_round_player
+    global points_this_round_computer  
+
+    # Calculate points for this hand:
+    points_this_hand = calculate_points_per_hand()
+
+    # Update cumulative point counters for this round:
+    if winner == 'PLAYER1':
+        points_this_round_player += points_this_hand
+    elif winner == 'COMPUTER':
+        points_this_round_computer += points_this_hand
+
+    print (f"Total points this hand...{points_this_hand}")
+    print (f"Total points player...{points_this_round_player}")
+    print (f"Total points computer...{points_this_round_computer}")
+
+    # Display message showing who won and how many points were won this hand:
+    if points_this_hand == 0:
+        winner_of_current_hand_label.configure(text=winner.title() + " wins!")
+    elif points_this_hand == 1:
+        winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " point!")
+    elif points_this_hand > 1:
+            winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " points!")
+
+
+
+###########################################################################################
+
 def determine_winner_of_this_hand ():
 
     global points_this_round_player
@@ -1506,26 +1592,6 @@ def determine_winner_of_this_hand ():
         winner = 'COMPUTER'  
 
     
-    # Calculate points for this hand:
-    points_this_hand = calculate_points_per_hand()
-
-    # Update cumulative point counters for this round:
-    if winner == 'PLAYER1':
-        points_this_round_player += points_this_hand
-    elif winner == 'COMPUTER':
-        points_this_round_computer += points_this_hand
-
-    print (f"Total points this hand...{points_this_hand}")
-    print (f"Total points player...{points_this_round_player}")
-    print (f"Total points computer...{points_this_round_computer}")
-
-    # Display message showing who won and how many points were won this hand:
-    if points_this_hand == 0:
-        winner_of_current_hand_label.configure(text=winner.title() + " wins!")
-    elif points_this_hand == 1:
-        winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " point!")
-    elif points_this_hand > 1:
-            winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " points!")
 
     return winner
 
@@ -1693,6 +1759,7 @@ def kick_trump_card (player_or_computer):
 ###########################################################################################
 
 def put_cards_in_frames ():
+    
 ###########################################################################################
 
 
