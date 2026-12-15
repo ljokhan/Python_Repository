@@ -1399,7 +1399,7 @@ def player_frame_card_5_click (event):
 
 def calculate_points_per_card (one_card):
 
-    #points_per_card = 0
+    points_per_card = 0
 
     if one_card.card_value < 10:
 
@@ -1454,7 +1454,11 @@ def determine_winner_of_this_hand ():
 
     winner = "* ERROR - NO WINNER CALCULATED*"
 
-    print "Displaying who played first..."
+    #if board_hand[0].played_first_this_round is not None and board_hand[0].played_first_this_round:
+    #    messagebox.showinfo ("Player played first this round")
+
+    #if board_hand[1].played_first_this_round is not None and board_hand[1].played_first_this_round:
+    #    messagebox.showinfo ("Computer played first this round")
 
     # Determine if player or dealer wins this round:
     if (board_hand[0].card_suit == trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit):
@@ -1467,36 +1471,39 @@ def determine_winner_of_this_hand ():
         # Dealer has trump card. Player does not have trump. Dealer wins:
         winner = 'COMPUTER'
     
-    elif (board_hand[0].card_suit == trump_card[0].card_suit) and (board_hand[1].card_suit == trump_card[0].card_suit) and \
-            (board_hand[0].card_value > board_hand[1].card_value)   :
+    elif (board_hand[0].card_suit == trump_card[0].card_suit) and (board_hand[1].card_suit == trump_card[0].card_suit) and (board_hand[0].card_value > board_hand[1].card_value)   :
 
-        # Both have trump cards. Player  card is higher. Player wins:
+        # Both have trump cards. Player card is higher. Player wins:
         winner = 'PLAYER1'
 
-    elif (board_hand[0].card_suit == trump_card[0].card_suit) and (board_hand[1].card_suit == trump_card[0].card_suit) and \
-            (board_hand[0].card_value < board_hand[1].card_value)   :
+    elif (board_hand[0].card_suit == trump_card[0].card_suit) and (board_hand[1].card_suit == trump_card[0].card_suit) and (board_hand[0].card_value < board_hand[1].card_value)   :
 
         # Both have trump cards. Dealer card is higher. Dealer wins:
         winner = 'COMPUTER'
 
-    elif (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and \
-            (board_hand[0].card_suit == board_hand[1].card_suit) and (board_hand[0].card_value > board_hand[1].card_value)  :
+
+    elif (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and (board_hand[0].card_suit == board_hand[1].card_suit) and (board_hand[0].card_value > board_hand[1].card_value)  :
 
         # Neither have trump cards. Both have same suit. Player card is higher. Player wins:
         winner = 'PLAYER1'        
 
-    elif (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and \
-            (board_hand[0].card_suit == board_hand[1].card_suit) and (board_hand[0].card_value < board_hand[1].card_value)  :
+    elif (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and (board_hand[0].card_suit == board_hand[1].card_suit) and (board_hand[0].card_value < board_hand[1].card_value)  :
 
         # Neither have trump cards. Both have same suit. Dealer card is higher. Dealer wins:
         winner = 'COMPUTER'  
 
-    elif (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and \
-            (board_hand[0].card_suit != board_hand[1].card_suit) :
+
+    elif board_hand[0].played_first_this_round and (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and (board_hand[0].card_suit != board_hand[1].card_suit) :
 
         # Neither have trump cards. Both have different suits. Player played 1st, so his card makes him the winner:
         winner = 'PLAYER1'  
 
+    elif board_hand[1].played_first_this_round and (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and (board_hand[0].card_suit != board_hand[1].card_suit) :
+
+        # Neither have trump cards. Both have different suits. Compu534 played 1st, so his card makes him the winner:
+        winner = 'COMPUTER'  
+
+    
     # Calculate points for this hand:
     points_this_hand = calculate_points_per_hand()
 
@@ -1505,6 +1512,10 @@ def determine_winner_of_this_hand ():
         points_this_round_player += points_this_hand
     elif winner == 'COMPUTER':
         points_this_round_computer += points_this_hand
+
+    print (f"Total points this hand...{points_this_hand}")
+    print (f"Total points player...{points_this_round_player}")
+    print (f"Total points computer...{points_this_round_computer}")
 
     # Display message showing who won and how many points were won this hand:
     if points_this_hand == 0:
