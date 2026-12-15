@@ -768,7 +768,7 @@ def player_frame_card_0_click (event):
     print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    update_round_summary()
+    refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
 
@@ -888,7 +888,7 @@ def player_frame_card_1_click (event):
     print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    update_round_summary()
+    refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
 
@@ -1007,7 +1007,7 @@ def player_frame_card_2_click (event):
     print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    update_round_summary()
+    refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
 
@@ -1126,7 +1126,7 @@ def player_frame_card_3_click (event):
     print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    update_round_summary()
+    refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
 
@@ -1245,7 +1245,7 @@ def player_frame_card_4_click (event):
     print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    update_round_summary()
+    refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
 
@@ -1364,7 +1364,7 @@ def player_frame_card_5_click (event):
     print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
-    update_round_summary()
+    refresh_round_summary()
 
     if determine_winner_of_this_hand() == 'COMPUTER':
 
@@ -1539,7 +1539,7 @@ def is_this_hand_over ():
 
 ###########################################################################################
 
-def update_round_summary ():
+def refresh_round_summary ():
 
     global points_this_round_computer
     global points_this_round_player
@@ -1566,7 +1566,6 @@ def update_round_summary ():
         my_lowest_Trump_card_played_text = ''
     else:
         my_lowest_Trump_card_played_text = my_lowest_Trump_card_played.card_name
-
 
     # Generate summary of points in this round:
     summary = '\n              Current round ' \
@@ -1687,7 +1686,7 @@ def kick_trump_card (player_or_computer):
             messagebox.showinfo ("","Computer kicked a 6 for 2 points")     
 
     # Update the round summary with any points earned for kicking the trump card:
-    update_round_summary()
+    refresh_round_summary()
 
 ###########################################################################################
 
