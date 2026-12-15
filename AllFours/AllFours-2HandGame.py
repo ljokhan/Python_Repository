@@ -350,7 +350,7 @@ def create_frames_and_buttons ():
     trump_label.image = my_image 
 
     # Create button to shuffle the deck:
-    shuffle_button = Button(frame_right_sidebar, text="Shuffle and Deal", command=start_new_game)
+    shuffle_button = Button(frame_right_sidebar, text="Start a New Game", command=start_new_game)
     shuffle_button.grid(row=1, column=0, padx=5, pady=5)
 
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
@@ -1745,13 +1745,21 @@ def kick_trump_card (player_or_computer):
         # Assign points for kicking any Ace, any Jack:
         if trump_card[0].card_value == 14:
             points_this_round_computer += 1
-            messagebox.showinfo ("","Computer kicked an Ace for 1 point")
+            #messagebox.showinfo ("","Computer kicked an Ace for 1 point")
+            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 1 point. \n\n{trump_card[0].card_suit} is Trump!")
+
         elif trump_card[0].card_value == 11:
             points_this_round_computer += 3
-            messagebox.showinfo ("","Computer kicked a Jack for 3 points")
+            #messagebox.showinfo ("","Computer kicked a Jack for 3 points")
+            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 3 points. \n\n{trump_card[0].card_suit} is Trump!")
+
         elif trump_card[0].card_value == 6:
             points_this_round_computer += 2
-            messagebox.showinfo ("","Computer kicked a 6 for 2 points")     
+            #messagebox.showinfo ("","Computer kicked a 6 for 2 points")
+            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 points. \n\n{trump_card[0].card_suit} is Trump!")
+        else: 
+            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")}. \n\n{trump_card[0].card_suit} is Trump!")
+
 
     # Update the round summary with any points earned for kicking the trump card:
     refresh_round_summary()
@@ -1905,7 +1913,7 @@ def start_new_game ():
     deal_cards()
 
     # Allow user to kick the Trump card:
-    messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
+    # messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
 
     # During the 1st turn, the computer is the dealer and gets to kick the trump card:
     kick_trump_card('COMPUTER')
