@@ -763,13 +763,15 @@ def player_frame_card_0_click (event):
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
 
-    # Determine who won this hand:
-    print("Determining winner of this hand...")
-    print (determine_winner_of_this_hand())
+    
+    ####print("Determining winner of this hand...")
+    ####print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
     refresh_round_summary()
 
+
+    # Determine who won this hand:
     if determine_winner_of_this_hand() == 'COMPUTER':
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
@@ -884,8 +886,8 @@ def player_frame_card_1_click (event):
         play_turn ('COMPUTER')
 
     # Determine who won this hand:
-    print("Determining winner of this hand...")
-    print (determine_winner_of_this_hand())
+    #print("Determining winner of this hand...")
+    #print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
     refresh_round_summary()
@@ -1003,8 +1005,8 @@ def player_frame_card_2_click (event):
         play_turn ('COMPUTER')
 
     # Determine who won this hand:
-    print("Determining winner of this hand...")
-    print (determine_winner_of_this_hand())
+    #print("Determining winner of this hand...")
+    #print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
     refresh_round_summary()
@@ -1122,8 +1124,8 @@ def player_frame_card_3_click (event):
         play_turn ('COMPUTER')
 
     # Determine who won this hand:
-    print("Determining winner of this hand...")
-    print (determine_winner_of_this_hand())
+    #print("Determining winner of this hand...")
+    #print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
     refresh_round_summary()
@@ -1241,8 +1243,8 @@ def player_frame_card_4_click (event):
         play_turn ('COMPUTER')
 
     # Determine who won this hand:
-    print("Determining winner of this hand...")
-    print (determine_winner_of_this_hand())
+    #print("Determining winner of this hand...")
+    #print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
     refresh_round_summary()
@@ -1360,8 +1362,8 @@ def player_frame_card_5_click (event):
         play_turn ('COMPUTER')
 
     # Determine who won this hand:
-    print("Determining winner of this hand...")
-    print (determine_winner_of_this_hand())
+    #print("Determining winner of this hand...")
+    #print (determine_winner_of_this_hand())
 
     # Update the round summary with the results:
     refresh_round_summary()
