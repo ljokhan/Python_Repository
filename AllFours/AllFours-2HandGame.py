@@ -1531,8 +1531,6 @@ def calculate_points_this_round (winner):
     elif points_this_hand > 1:
             winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " points!")
 
-
-
 ###########################################################################################
 
 def determine_winner_of_this_hand ():
@@ -1768,9 +1766,6 @@ def kick_trump_card (player_or_computer):
 
 def put_cards_in_frames ():
     
-###########################################################################################
-
-
     #######################################################################################
     # Trump card section:
     #######################################################################################
@@ -1784,6 +1779,7 @@ def put_cards_in_frames ():
     # Dealer card section
     #######################################################################################
     my_image = resize_card_image(computer_hand[0].card_name)
+    my_image = resize_card_image("back_of_playing_card")
     dealer_frame_card_0_label.configure(image=my_image)
     dealer_frame_card_0_label.image = my_image 
 
@@ -1791,6 +1787,7 @@ def put_cards_in_frames ():
     computer_hand[0].card_location = 'D0'
 
     my_image = resize_card_image(computer_hand[1].card_name)
+    my_image = resize_card_image("back_of_playing_card")
     dealer_frame_card_1_label.configure(image=my_image)
     dealer_frame_card_1_label.image = my_image  
 
@@ -1798,6 +1795,7 @@ def put_cards_in_frames ():
     computer_hand[0].card_location = 'D1'
 
     my_image = resize_card_image(computer_hand[2].card_name)
+    my_image = resize_card_image("back_of_playing_card")
     dealer_frame_card_2_label.configure(image=my_image)
     dealer_frame_card_2_label.image = my_image 
 
@@ -1805,6 +1803,7 @@ def put_cards_in_frames ():
     computer_hand[0].card_location = 'D2'
 
     my_image = resize_card_image(computer_hand[3].card_name)
+    my_image = resize_card_image("back_of_playing_card")
     dealer_frame_card_3_label.configure(image=my_image)
     dealer_frame_card_3_label.image = my_image 
 
@@ -1812,6 +1811,7 @@ def put_cards_in_frames ():
     computer_hand[0].card_location = 'D3'
 
     my_image = resize_card_image(computer_hand[4].card_name)
+    my_image = resize_card_image("back_of_playing_card")
     dealer_frame_card_4_label.configure(image=my_image)
     dealer_frame_card_4_label.image = my_image 
 
@@ -1819,6 +1819,7 @@ def put_cards_in_frames ():
     computer_hand[0].card_location = 'D4'    
 
     my_image = resize_card_image(computer_hand[5].card_name)
+    my_image = resize_card_image("back_of_playing_card")
     dealer_frame_card_5_label.configure(image=my_image)
     dealer_frame_card_5_label.image = my_image      
 
@@ -1896,8 +1897,21 @@ def resize_card_image (card):
 
 ###########################################################################################
 
+def custom_message_box():
+
+    popup = Toplevel (root)
+    popup.title ("")
+    popup.geometry ("400x50")
+
+    popup.transient(root)
+    popup.grab_set()
+
+    entry = Entry (popup)
+    entry.pack(pady=5)
+
+###########################################################################################
+
 def exit_game():
-#########################################################################################
 
     # This will close the game window:
     root.destroy() 
@@ -1917,6 +1931,12 @@ def start_new_game ():
 
     # During the 1st turn, the computer is the dealer and gets to kick the trump card:
     kick_trump_card('COMPUTER')
+
+
+
+    custom_message_box()
+
+
 
     # Place cards in the frames:
     put_cards_in_frames()
