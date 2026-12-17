@@ -800,11 +800,14 @@ def player_frame_card_0_click (event):
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
 
         # Clear the board for the next round of play:
-        clear_board_for_next_round()
+        #clear_board_for_next_round()
 
         if not is_this_hand_over():
+            
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+            
             play_turn ('PLAYER1') 
-
 
     print ("Exitings player_frame_card_0_click")
 
@@ -930,9 +933,13 @@ def player_frame_card_1_click (event):
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
 
         # Clear the board for the next round of play:
-        clear_board_for_next_round()
+        #clear_board_for_next_round()
 
         if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+
             play_turn ('PLAYER1') 
 
 
@@ -1059,11 +1066,14 @@ def player_frame_card_2_click (event):
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
 
         # Clear the board for the next round of play:
-        clear_board_for_next_round()
+        #clear_board_for_next_round()
 
         if not is_this_hand_over():
-            play_turn ('PLAYER1') 
 
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+
+            play_turn ('PLAYER1') 
 
     print ("Exitings player_frame_card_2_click")
 
@@ -1188,11 +1198,13 @@ def player_frame_card_3_click (event):
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
 
         # Clear the board for the next round of play:
-        clear_board_for_next_round()
+        #clear_board_for_next_round()
 
         if not is_this_hand_over():
-            play_turn ('PLAYER1') 
 
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+            play_turn ('PLAYER1') 
 
     print ("Exitings player_frame_card_3_click")
 
@@ -1317,9 +1329,13 @@ def player_frame_card_4_click (event):
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
 
         # Clear the board for the next round of play:
-        clear_board_for_next_round()
+        #clear_board_for_next_round()
 
         if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+
             play_turn ('PLAYER1') 
 
 
@@ -1446,9 +1462,12 @@ def player_frame_card_5_click (event):
         messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
 
         # Clear the board for the next round of play:
-        clear_board_for_next_round()
+        #clear_board_for_next_round()
 
         if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
             play_turn ('PLAYER1') 
 
     print ("Exitings player_frame_card_5_click")
@@ -1711,6 +1730,9 @@ def deal_cards ():
         computer_hand.append (one_card)
         deck_of_cards.remove (one_card)
 
+    # Now sort the cards in each player's hand by card suit and then by card value:
+    player_1_hand.sort(key=lambda x: (x.card_suit, x.card_value))
+    
 ###########################################################################################
 
 def kick_trump_card (player_or_computer):
