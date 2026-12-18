@@ -764,7 +764,6 @@ def player_frame_card_0_click (event):
         
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
-
     
     ####print("Determining winner of this hand...")
     ####print (determine_winner_of_this_hand())
@@ -1561,12 +1560,6 @@ def determine_winner_of_this_hand ():
 
     winner = "* ERROR - NO WINNER CALCULATED*"
 
-    #if board_hand[0].played_first_this_round is not None and board_hand[0].played_first_this_round:
-    #    messagebox.showinfo ("Player played first this round")
-
-    #if board_hand[1].played_first_this_round is not None and board_hand[1].played_first_this_round:
-    #    messagebox.showinfo ("Computer played first this round")
-
     # Determine if player or dealer wins this round:
     if (board_hand[0].card_suit == trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit):
 
@@ -1588,7 +1581,6 @@ def determine_winner_of_this_hand ():
         # Both have trump cards. Dealer card is higher. Dealer wins:
         winner = 'COMPUTER'
 
-
     elif (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and (board_hand[0].card_suit == board_hand[1].card_suit) and (board_hand[0].card_value > board_hand[1].card_value)  :
 
         # Neither have trump cards. Both have same suit. Player card is higher. Player wins:
@@ -1599,7 +1591,6 @@ def determine_winner_of_this_hand ():
         # Neither have trump cards. Both have same suit. Dealer card is higher. Dealer wins:
         winner = 'COMPUTER'  
 
-
     elif board_hand[0].played_first_this_round and (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and (board_hand[0].card_suit != board_hand[1].card_suit) :
 
         # Neither have trump cards. Both have different suits. Player played 1st, so his card makes him the winner:
@@ -1607,10 +1598,8 @@ def determine_winner_of_this_hand ():
 
     elif board_hand[1].played_first_this_round and (board_hand[0].card_suit != trump_card[0].card_suit) and (board_hand[1].card_suit != trump_card[0].card_suit) and (board_hand[0].card_suit != board_hand[1].card_suit) :
 
-        # Neither have trump cards. Both have different suits. Compu534 played 1st, so his card makes him the winner:
-        winner = 'COMPUTER'  
-
-    
+        # Neither have trump cards. Both have different suits. Computer played 1st, so his card makes him the winner:
+        winner = 'COMPUTER' 
 
     return winner
 
