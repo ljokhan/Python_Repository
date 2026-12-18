@@ -1675,7 +1675,7 @@ def create_new_deck ():
     
     # Create suits and individual cards:
     suits = ["Hearts","Diamonds","Clubs","Spades"]
-    card_values = [x for x in range (2,14)]
+    card_values = [x for x in range (2,15)]
 
     # Create a full deck of cards:
     for one_suit in suits:
