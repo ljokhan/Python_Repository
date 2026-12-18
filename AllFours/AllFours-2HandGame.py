@@ -66,12 +66,14 @@ def create_application ():
     root = Tk()
     root.title("All-Fo's -- The National Card Game of Trinidad & Tobago")
     root.configure(background=bgcolor_application)
-    root.geometry("1400x800")
 
     # Enable fullscreen mode:
-    #   root.attributes('-fullscreen', True)
+    root.attributes('-fullscreen', True)
+
     # Bind the Escape key to exit fullscreen mode:
-    #   root.bind('<Escape>', exit_fullscreen)
+    root.bind('<Escape>', exit_fullscreen)
+
+    #root.geometry("1400x800")
 
 ###########################################################################################
 
@@ -1908,7 +1910,8 @@ def put_cards_in_frames ():
 ###########################################################################################
 
 def resize_card_image (card):
-###########################################################################################
+
+    # Gets image related to the card and resizes it to fit in the GUI:
 
     image_path = "./AllFours/PlayingCardImages/" + card + ".png"
     pil_image = Image.open(image_path)
