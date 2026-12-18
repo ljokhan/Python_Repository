@@ -340,7 +340,7 @@ def create_frames_and_buttons ():
 
     # Configure frame for Trump card within right-side frame:
     global trump_frame
-    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = frame_height, bd=0, text="Trump Card", background=bgcolor, foreground="white", font=(game_font, 14))
+    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 10 + frame_height, bd=0, text="Trump Card", background=bgcolor, foreground="white", font=(game_font, 14))
     trump_frame.grid(row=0, column=0, padx=20, ipadx=40, pady=20)
 
     # Start Trump frame with image of overturned card:
