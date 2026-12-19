@@ -1993,7 +1993,22 @@ def exit_game():
 
 def start_new_round ():
 
-    # Truncate all lists for each round of play:
+    # For each new round of play, reset all point counters to 0:
+    global points_this_round_player
+    global points_this_round_computer  
+
+    global current_round_high_card_value
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+
+    global JackHangedBy
+    global JackEscapedBy
+
+    points_this_round_player = 0
+    points_this_round_computer = 0
+
+    # For each new round of play, truncate all lists to empty so we can start fresh:
     deck_of_cards.clear()
     used_deck_of_cards.clear()
     player_1_hand.clear()
@@ -2001,6 +2016,16 @@ def start_new_round ():
     trump_card.clear()
     board_hand = [None, None]
 
+    current_round_high_card_value = 0
+    current_round_high_card_name = ''
+    current_round_low_card_value = 999
+    current_round_low_card_name = ''
+
+    # These variables keep track of who captured (hung) a Jack and whose Jack escaped;
+    JackHangedBy = ""
+    JackEscapedBy = ""
+
+    # Clear the board for the next round of play:
     clear_board_for_next_round()
 
     # Create a new deck of cards:
