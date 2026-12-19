@@ -505,6 +505,9 @@ def clear_board_for_next_round():
     round_frame_card_1_label.configure(image=my_image)
     round_frame_card_1_label.image = my_image 
 
+    # Clear message board:
+    winner_of_current_hand_label.configure(text="")
+
 ###########################################################################################
 
 def enable_or_disable_player_1 (enable_or_disable):
@@ -1728,6 +1731,7 @@ def create_new_deck ():
     suits = ["Hearts","Diamonds","Clubs","Spades"]
     card_values = [x for x in range (2,15)]
 
+
     # Create a full deck of cards:
     for one_suit in suits:
         for one_card_value in card_values:
@@ -1741,7 +1745,6 @@ def create_new_deck ():
                 tempcard = (f"Ace_of_{one_suit}")
             else:
                 tempcard = (f"{one_card_value}_of_{one_suit}")
-            #deck_of_cards.append(tempcard)
 
             # Generate one instance of the playing card class:
             one_card = class_playing_card (tempcard, one_card_value, one_suit, "./AllFours/PlayingCardImages/" + tempcard + ".png", None, None, None, None, None, None)
@@ -1749,6 +1752,8 @@ def create_new_deck ():
             # Append playing card to list:
             deck_of_cards.append(one_card)
 
+    print (f"Number of cards in deck_of_cards: {len(deck_of_cards)}")
+    
 ###########################################################################################
 
 def deal_cards ():
@@ -1771,6 +1776,9 @@ def deal_cards ():
         one_card.board_location = 'D' + counter_deal_cards.__str__()
         computer_hand.append (one_card)
         deck_of_cards.remove (one_card)
+
+    print (f"Number of cards in player_1_hand: {len(player_1_hand)}")
+    print (f"Number of cards in computer_hand: {len(computer_hand)}")
 
     # Now sort the cards in each player's hand by card suit and then by card value:
     player_1_hand.sort(key=lambda x: (x.card_suit, x.card_value))
@@ -1984,6 +1992,16 @@ def exit_game():
 ###########################################################################################
 
 def start_new_game ():
+
+    # Truncate deck_of_cards list to zero length so we can create a new deck of cards:
+    deck_of_cards.clear()
+    used_deck_of_cards.clear()
+    player_1_hand.clear()
+    computer_hand.clear()
+    trump_card.clear()
+    board_hand = [None, None]
+
+    clear_board_for_next_round()
 
     # Create a new deck of cards:
     create_new_deck()
