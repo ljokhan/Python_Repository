@@ -12,7 +12,7 @@ import time
 # Declare global variables:
 ###########################################################################################
 
-num_cards_per_player = 14
+num_cards_per_player = 6
 num_chalks_dealer = 0
 num_chalks_player = 0
 
@@ -1574,33 +1574,34 @@ def calculate_points_this_round (winner):
     print (f"Total points player...{points_this_round_player}")
     print (f"Total points computer...{points_this_round_computer}")
 
+
     # Display message showing who won and how many points were won this hand:
     if Jack_Was_Captured():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackHangedBy = winner
-        winner_of_current_hand_label.configure(text=winner.title() + " \n Hung a Jack! \n Congratulations!")
+        winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER' else 'You' + " \n hung a Jack! \n Congrats!")
 
     elif Jack_Escaped():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackEscapedBy = winner
-        winner_of_current_hand_label.configure(text=winner.title() + ", \n Your Jack escaped! \n Nice playing!")
+        winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER''s' else 'Your' + " \n Jack escaped! \n Nice playing!")
 
     elif points_this_hand == 0:
 
         # Hand was won, but no points were earned:
-        winner_of_current_hand_label.configure(text=winner.title() + " wins!")
+        winner_of_current_hand_label.configure(text=winner.title() if winner == "COMPUTER" else "You" + " won!")
 
     elif points_this_hand == 1:
 
         # Hand was won, but only 1 point was earned:
-        winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " point!")
+        winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER' else "You" + " won \n" + points_this_hand.__str__() + " point!")
 
     elif points_this_hand > 1:
 
             # Hand was won, but more than 1 point was earned:
-            winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " points!")
+            winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER' else "You" + " won \n" + points_this_hand.__str__() + " points!")
 
 ###########################################################################################
 
