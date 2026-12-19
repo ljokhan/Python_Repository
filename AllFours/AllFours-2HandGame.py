@@ -12,7 +12,7 @@ import time
 # Declare global variables:
 ###########################################################################################
 
-num_cards_per_player = 6
+num_cards_per_player = 14
 num_chalks_dealer = 0
 num_chalks_player = 0
 
@@ -41,6 +41,12 @@ current_round_high_card_value = 0
 current_round_high_card_name = ''
 current_round_low_card_value = 999
 current_round_low_card_name = ''
+
+# These variables keep track of who captured (hung) a Jack and whose Jack escaped;
+global JackHangedBy
+global JackEscapedBy
+JackHangedBy = ""
+JackEscapedBy = ""
 
 # These set the size of the frames which holds the cards:
 global frame_width
@@ -1475,6 +1481,26 @@ def player_frame_card_5_click (event):
 
 ###########################################################################################
 
+def Jack_Was_Captured():
+
+    # Determine if Jack was captured, or in AllFos terms...a Jack was hung:
+    if board_hand[0].card_suit == trump_card[0].card_suit and board_hand[1].card_suit == trump_card[0].card_suit and \
+        ( (board_hand[0].card_value == 11 and board_hand[1].card_value > 11) or (board_hand[1].card_value == 11 and board_hand[0].card_value > 11) ):
+        return True
+    else: return False
+
+###########################################################################################
+
+def Jack_Escaped():
+
+    # Determine if Jack was captured, or in AllFos terms...a Jack was hung:
+    if (   (board_hand[0].card_value == 11 and board_hand[0].card_suit == trump_card[0].card_suit and (board_hand[1].card_suit != trump_card[0].card_suit or board_hand[1].card_value < 11 ) ) \
+        or (board_hand[1].card_value == 11 and board_hand[1].card_suit == trump_card[0].card_suit and (board_hand[0].card_suit != trump_card[0].card_suit or board_hand[0].card_value < 11 ) )  ):
+        return True
+    else: return False
+
+###########################################################################################
+
 def calculate_points_per_card (one_card):
 
     points_per_card = 0
@@ -1529,6 +1555,8 @@ def calculate_points_this_round (winner):
 
     global points_this_round_player
     global points_this_round_computer  
+    global JackHangedBy
+    global JackEscapedBy
 
     # Calculate points for this hand:
     points_this_hand = calculate_points_per_hand()
@@ -1544,11 +1572,31 @@ def calculate_points_this_round (winner):
     print (f"Total points computer...{points_this_round_computer}")
 
     # Display message showing who won and how many points were won this hand:
-    if points_this_hand == 0:
+    if Jack_Was_Captured():
+
+        # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
+        JackHangedBy = winner
+        winner_of_current_hand_label.configure(text=winner.title() + " hung a Jack! Congratulations!")
+
+    elif Jack_Escaped():
+
+        # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
+        JackEscapedBy = winner
+        winner_of_current_hand_label.configure(text=winner.title() + ", your Jack escaped! Nice playing!")
+
+    elif points_this_hand == 0:
+
+        # Hand was won, but no points were earned:
         winner_of_current_hand_label.configure(text=winner.title() + " wins!")
+
     elif points_this_hand == 1:
+
+        # Hand was won, but only 1 point was earned:
         winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " point!")
+
     elif points_this_hand > 1:
+
+            # Hand was won, but more than 1 point was earned:
             winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " points!")
 
 ###########################################################################################
@@ -1623,7 +1671,9 @@ def refresh_round_summary ():
     global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
-    global current_round_low_card_name    
+    global current_round_low_card_name
+    global JackHangedBy
+    global JackEscapedBy
 
     # Get highest Trump card played this round:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
@@ -1645,10 +1695,11 @@ def refresh_round_summary ():
 
     # Generate summary of points in this round:
     summary = '\n              Current round ' \
-                + ' \n\n  Dealer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
-                + ' \n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
-                + ' \n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
-                + ' \n\n  Pass jack:  \n\n  Hang jack:'
+                + '\n\n  Dealer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
+                + '\n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
+                + '\n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
+                + '\n\n  Pass Jack: ' + JackEscapedBy.title() \
+                + '\n\n  Hang Jack: ' + JackHangedBy.title()
 
     # Update summary box which list all points this round:
     current_round_point_summary_text.delete ("1.0", "end")
