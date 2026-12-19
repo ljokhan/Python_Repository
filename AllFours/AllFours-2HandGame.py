@@ -126,7 +126,7 @@ def create_frames_and_buttons ():
     frame_dealer_cards.grid(row=1, column=0, columnspan=6,  padx=5, pady=5)  
     
     # Add text indicating this section contains the dealer hand:
-    frame_main_board_label = Label(frame_dealer_cards, text="Dealer cards", background="#c9344b", foreground="white", font=(game_font, 14), width=90)
+    frame_main_board_label = Label(frame_dealer_cards, text="Computer cards", background="#c9344b", foreground="white", font=(game_font, 14), width=90)
     frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
         
     global dealer_frame_card_0
@@ -1576,13 +1576,13 @@ def calculate_points_this_round (winner):
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackHangedBy = winner
-        winner_of_current_hand_label.configure(text=winner.title() + " hung a Jack! Congratulations!")
+        winner_of_current_hand_label.configure(text=winner.title() + " \n Hung a Jack! \n Congratulations!")
 
     elif Jack_Escaped():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackEscapedBy = winner
-        winner_of_current_hand_label.configure(text=winner.title() + ", your Jack escaped! Nice playing!")
+        winner_of_current_hand_label.configure(text=winner.title() + ", \n Your Jack escaped! \n Nice playing!")
 
     elif points_this_hand == 0:
 
@@ -1695,7 +1695,7 @@ def refresh_round_summary ():
 
     # Generate summary of points in this round:
     summary = '\n              Current round ' \
-                + '\n\n  Dealer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
+                + '\n\n  Computer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
                 + '\n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Pass Jack: ' + JackEscapedBy.title() \
