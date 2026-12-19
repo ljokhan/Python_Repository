@@ -358,7 +358,7 @@ def create_frames_and_buttons ():
     trump_label.image = my_image 
 
     # Create button to shuffle the deck:
-    shuffle_button = Button(frame_right_sidebar, text="Start a New Game", command=start_new_game)
+    shuffle_button = Button(frame_right_sidebar, text="Start a New Game", command=start_new_round)
     shuffle_button.grid(row=1, column=0, padx=5, pady=5)
 
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
@@ -1991,9 +1991,9 @@ def exit_game():
 
 ###########################################################################################
 
-def start_new_game ():
+def start_new_round ():
 
-    # Truncate deck_of_cards list to zero length so we can create a new deck of cards:
+    # Truncate all lists for each round of play:
     deck_of_cards.clear()
     used_deck_of_cards.clear()
     player_1_hand.clear()
