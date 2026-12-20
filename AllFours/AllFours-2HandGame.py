@@ -20,7 +20,7 @@ global frame_height
 frame_height = 180
 
 # Variables for tracking total points for the game:
-num_chalks_to_win = 10
+num_chalks_to_win = 14
 num_chalks_dealer = 0
 num_chalks_player = 0
 
@@ -56,8 +56,8 @@ current_round_low_card_name = ''
 # These variables keep track of who captured (hung) a Jack and whose Jack escaped;
 global JackHangedBy
 global JackEscapedBy
-JackHangedBy = ""
-JackEscapedBy = ""
+#JackHangedBy = ""
+#JackEscapedBy = ""
 
 # These global variables hold the cards for each player and the trump card:
 deck_of_cards = []
@@ -1669,6 +1669,7 @@ def is_this_hand_over ():
         refresh_game_summary()
         
         return True
+    
     else:
         return False  
 
@@ -1704,6 +1705,12 @@ def refresh_round_summary ():
     else:
         my_lowest_Trump_card_played_text = my_lowest_Trump_card_played.card_name
 
+    # For the summary, if JackEscapedBy or JackHangedBy is "PLAYER1", change it to "You" for clarity:
+    if JackEscapedBy == "PLAYER1":
+        JackEscapedBy = "You"
+    if JackHangedBy == "PLAYER1":
+        JackHangedBy = "You"
+
     # Generate summary of points in this round:
     summary = '\n              Current round ' \
                 + '\n\n  Computer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
@@ -1716,14 +1723,6 @@ def refresh_round_summary ():
     current_round_point_summary_text.delete ("1.0", "end")
     current_round_point_summary_text.insert ("1.0", summary)    
 
-
-
-
-
-    ##global game_point_summary_text
-    #global num_chalks_to_win
-    #game_point_summary_text.delete ("1.0", "end")
-    #game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
 
 ###########################################################################################
 
@@ -2032,6 +2031,9 @@ def start_new_round():
 
     global JackHangedBy
     global JackEscapedBy
+
+    JackHangedBy = ""
+    JackEscapedBy = ""
 
     points_this_round_player = 0
     points_this_round_computer = 0
