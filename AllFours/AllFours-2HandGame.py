@@ -1789,6 +1789,7 @@ def kick_trump_card (player_or_computer):
 
     global points_this_round_player
     global points_this_round_computer
+    global trump_frame
 
     # Pick a random card:
     one_card = random.choice(deck_of_cards)
@@ -1796,6 +1797,9 @@ def kick_trump_card (player_or_computer):
     # Add random card the trump list and remove it from the deck:
     trump_card.append (one_card)
     deck_of_cards.remove (one_card)
+
+    # Update the Trump card frame with the suit of the trump card:
+    trump_frame.configure(text=f"Trump Card \n {trump_card[0].card_suit}")
 
     if player_or_computer == 'PLAYER1':
 
