@@ -29,8 +29,8 @@ num_cards_per_player = 6
 
 # Variables for background colors:
 bgcolor = "green"
-bgcolor_application = "green"
 bgcolor_hands = "green"
+bgcolor_right_sidebar = "green"
 
 # Variable for fonts:
 game_font = "Comic Sans MS"
@@ -75,15 +75,12 @@ def create_application ():
     global root
     root = Tk()
     root.title("All-Fo's -- The National Card Game of Trinidad & Tobago")
-    root.configure(background=bgcolor_application)
 
-    # Enable fullscreen mode:
-    root.attributes('-fullscreen', True)
+    # Make application window full screen:
+    root.attributes('-fullscreen',True)
 
-    # Bind the Escape key to exit fullscreen mode:
-    root.bind('<Escape>', exit_fullscreen)
-
-    #root.geometry("1400x800")
+    # Allow Escape key to exit full screen mode:
+    root.bind('<Escape>', lambda e: root.attributes('-fullscreen', False))
 
 ###########################################################################################
 
@@ -117,9 +114,21 @@ def create_frames_and_buttons ():
     ###########################################################################################
     # Create frame where cards are played:
     ###########################################################################################
+
     global frame_main_board
     frame_main_board = Frame(root, bg=bgcolor, bd=2)
+    #frame_main_board = Frame(root, bd=2)
     frame_main_board.grid(row = 0, column=1, sticky="nsew")
+
+    # Load the background image with Pillow (supports PNG, JPG, etc.)
+    pil_img = Image.open("./AllFours/Images-BackGround/BackgroundRoot.png")
+    bg_img = ImageTk.PhotoImage(pil_img)
+    
+    # Stretch the background label across the entire frame using place()
+    bg_label = Label(frame_main_board, image=bg_img)
+    bg_label.image = bg_img  # Keep a reference to prevent garbage collection
+    bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+    bg_label.lower() 
 
     ###########################################################################################
     # Create frames which show dealer cards:
@@ -347,12 +356,12 @@ def create_frames_and_buttons ():
 
     # Create frame for right-side bar:
     global frame_right_sidebar
-    frame_right_sidebar = Frame(root, bg=bgcolor)
+    frame_right_sidebar = Frame(root, bg=bgcolor_right_sidebar)
     frame_right_sidebar.grid(row = 0, column=2, sticky="nsew")
 
     # Configure frame for Trump card within right-side frame:
     global trump_frame
-    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 40 + frame_height, bd=0, text="Trump Card \n", background=bgcolor, foreground="white", font=(game_font, 14))
+    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 40 + frame_height, bd=0, text="Trump Card \n", background=bgcolor_right_sidebar, foreground="white", font=(game_font, 14))
     trump_frame.grid(row=0, column=0, padx=20, ipadx=40, pady=20)
 
     # Start Trump frame with image of overturned card:
