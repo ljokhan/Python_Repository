@@ -348,7 +348,7 @@ def create_frames_and_buttons ():
 
     # Configure frame for Trump card within right-side frame:
     global trump_frame
-    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 10 + frame_height, bd=0, text="Trump Card", background=bgcolor, foreground="white", font=(game_font, 14))
+    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 40 + frame_height, bd=0, text="Trump Card \n", background=bgcolor, foreground="white", font=(game_font, 14))
     trump_frame.grid(row=0, column=0, padx=20, ipadx=40, pady=20)
 
     # Start Trump frame with image of overturned card:
@@ -358,7 +358,7 @@ def create_frames_and_buttons ():
     trump_label.image = my_image 
 
     # Create button to shuffle the deck:
-    shuffle_button = Button(frame_right_sidebar, text="Start a New Game", command=start_new_round)
+    shuffle_button = Button(frame_right_sidebar, text="Start New Round", command=start_new_round)
     shuffle_button.grid(row=1, column=0, padx=5, pady=5)
 
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
@@ -950,8 +950,7 @@ def player_frame_card_1_click (event):
             # Clear the board for the next round of play:
             clear_board_for_next_round()
 
-            play_turn ('PLAYER1') 
-
+            play_turn ('PLAYER1')
 
     print ("Exitings player_frame_card_1_click")
     
@@ -1831,7 +1830,6 @@ def kick_trump_card (player_or_computer):
         else: 
             messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")}. \n\n{trump_card[0].card_suit} is Trump!")
 
-
     # Update the round summary with any points earned for kicking the trump card:
     refresh_round_summary()
 
@@ -1992,7 +1990,7 @@ def exit_game():
 
 ###########################################################################################
 
-def start_new_round ():
+def start_new_round():
 
     # For each new round of play, reset all point counters to 0:
     global points_this_round_player
