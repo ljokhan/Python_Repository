@@ -130,6 +130,10 @@ def create_frames_and_buttons ():
     bg_label.place(x=0, y=0, relwidth=1, relheight=1)
     bg_label.lower() 
 
+    # Add page heade label to the main board:
+    frame_main_board_label = Label(frame_main_board, text="All-Fo's -- The National Card Game of Trinidad & Tobago", background="green", foreground="white",font=(game_font, 18), width=90)
+    frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
+
     ###########################################################################################
     # Create frames which show dealer cards:
     ###########################################################################################
