@@ -34,6 +34,7 @@ bgcolor_right_sidebar = "green"
 
 # Variable for fonts:
 game_font = "Comic Sans MS"
+game_font = "Impact"
 
 # These store the total point for a single round of play:
 global points_this_round_player
@@ -131,7 +132,7 @@ def create_frames_and_buttons ():
     bg_label.lower() 
 
     # Add page heade label to the main board:
-    frame_main_board_label = Label(frame_main_board, text="All-Fo's -- The National Card Game of Trinidad & Tobago", background="green", foreground="white",font=(game_font, 18), width=90)
+    frame_main_board_label = Label(frame_main_board, text="All-Fo's -- The National Card Game of Trinidad & Tobago", background="green", foreground="white",font=("Impact", 20), width=90)
     frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
 
     ###########################################################################################
@@ -246,7 +247,7 @@ def create_frames_and_buttons ():
 
     # Configure label to show messages for the current round. This label shows messages as the hands are played:
     global winner_of_current_hand_label
-    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 14, "bold"), width=40)
+    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 14), width=40)
     winner_of_current_hand_label.grid(row=6, column=1, columnspan=4) #, padx=0, pady=0)
 
     # Create frame to hold card 2 for each round:
@@ -368,7 +369,7 @@ def create_frames_and_buttons ():
 
     # Configure frame for Trump card within right-side frame:
     global trump_frame
-    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 60 + frame_height, bd=0, text="Trump Card \n", background=bgcolor_right_sidebar, foreground="white", font=(game_font, 14))
+    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 60 + frame_height, bd=0, text="Trump Card \n", background=bgcolor_right_sidebar, foreground="white", font=(game_font, 16))
     trump_frame.grid(row=0, column=0, padx=20, ipadx=40, pady=20)
 
     # Start Trump frame with image of overturned card:
@@ -383,13 +384,13 @@ def create_frames_and_buttons ():
 
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
     global current_round_point_summary_text
-    current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=15, wrap="word", background="black", foreground ="white", font=("Comic Sans MS", 11, "bold"))
+    current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=15, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     current_round_point_summary_text.grid(row=8, column=0, sticky="nsew", padx=20, pady=20)
     current_round_point_summary_text.insert("1.0",'\n              Current round \n\n  Dealer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
 
     # Create box which shows the accumulated points for this game:
     global game_point_summary_text
-    game_point_summary_text = Text(frame_right_sidebar, width=15, height=7, wrap="word", background="black", foreground ="white", font=("Comic Sans MS", 11, "bold"))
+    game_point_summary_text = Text(frame_right_sidebar, width=15, height=7, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     game_point_summary_text.grid (row=9, column=0, sticky="nsew", padx=20, pady=20)
     game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
 
