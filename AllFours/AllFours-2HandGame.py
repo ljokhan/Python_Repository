@@ -12,9 +12,20 @@ import time
 # Declare global variables:
 ###########################################################################################
 
-num_cards_per_player = 6
+# These set the size of the frames which holds the cards:
+global frame_width
+frame_width = 30
+
+global frame_height
+frame_height = 180
+
+# Variables for tracking total points for the game:
+num_chalks_to_win = 10
 num_chalks_dealer = 0
 num_chalks_player = 0
+
+# Number of cards per player for this game is 6, since this is a 2-hand game:
+num_cards_per_player = 6
 
 # Variables for background colors:
 bgcolor = "green"
@@ -47,13 +58,6 @@ global JackHangedBy
 global JackEscapedBy
 JackHangedBy = ""
 JackEscapedBy = ""
-
-# These set the size of the frames which holds the cards:
-global frame_width
-frame_width = 30
-
-global frame_height
-frame_height = 180
 
 # These global variables hold the cards for each player and the trump card:
 deck_of_cards = []
@@ -371,7 +375,7 @@ def create_frames_and_buttons ():
     global game_point_summary_text
     game_point_summary_text = Text(frame_right_sidebar, width=15, height=7, wrap="word", background="black", foreground ="white", font=("Comic Sans MS", 11, "bold"))
     game_point_summary_text.grid (row=9, column=0, sticky="nsew", padx=20, pady=20)
-    game_point_summary_text.insert ("1.0",'\n  Current game - 14 to Win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
+    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
 
 ###########################################################################################
 
@@ -1483,7 +1487,7 @@ def player_frame_card_5_click (event):
 
 ###########################################################################################
 
-def Jack_Was_Captured():
+def Jack_was_captured():
 
     # Determine if Jack was captured, or in AllFos terms...a Jack was hung:
     if board_hand[0].card_suit == trump_card[0].card_suit and board_hand[1].card_suit == trump_card[0].card_suit and \
@@ -1493,7 +1497,7 @@ def Jack_Was_Captured():
 
 ###########################################################################################
 
-def Jack_Escaped():
+def Jack_escaped():
 
     # Determine if Jack was captured, or in AllFos terms...a Jack was hung:
     if (   (board_hand[0].card_value == 11 and board_hand[0].card_suit == trump_card[0].card_suit and (board_hand[1].card_suit != trump_card[0].card_suit or board_hand[1].card_value < 11 ) ) \
@@ -1575,13 +1579,13 @@ def calculate_points_this_round (winner):
 
 
     # Display message showing who won and how many points were won this hand:
-    if Jack_Was_Captured():
+    if Jack_was_captured():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackHangedBy = winner
         winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER' else 'You' + " \n hung a Jack! \n Congrats!")
 
-    elif Jack_Escaped():
+    elif Jack_escaped():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackEscapedBy = winner
@@ -1660,6 +1664,10 @@ def is_this_hand_over ():
 
     if player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
         and computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None:
+        
+        # Refresh the game summary with the results:
+        refresh_game_summary()
+        
         return True
     else:
         return False  
@@ -1707,6 +1715,23 @@ def refresh_round_summary ():
     # Update summary box which list all points this round:
     current_round_point_summary_text.delete ("1.0", "end")
     current_round_point_summary_text.insert ("1.0", summary)    
+
+
+
+
+
+    ##global game_point_summary_text
+    #global num_chalks_to_win
+    #game_point_summary_text.delete ("1.0", "end")
+    #game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
+
+###########################################################################################
+
+def refresh_game_summary ():
+
+    global game_point_summary_text
+    game_point_summary_text.delete ("1.0", "end")
+    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
 
 ###########################################################################################
 
