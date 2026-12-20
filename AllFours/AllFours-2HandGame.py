@@ -14,10 +14,10 @@ import time
 
 # These set the size of the frames which holds the cards:
 global frame_width
-frame_width = 30
+frame_width = 27
 
 global frame_height
-frame_height = 180
+frame_height = 160
 
 # Variables for tracking total points for the game:
 num_chalks_to_win = 14
@@ -227,35 +227,38 @@ def create_frames_and_buttons ():
 
     global round_frame_card_0
     round_frame_card_0 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
-    round_frame_card_0.grid(row=4, column=2, padx=20, ipadx=40, pady=20)
+    #round_frame_card_0.grid(row=4, column=1) #, padx=20, ipadx=40, pady=20)
+    round_frame_card_0.grid(row=4, column=2)
 
     global round_frame_card_0_label   
     round_frame_card_0_label = Label(round_frame_card_0)
-    round_frame_card_0_label.place(x=0, y=5)
+    #round_frame_card_0_label.place(x=0, y=5)
+    round_frame_card_0_label.grid(row=4, column=2)
 
     # The initial image for a board frame is blank, because nobody has played a card yet.
     my_image = resize_card_image("blank_card")
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image 
 
+    # Configure label to show messages for the current round. This label shows messages as the hands are played:
+    global winner_of_current_hand_label
+    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 14, "bold"), width=40)
+    winner_of_current_hand_label.grid(row=6, column=1, columnspan=4) #, padx=0, pady=0)
+
     # Create frame to hold card 2 for each round:
     global round_frame_card_1
     round_frame_card_1 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
-    round_frame_card_1.grid(row=4, column=3, padx=20, ipadx=40, pady=20)
+    round_frame_card_1.grid(row=4, column=3) #, padx=20, ipadx=40, pady=20)
 
     global round_frame_card_1_label
     round_frame_card_1_label = Label(round_frame_card_1)
-    round_frame_card_1_label.place(x=0, y=5)   
+    #round_frame_card_1_label.place(x=0, y=5)   
+    round_frame_card_1_label.grid(row=4, column=3) #, columnspan=1, padx=0, pady=0)
 
     # The initial image for a board frame is blank, because nobody has played a card yet.
     my_image = resize_card_image("blank_card")
     round_frame_card_1_label.configure(image=my_image)
     round_frame_card_1_label.image = my_image 
-
-    # Configure label to show messages for the current round. This label shows messages as the hands are played:
-    global winner_of_current_hand_label
-    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 14, "bold"), width=12)
-    winner_of_current_hand_label.grid(row=4, column=2, columnspan=2, padx=0, pady=0)
 
     ##########################################################################################################################
     # Create clickable frames to show player cards:
@@ -266,7 +269,7 @@ def create_frames_and_buttons ():
 
     global frame_player_cards
     frame_player_cards = LabelFrame(frame_main_board, width = 1000, height = 20, border=3, background=bgcolor_hands)  
-    frame_player_cards.grid(row=6, column=0, columnspan=6,  padx=5, pady=5)  
+    frame_player_cards.grid(row=7, column=0, columnspan=6,  padx=5, pady=5)  
 
     # Add text indicating this section contains the dealer hand:
     player_frame_card_label = Label(frame_player_cards, text="Your cards", background="#c9344b", foreground="white", font=(game_font, 14), width=90)
@@ -361,7 +364,7 @@ def create_frames_and_buttons ():
 
     # Configure frame for Trump card within right-side frame:
     global trump_frame
-    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 40 + frame_height, bd=0, text="Trump Card \n", background=bgcolor_right_sidebar, foreground="white", font=(game_font, 14))
+    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 60 + frame_height, bd=0, text="Trump Card \n", background=bgcolor_right_sidebar, foreground="white", font=(game_font, 14))
     trump_frame.grid(row=0, column=0, padx=20, ipadx=40, pady=20)
 
     # Start Trump frame with image of overturned card:
@@ -1586,35 +1589,34 @@ def calculate_points_this_round (winner):
     print (f"Total points player...{points_this_round_player}")
     print (f"Total points computer...{points_this_round_computer}")
 
-
     # Display message showing who won and how many points were won this hand:
     if Jack_was_captured():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackHangedBy = winner
-        winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER' else 'You' + " \n hung a Jack! \n Congrats!")
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else 'You') + " hung a Jack! Congratulations!!")
 
     elif Jack_escaped():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackEscapedBy = winner
-        winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER''s' else 'Your' + " \n Jack escaped! \n Nice playing!")
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER''s' else 'Your') + " Jack escaped! Nice playing!!")
 
     elif points_this_hand == 0:
 
         # Hand was won, but no points were earned:
-        winner_of_current_hand_label.configure(text=winner.title() if winner == "COMPUTER" else "You" + " won!")
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == "COMPUTER" else "You") + " won!")
 
     elif points_this_hand == 1:
 
         # Hand was won, but only 1 point was earned:
-        winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER' else "You" + " won \n" + points_this_hand.__str__() + " point!")
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " point!")
 
     elif points_this_hand > 1:
 
             # Hand was won, but more than 1 point was earned:
-            winner_of_current_hand_label.configure(text=winner.title() if winner == 'COMPUTER' else "You" + " won \n" + points_this_hand.__str__() + " points!")
-
+            winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " points!")
+            
 ###########################################################################################
 
 def determine_winner_of_this_hand ():
@@ -1731,7 +1733,6 @@ def refresh_round_summary ():
     # Update summary box which list all points this round:
     current_round_point_summary_text.delete ("1.0", "end")
     current_round_point_summary_text.insert ("1.0", summary)    
-
 
 ###########################################################################################
 
