@@ -14,12 +14,15 @@ import time
 
 # These set the size of the frames which holds the cards:
 global frame_width
-frame_width = 27
-
 global frame_height
+frame_width = 27
 frame_height = 160
 
 # Variables for tracking total points for the game:
+global num_chalks_to_win
+global num_chalks_dealer
+global num_chalks_player
+
 num_chalks_to_win = 14
 num_chalks_dealer = 0
 num_chalks_player = 0
@@ -392,7 +395,7 @@ def create_frames_and_buttons ():
     global game_point_summary_text
     game_point_summary_text = Text(frame_right_sidebar, width=15, height=7, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     game_point_summary_text.grid (row=9, column=0, sticky="nsew", padx=20, pady=20)
-    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
+    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: \n\n  Player chalks:')    
 
 ###########################################################################################
 
@@ -689,13 +692,13 @@ def play_turn (player_or_computer):
 
 ###########################################################################################
 
-def is_current_hand_over():
+#def is_current_hand_over():
 
     # This function determines if the current hand is over. A hand is over when both players have played a card.
-    if board_hand[0] is None and board_hand[1] is None:
-        return True
-    else:
-        return False
+    #if board_hand[0] is None and board_hand[1] is None:
+    #    return True
+    #else:
+        #return False
 
 ###########################################################################################
 
@@ -1693,6 +1696,8 @@ def is_this_hand_over ():
 
 def refresh_round_summary ():
 
+    global num_chalks_dealer
+    global num_chalks_player
     global points_this_round_computer
     global points_this_round_player
     global round_summary_text
@@ -1741,11 +1746,37 @@ def refresh_round_summary ():
 
 ###########################################################################################
 
+def format_num_chalks_for_display(num_chalks):
+
+    num_chalks_formatted = ""
+
+    for counter in range(0,num_chalks):
+
+        num_chalks_formatted = num_chalks_formatted + "|"
+
+    return num_chalks_formatted
+
+###########################################################################################
+
 def refresh_game_summary ():
 
+    global num_chalks_dealer
+    global num_chalks_player
+    global points_this_round_computer
+    global points_this_round_player
+    global round_summary_text
+    global current_round_high_card_value
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+    global JackHangedBy
+    global JackEscapedBy
     global game_point_summary_text
+
+    # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
-    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
+    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
+                                    '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player))    
 
 ###########################################################################################
 
@@ -2050,6 +2081,7 @@ def start_new_round():
     JackHangedBy = ""
     JackEscapedBy = ""
 
+    # For each round, reset the points:
     points_this_round_player = 0
     points_this_round_computer = 0
 
@@ -2087,7 +2119,7 @@ def start_new_round():
 
 
 
-    custom_message_box()
+    #######custom_message_box()
 
 
 
