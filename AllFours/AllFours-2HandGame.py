@@ -386,7 +386,7 @@ def create_frames_and_buttons ():
     global current_round_point_summary_text
     current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=15, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     current_round_point_summary_text.grid(row=8, column=0, sticky="nsew", padx=20, pady=20)
-    current_round_point_summary_text.insert("1.0",'\n              Current round \n\n  Dealer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
+    current_round_point_summary_text.insert("1.0",'\n  Current round: \n\n  Dealer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
 
     # Create box which shows the accumulated points for this game:
     global game_point_summary_text
@@ -1728,7 +1728,7 @@ def refresh_round_summary ():
         JackHangedBy = "You"
 
     # Generate summary of points in this round:
-    summary = '\n              Current round ' \
+    summary = '\n  Current round ' \
                 + '\n\n  Computer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
                 + '\n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
