@@ -395,7 +395,9 @@ def create_frames_and_buttons ():
     global game_point_summary_text
     game_point_summary_text = Text(frame_right_sidebar, width=15, height=7, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     game_point_summary_text.grid (row=9, column=0, sticky="nsew", padx=20, pady=20)
-    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: \n\n  Player chalks:')    
+    #game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: \n\n  Player chalks:')    
+    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: ' + str(num_chalks_dealer) + \
+                                    '\n\n  Player chalks: ' + str(num_chalks_player))    
 
 ###########################################################################################
 
@@ -1756,7 +1758,7 @@ def format_num_chalks_for_display(num_chalks):
 
     return num_chalks_formatted
 
-###########################################################################################
+######################################################################################################################################################################################
 
 def refresh_game_summary ():
 
@@ -1773,12 +1775,20 @@ def refresh_game_summary ():
     global JackEscapedBy
     global game_point_summary_text
 
+    print (f"Refreshing game summary...Computer points this round: {points_this_round_computer}, Player points this round: {points_this_round_player}")
+    
+    # Determine who gets 1 point for Game for this round:
+    if points_this_round_computer > points_this_round_player:
+        num_chalks_dealer += 1
+    elif points_this_round_computer < points_this_round_player:
+        num_chalks_player += 1
+
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
-    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
-                                    '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player))    
+    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: ' + str(num_chalks_dealer) + \
+                                    '\n\n  Player chalks: ' + str(num_chalks_player)   ) 
 
-###########################################################################################
+######################################################################################################################################################################################
 
 def create_new_deck ():
 
