@@ -385,22 +385,28 @@ def create_frames_and_buttons ():
     shuffle_button = Button(frame_right_sidebar, text="Start New Round", command=start_new_round)
     shuffle_button.grid(row=1, column=0, padx=5, pady=5)
 
+    # Create title for the box which shows the points for this round:
+    global current_round_point_summary_title
+    current_round_point_summary_title = Text(frame_right_sidebar, width=10, height=2, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
+    current_round_point_summary_title.grid(row=8, column=0, sticky="nsew", padx=20, pady=0)
+    current_round_point_summary_title.insert("1.0",'\n                             Current Round')
+
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
     global current_round_point_summary_text
-    current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=15, wrap="word", background="black", foreground ="white", font=(game_font, 14))
-    current_round_point_summary_text.grid(row=8, column=0, sticky="nsew", padx=20, pady=20)
-    current_round_point_summary_text.insert("1.0",'\n  Current round: \n\n  Dealer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
+    current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=13, wrap="word", background="black", foreground ="white", font=(game_font, 14))
+    current_round_point_summary_text.grid(row=9, column=0, sticky="nsew", padx=20, pady=20)
+    current_round_point_summary_text.insert("1.0",'\n  Computer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
 
     # Create title for the box which shows the accumulated chalks (points) for this game:
     global game_point_summary_title
     game_point_summary_title = Text(frame_right_sidebar, width=10, height=1, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
-    game_point_summary_title.grid(row=9, column=0, sticky="nsew", padx=20, pady=0)
+    game_point_summary_title.grid(row=10, column=0, sticky="nsew", padx=20, pady=0)
     game_point_summary_title.insert("1.0",'                                Current game\n\n ')
 
     # Create box which shows the accumulated points for this game:
     global game_point_summary_text
     game_point_summary_text = Text(frame_right_sidebar, width=5, height=5, wrap="word", background="black", foreground ="white", font=(game_font, 14))
-    game_point_summary_text.grid (row=10, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
+    game_point_summary_text.grid (row=11, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + str(num_chalks_player))    
 
@@ -1740,8 +1746,8 @@ def refresh_round_summary ():
         JackHangedBy = "You"
 
     # Generate summary of points in this round:
-    summary = '\n  Current round ' \
-                + '\n\n  Computer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
+    #summary = '\n  Current round ' \
+    summary =     '\n  Computer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
                 + '\n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Pass Jack: ' + JackEscapedBy.title() \
