@@ -12,17 +12,32 @@ import time
 # Declare global variables:
 ###########################################################################################
 
-num_cards_per_player = 14
+# These set the size of the frames which holds the cards:
+global frame_width
+global frame_height
+frame_width = 27
+frame_height = 160
+
+# Variables for tracking total points for the game:
+global num_chalks_to_win
+global num_chalks_dealer
+global num_chalks_player
+
+num_chalks_to_win = 14
 num_chalks_dealer = 0
 num_chalks_player = 0
 
+# Number of cards per player for this game is 6, since this is a 2-hand game:
+num_cards_per_player = 6
+
 # Variables for background colors:
 bgcolor = "green"
-bgcolor_application = "green"
 bgcolor_hands = "green"
+bgcolor_right_sidebar = "green"
 
 # Variable for fonts:
 game_font = "Comic Sans MS"
+game_font = "Impact"
 
 # These store the total point for a single round of play:
 global points_this_round_player
@@ -32,12 +47,12 @@ global points_this_round_computer
 points_this_round_computer = 0
 
 # These variables stores the high card, low card during each round:
-global current_round_high_card_value
+#global current_round_high_card_value
 global current_round_high_card_name
 global current_round_low_card_value
 global current_round_low_card_name
 
-current_round_high_card_value = 0
+#current_round_high_card_value = 0
 current_round_high_card_name = ''
 current_round_low_card_value = 999
 current_round_low_card_name = ''
@@ -45,15 +60,8 @@ current_round_low_card_name = ''
 # These variables keep track of who captured (hung) a Jack and whose Jack escaped;
 global JackHangedBy
 global JackEscapedBy
-JackHangedBy = ""
-JackEscapedBy = ""
-
-# These set the size of the frames which holds the cards:
-global frame_width
-frame_width = 30
-
-global frame_height
-frame_height = 180
+#JackHangedBy = ""
+#JackEscapedBy = ""
 
 # These global variables hold the cards for each player and the trump card:
 deck_of_cards = []
@@ -71,15 +79,12 @@ def create_application ():
     global root
     root = Tk()
     root.title("All-Fo's -- The National Card Game of Trinidad & Tobago")
-    root.configure(background=bgcolor_application)
 
-    # Enable fullscreen mode:
-    root.attributes('-fullscreen', True)
+    # Make application window full screen:
+    root.attributes('-fullscreen',True)
 
-    # Bind the Escape key to exit fullscreen mode:
-    root.bind('<Escape>', exit_fullscreen)
-
-    #root.geometry("1400x800")
+    # Allow Escape key to exit full screen mode:
+    root.bind('<Escape>', lambda e: root.attributes('-fullscreen', False))
 
 ###########################################################################################
 
@@ -113,9 +118,25 @@ def create_frames_and_buttons ():
     ###########################################################################################
     # Create frame where cards are played:
     ###########################################################################################
+
     global frame_main_board
     frame_main_board = Frame(root, bg=bgcolor, bd=2)
+    #frame_main_board = Frame(root, bd=2)
     frame_main_board.grid(row = 0, column=1, sticky="nsew")
+
+    # Load the background image with Pillow (supports PNG, JPG, etc.)
+    pil_img = Image.open("./AllFours/Images-BackGround/BackgroundRoot.png")
+    bg_img = ImageTk.PhotoImage(pil_img)
+    
+    # Stretch the background label across the entire frame using place()
+    bg_label = Label(frame_main_board, image=bg_img)
+    bg_label.image = bg_img  # Keep a reference to prevent garbage collection
+    bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+    bg_label.lower() 
+
+    # Add page heade label to the main board:
+    frame_main_board_label = Label(frame_main_board, text="All-Fo's -- The National Card Game of Trinidad & Tobago", background="green", foreground="white",font=("Impact", 20), width=90)
+    frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
 
     ###########################################################################################
     # Create frames which show dealer cards:
@@ -214,35 +235,38 @@ def create_frames_and_buttons ():
 
     global round_frame_card_0
     round_frame_card_0 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
-    round_frame_card_0.grid(row=4, column=2, padx=20, ipadx=40, pady=20)
+    #round_frame_card_0.grid(row=4, column=1) #, padx=20, ipadx=40, pady=20)
+    round_frame_card_0.grid(row=4, column=2)
 
     global round_frame_card_0_label   
     round_frame_card_0_label = Label(round_frame_card_0)
-    round_frame_card_0_label.place(x=0, y=5)
+    #round_frame_card_0_label.place(x=0, y=5)
+    round_frame_card_0_label.grid(row=4, column=2)
 
     # The initial image for a board frame is blank, because nobody has played a card yet.
     my_image = resize_card_image("blank_card")
     round_frame_card_0_label.configure(image=my_image)
     round_frame_card_0_label.image = my_image 
 
+    # Configure label to show messages for the current round. This label shows messages as the hands are played:
+    global winner_of_current_hand_label
+    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 18), width=40)
+    winner_of_current_hand_label.grid(row=6, column=1, columnspan=4) #, padx=0, pady=0)
+
     # Create frame to hold card 2 for each round:
     global round_frame_card_1
     round_frame_card_1 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
-    round_frame_card_1.grid(row=4, column=3, padx=20, ipadx=40, pady=20)
+    round_frame_card_1.grid(row=4, column=3) #, padx=20, ipadx=40, pady=20)
 
     global round_frame_card_1_label
     round_frame_card_1_label = Label(round_frame_card_1)
-    round_frame_card_1_label.place(x=0, y=5)   
+    #round_frame_card_1_label.place(x=0, y=5)   
+    round_frame_card_1_label.grid(row=4, column=3) #, columnspan=1, padx=0, pady=0)
 
     # The initial image for a board frame is blank, because nobody has played a card yet.
     my_image = resize_card_image("blank_card")
     round_frame_card_1_label.configure(image=my_image)
     round_frame_card_1_label.image = my_image 
-
-    # Configure label to show messages for the current round. This label shows messages as the hands are played:
-    global winner_of_current_hand_label
-    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 14, "bold"), width=12)
-    winner_of_current_hand_label.grid(row=4, column=2, columnspan=2, padx=0, pady=0)
 
     ##########################################################################################################################
     # Create clickable frames to show player cards:
@@ -253,7 +277,7 @@ def create_frames_and_buttons ():
 
     global frame_player_cards
     frame_player_cards = LabelFrame(frame_main_board, width = 1000, height = 20, border=3, background=bgcolor_hands)  
-    frame_player_cards.grid(row=6, column=0, columnspan=6,  padx=5, pady=5)  
+    frame_player_cards.grid(row=7, column=0, columnspan=6,  padx=5, pady=5)  
 
     # Add text indicating this section contains the dealer hand:
     player_frame_card_label = Label(frame_player_cards, text="Your cards", background="#c9344b", foreground="white", font=(game_font, 14), width=90)
@@ -343,12 +367,12 @@ def create_frames_and_buttons ():
 
     # Create frame for right-side bar:
     global frame_right_sidebar
-    frame_right_sidebar = Frame(root, bg=bgcolor)
+    frame_right_sidebar = Frame(root, bg=bgcolor_right_sidebar)
     frame_right_sidebar.grid(row = 0, column=2, sticky="nsew")
 
     # Configure frame for Trump card within right-side frame:
     global trump_frame
-    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 10 + frame_height, bd=0, text="Trump Card", background=bgcolor, foreground="white", font=(game_font, 14))
+    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 60 + frame_height, bd=0, text="Trump Card \n", background=bgcolor_right_sidebar, foreground="white", font=(game_font, 16))
     trump_frame.grid(row=0, column=0, padx=20, ipadx=40, pady=20)
 
     # Start Trump frame with image of overturned card:
@@ -358,20 +382,33 @@ def create_frames_and_buttons ():
     trump_label.image = my_image 
 
     # Create button to shuffle the deck:
-    shuffle_button = Button(frame_right_sidebar, text="Start a New Game", command=start_new_game)
+    shuffle_button = Button(frame_right_sidebar, text="Start New Round", command=start_new_round)
     shuffle_button.grid(row=1, column=0, padx=5, pady=5)
+
+    # Create title for the box which shows the points for this round:
+    global current_round_point_summary_title
+    current_round_point_summary_title = Text(frame_right_sidebar, width=10, height=2, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
+    current_round_point_summary_title.grid(row=8, column=0, sticky="nsew", padx=20, pady=0)
+    current_round_point_summary_title.insert("1.0",'\n                             Current Round')
 
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
     global current_round_point_summary_text
-    current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=15, wrap="word", background="black", foreground ="white", font=("Comic Sans MS", 11, "bold"))
-    current_round_point_summary_text.grid(row=8, column=0, sticky="nsew", padx=20, pady=20)
-    current_round_point_summary_text.insert("1.0",'\n              Current round \n\n  Dealer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
+    current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=13, wrap="word", background="black", foreground ="white", font=(game_font, 14))
+    current_round_point_summary_text.grid(row=9, column=0, sticky="nsew", padx=20, pady=20)
+    current_round_point_summary_text.insert("1.0",'\n  Computer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
+
+    # Create title for the box which shows the accumulated chalks (points) for this game:
+    global game_point_summary_title
+    game_point_summary_title = Text(frame_right_sidebar, width=10, height=1, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
+    game_point_summary_title.grid(row=10, column=0, sticky="nsew", padx=20, pady=0)
+    game_point_summary_title.insert("1.0",'                                Current game\n\n ')
 
     # Create box which shows the accumulated points for this game:
     global game_point_summary_text
-    game_point_summary_text = Text(frame_right_sidebar, width=15, height=7, wrap="word", background="black", foreground ="white", font=("Comic Sans MS", 11, "bold"))
-    game_point_summary_text.grid (row=9, column=0, sticky="nsew", padx=20, pady=20)
-    game_point_summary_text.insert ("1.0",'\n  Current game - 14 to Win: \n\n  Dealer chalks: lllll \n\n  Player chalks: llll')    
+    game_point_summary_text = Text(frame_right_sidebar, width=5, height=5, wrap="word", background="black", foreground ="white", font=(game_font, 14))
+    game_point_summary_text.grid (row=11, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
+    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
+                                    '\n\n  Player chalks: ' + str(num_chalks_player))    
 
 ###########################################################################################
 
@@ -668,13 +705,13 @@ def play_turn (player_or_computer):
 
 ###########################################################################################
 
-def is_current_hand_over():
+#def is_current_hand_over():
 
     # This function determines if the current hand is over. A hand is over when both players have played a card.
-    if board_hand[0] is None and board_hand[1] is None:
-        return True
-    else:
-        return False
+    #if board_hand[0] is None and board_hand[1] is None:
+    #    return True
+    #else:
+        #return False
 
 ###########################################################################################
 
@@ -695,7 +732,7 @@ def player_frame_card_0_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -829,7 +866,7 @@ def player_frame_card_1_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name  
@@ -950,8 +987,7 @@ def player_frame_card_1_click (event):
             # Clear the board for the next round of play:
             clear_board_for_next_round()
 
-            play_turn ('PLAYER1') 
-
+            play_turn ('PLAYER1')
 
     print ("Exitings player_frame_card_1_click")
     
@@ -963,7 +999,7 @@ def player_frame_card_2_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name 
@@ -1095,7 +1131,7 @@ def player_frame_card_3_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name 
@@ -1226,7 +1262,7 @@ def player_frame_card_4_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name 
@@ -1359,7 +1395,7 @@ def player_frame_card_5_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -1484,7 +1520,7 @@ def player_frame_card_5_click (event):
 
 ###########################################################################################
 
-def Jack_Was_Captured():
+def Jack_was_captured():
 
     # Determine if Jack was captured, or in AllFos terms...a Jack was hung:
     if board_hand[0].card_suit == trump_card[0].card_suit and board_hand[1].card_suit == trump_card[0].card_suit and \
@@ -1494,7 +1530,7 @@ def Jack_Was_Captured():
 
 ###########################################################################################
 
-def Jack_Escaped():
+def Jack_escaped():
 
     # Determine if Jack was captured, or in AllFos terms...a Jack was hung:
     if (   (board_hand[0].card_value == 11 and board_hand[0].card_suit == trump_card[0].card_suit and (board_hand[1].card_suit != trump_card[0].card_suit or board_hand[1].card_value < 11 ) ) \
@@ -1575,33 +1611,33 @@ def calculate_points_this_round (winner):
     print (f"Total points computer...{points_this_round_computer}")
 
     # Display message showing who won and how many points were won this hand:
-    if Jack_Was_Captured():
+    if Jack_was_captured():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackHangedBy = winner
-        winner_of_current_hand_label.configure(text=winner.title() + " \n Hung a Jack! \n Congratulations!")
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else 'You') + " hung a Jack! Congratulations!!")
 
-    elif Jack_Escaped():
+    elif Jack_escaped():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackEscapedBy = winner
-        winner_of_current_hand_label.configure(text=winner.title() + ", \n Your Jack escaped! \n Nice playing!")
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER''s' else 'Your') + " Jack escaped! Nice playing!!")
 
     elif points_this_hand == 0:
 
         # Hand was won, but no points were earned:
-        winner_of_current_hand_label.configure(text=winner.title() + " wins!")
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == "COMPUTER" else "You") + " won!")
 
     elif points_this_hand == 1:
 
         # Hand was won, but only 1 point was earned:
-        winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " point!")
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " point!")
 
     elif points_this_hand > 1:
 
             # Hand was won, but more than 1 point was earned:
-            winner_of_current_hand_label.configure(text=winner.title() + " wins \n" + points_this_hand.__str__() + " points!")
-
+            winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " points!")
+            
 ###########################################################################################
 
 def determine_winner_of_this_hand ():
@@ -1660,7 +1696,12 @@ def is_this_hand_over ():
 
     if player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
         and computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None:
+        
+        # Refresh the game summary with the results:
+        refresh_game_summary()
+        
         return True
+    
     else:
         return False  
 
@@ -1668,10 +1709,12 @@ def is_this_hand_over ():
 
 def refresh_round_summary ():
 
+    global num_chalks_dealer
+    global num_chalks_player
     global points_this_round_computer
     global points_this_round_player
     global round_summary_text
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -1696,9 +1739,15 @@ def refresh_round_summary ():
     else:
         my_lowest_Trump_card_played_text = my_lowest_Trump_card_played.card_name
 
+    # For the summary, if JackEscapedBy or JackHangedBy is "PLAYER1", change it to "You" for clarity:
+    if JackEscapedBy == "PLAYER1":
+        JackEscapedBy = "You"
+    if JackHangedBy == "PLAYER1":
+        JackHangedBy = "You"
+
     # Generate summary of points in this round:
-    summary = '\n              Current round ' \
-                + '\n\n  Computer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
+    #summary = '\n  Current round ' \
+    summary =     '\n  Computer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
                 + '\n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Pass Jack: ' + JackEscapedBy.title() \
@@ -1709,6 +1758,69 @@ def refresh_round_summary ():
     current_round_point_summary_text.insert ("1.0", summary)    
 
 ###########################################################################################
+
+def format_num_chalks_for_display(num_chalks):
+
+    num_chalks_formatted = ""
+
+    for counter in range(0,num_chalks):
+
+        num_chalks_formatted = num_chalks_formatted + "|"
+
+    return num_chalks_formatted
+
+######################################################################################################################################################################################
+
+def refresh_game_summary ():
+
+    global num_chalks_dealer
+    global num_chalks_player
+    global points_this_round_computer
+    global points_this_round_player
+    global round_summary_text
+    #global current_round_high_card_value
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+    global JackHangedBy
+    global JackEscapedBy
+    global game_point_summary_text
+
+    print (f"Refreshing game summary...Computer points this round: {points_this_round_computer}, Player points this round: {points_this_round_player}")
+    
+    # Grant 1 point for whoever score the most points this round:
+    if points_this_round_computer > points_this_round_player:
+        num_chalks_dealer += 1
+    elif points_this_round_computer < points_this_round_player:
+        num_chalks_player += 1
+
+    # Grant 1 point for highest Trump card played this round:
+    my_highest_Trump_card_played = get_highest_Trump_card_played()
+    if my_highest_Trump_card_played.highest_Trump_card_played_by == 'COMPUTER':
+         num_chalks_dealer += 1
+    elif my_highest_Trump_card_played.highest_Trump_card_played_by == 'PLAYER1':
+        num_chalks_player += 1
+
+    # Grant 1 point for lowest Trump card played this round:
+    my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+    if my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'COMPUTER':
+         num_chalks_dealer += 1
+    elif my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'PLAYER1':
+        num_chalks_player += 1
+
+    print (f"Highest Trump card played by {my_highest_Trump_card_played.highest_Trump_card_played_by}")
+    print (f"Highest Trump card {my_highest_Trump_card_played.card_value}")
+
+    print (f"Lowest Trump card played by {my_lowest_Trump_card_played.lowest_Trump_card_played_by}")
+    print (f"Lowest Trump card {my_lowest_Trump_card_played.card_value}")
+
+
+    # Delete current contents of text box and recreate the latest game summary:
+    game_point_summary_text.delete ("1.0", "end")
+    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
+                                    '\n\n  Player chalks: ' + str(num_chalks_player)   ) 
+
+######################################################################################################################################################################################
 
 def create_new_deck ():
 
@@ -1789,6 +1901,7 @@ def kick_trump_card (player_or_computer):
 
     global points_this_round_player
     global points_this_round_computer
+    global trump_frame
 
     # Pick a random card:
     one_card = random.choice(deck_of_cards)
@@ -1796,6 +1909,9 @@ def kick_trump_card (player_or_computer):
     # Add random card the trump list and remove it from the deck:
     trump_card.append (one_card)
     deck_of_cards.remove (one_card)
+
+    # Update the Trump card frame with the suit of the trump card:
+    trump_frame.configure(text=f"Trump Card \n {trump_card[0].card_suit}")
 
     if player_or_computer == 'PLAYER1':
 
@@ -1829,7 +1945,6 @@ def kick_trump_card (player_or_computer):
             messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 points. \n\n{trump_card[0].card_suit} is Trump!")
         else: 
             messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")}. \n\n{trump_card[0].card_suit} is Trump!")
-
 
     # Update the round summary with any points earned for kicking the trump card:
     refresh_round_summary()
@@ -1991,9 +2106,28 @@ def exit_game():
 
 ###########################################################################################
 
-def start_new_game ():
+def start_new_round():
 
-    # Truncate deck_of_cards list to zero length so we can create a new deck of cards:
+    # For each new round of play, reset all point counters to 0:
+    global points_this_round_player
+    global points_this_round_computer  
+
+    #global current_round_high_card_value
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+
+    global JackHangedBy
+    global JackEscapedBy
+
+    JackHangedBy = ""
+    JackEscapedBy = ""
+
+    # For each round, reset the points:
+    points_this_round_player = 0
+    points_this_round_computer = 0
+
+    # For each new round of play, truncate all lists to empty so we can start fresh:
     deck_of_cards.clear()
     used_deck_of_cards.clear()
     player_1_hand.clear()
@@ -2001,6 +2135,16 @@ def start_new_game ():
     trump_card.clear()
     board_hand = [None, None]
 
+    #current_round_high_card_value = 0
+    current_round_high_card_name = ''
+    current_round_low_card_value = 999
+    current_round_low_card_name = ''
+
+    # These variables keep track of who captured (hung) a Jack and whose Jack escaped;
+    JackHangedBy = ""
+    JackEscapedBy = ""
+
+    # Clear the board for the next round of play:
     clear_board_for_next_round()
 
     # Create a new deck of cards:
@@ -2017,7 +2161,7 @@ def start_new_game ():
 
 
 
-    custom_message_box()
+    #######custom_message_box()
 
 
 
