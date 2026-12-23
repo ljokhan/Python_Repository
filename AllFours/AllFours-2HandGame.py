@@ -1814,11 +1814,10 @@ def refresh_game_summary ():
     print (f"Lowest Trump card played by {my_lowest_Trump_card_played.lowest_Trump_card_played_by}")
     print (f"Lowest Trump card {my_lowest_Trump_card_played.card_value}")
 
-
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
-    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
-                                    '\n\n  Player chalks: ' + str(num_chalks_player)   ) 
+    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
+                                    '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
 
 ######################################################################################################################################################################################
 
