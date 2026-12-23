@@ -121,7 +121,6 @@ def create_frames_and_buttons ():
 
     global frame_main_board
     frame_main_board = Frame(root, bg=bgcolor, bd=2)
-    #frame_main_board = Frame(root, bd=2)
     frame_main_board.grid(row = 0, column=1, sticky="nsew")
 
     # Load the background image with Pillow (supports PNG, JPG, etc.)
@@ -134,9 +133,9 @@ def create_frames_and_buttons ():
     bg_label.place(x=0, y=0, relwidth=1, relheight=1)
     bg_label.lower() 
 
-    # Add page heade label to the main board:
-    frame_main_board_label = Label(frame_main_board, text="All-Fo's -- The National Card Game of Trinidad & Tobago", background="green", foreground="white",font=("Impact", 20), width=90)
-    frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
+    # Add page header label to the main board:
+    frame_main_board_label = Label(frame_main_board, text="All-Fo's -- The National Card Game of Trinidad & Tobago", background="black", foreground="white",font=("Impact", 25), width=75)
+    frame_main_board_label.grid(row=0, column=0, columnspan=10, padx=0, pady=0)
 
     ###########################################################################################
     # Create frames which show dealer cards:
@@ -147,7 +146,7 @@ def create_frames_and_buttons ():
     frame_dealer_cards.grid(row=1, column=0, columnspan=6,  padx=5, pady=5)  
     
     # Add text indicating this section contains the dealer hand:
-    frame_main_board_label = Label(frame_dealer_cards, text="Computer cards", background="#c9344b", foreground="white", font=(game_font, 14), width=50)
+    frame_main_board_label = Label(frame_dealer_cards, text="Computer cards", background="green", foreground="white", font=(game_font, 14), width=20)
     frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
         
     global dealer_frame_card_0
@@ -281,7 +280,7 @@ def create_frames_and_buttons ():
     frame_player_cards.grid(row=7, column=0, columnspan=6,  padx=5, pady=5)  
 
     # Add text indicating this section contains the dealer hand:
-    player_frame_card_label = Label(frame_player_cards, text="Your cards", background="#c9344b", foreground="white", font=(game_font, 14), width=50)
+    player_frame_card_label = Label(frame_player_cards, text="Your cards", background="green", foreground="white", font=(game_font, 14), width=25)
     player_frame_card_label.grid(row=7, column=0, columnspan=6, padx=5, pady=5)
 
     global player_frame_card_0
