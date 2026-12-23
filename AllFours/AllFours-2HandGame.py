@@ -47,12 +47,12 @@ global points_this_round_computer
 points_this_round_computer = 0
 
 # These variables stores the high card, low card during each round:
-global current_round_high_card_value
+#global current_round_high_card_value
 global current_round_high_card_name
 global current_round_low_card_value
 global current_round_low_card_name
 
-current_round_high_card_value = 0
+#current_round_high_card_value = 0
 current_round_high_card_name = ''
 current_round_low_card_value = 999
 current_round_low_card_name = ''
@@ -250,7 +250,7 @@ def create_frames_and_buttons ():
 
     # Configure label to show messages for the current round. This label shows messages as the hands are played:
     global winner_of_current_hand_label
-    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 14), width=40)
+    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 18), width=40)
     winner_of_current_hand_label.grid(row=6, column=1, columnspan=4) #, padx=0, pady=0)
 
     # Create frame to hold card 2 for each round:
@@ -391,12 +391,17 @@ def create_frames_and_buttons ():
     current_round_point_summary_text.grid(row=8, column=0, sticky="nsew", padx=20, pady=20)
     current_round_point_summary_text.insert("1.0",'\n  Current round: \n\n  Dealer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
 
+    # Create title for the box which shows the accumulated chalks (points) for this game:
+    global game_point_summary_title
+    game_point_summary_title = Text(frame_right_sidebar, width=10, height=1, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
+    game_point_summary_title.grid(row=9, column=0, sticky="nsew", padx=20, pady=0)
+    game_point_summary_title.insert("1.0",'                                Current game\n\n ')
+
     # Create box which shows the accumulated points for this game:
     global game_point_summary_text
-    game_point_summary_text = Text(frame_right_sidebar, width=15, height=7, wrap="word", background="black", foreground ="white", font=(game_font, 14))
-    game_point_summary_text.grid (row=9, column=0, sticky="nsew", padx=20, pady=20)
-    #game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: \n\n  Player chalks:')    
-    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: ' + str(num_chalks_dealer) + \
+    game_point_summary_text = Text(frame_right_sidebar, width=5, height=5, wrap="word", background="black", foreground ="white", font=(game_font, 14))
+    game_point_summary_text.grid (row=10, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
+    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + str(num_chalks_player))    
 
 ###########################################################################################
@@ -721,7 +726,7 @@ def player_frame_card_0_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -855,7 +860,7 @@ def player_frame_card_1_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name  
@@ -988,7 +993,7 @@ def player_frame_card_2_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name 
@@ -1120,7 +1125,7 @@ def player_frame_card_3_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name 
@@ -1251,7 +1256,7 @@ def player_frame_card_4_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name 
@@ -1384,7 +1389,7 @@ def player_frame_card_5_click (event):
 
     show_board_hand()
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -1703,7 +1708,7 @@ def refresh_round_summary ():
     global points_this_round_computer
     global points_this_round_player
     global round_summary_text
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -1767,7 +1772,7 @@ def refresh_game_summary ():
     global points_this_round_computer
     global points_this_round_player
     global round_summary_text
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -1777,15 +1782,36 @@ def refresh_game_summary ():
 
     print (f"Refreshing game summary...Computer points this round: {points_this_round_computer}, Player points this round: {points_this_round_player}")
     
-    # Determine who gets 1 point for Game for this round:
+    # Grant 1 point for whoever score the most points this round:
     if points_this_round_computer > points_this_round_player:
         num_chalks_dealer += 1
     elif points_this_round_computer < points_this_round_player:
         num_chalks_player += 1
 
+    # Grant 1 point for highest Trump card played this round:
+    my_highest_Trump_card_played = get_highest_Trump_card_played()
+    if my_highest_Trump_card_played.highest_Trump_card_played_by == 'COMPUTER':
+         num_chalks_dealer += 1
+    elif my_highest_Trump_card_played.highest_Trump_card_played_by == 'PLAYER1':
+        num_chalks_player += 1
+
+    # Grant 1 point for lowest Trump card played this round:
+    my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+    if my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'COMPUTER':
+         num_chalks_dealer += 1
+    elif my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'PLAYER1':
+        num_chalks_player += 1
+
+    print (f"Highest Trump card played by {my_highest_Trump_card_played.highest_Trump_card_played_by}")
+    print (f"Highest Trump card {my_highest_Trump_card_played.card_value}")
+
+    print (f"Lowest Trump card played by {my_lowest_Trump_card_played.lowest_Trump_card_played_by}")
+    print (f"Lowest Trump card {my_lowest_Trump_card_played.card_value}")
+
+
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
-    game_point_summary_text.insert ("1.0",'\n  Current game - ' + str(num_chalks_to_win) + ' to win: \n\n  Dealer chalks: ' + str(num_chalks_dealer) + \
+    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + str(num_chalks_player)   ) 
 
 ######################################################################################################################################################################################
@@ -2080,7 +2106,7 @@ def start_new_round():
     global points_this_round_player
     global points_this_round_computer  
 
-    global current_round_high_card_value
+    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -2103,7 +2129,7 @@ def start_new_round():
     trump_card.clear()
     board_hand = [None, None]
 
-    current_round_high_card_value = 0
+    #current_round_high_card_value = 0
     current_round_high_card_name = ''
     current_round_low_card_value = 999
     current_round_low_card_name = ''
