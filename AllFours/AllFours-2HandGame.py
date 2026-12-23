@@ -16,7 +16,7 @@ import time
 global frame_width
 global frame_height
 frame_width = 27
-frame_height = 160
+frame_height = 150
 
 # Variables for tracking total points for the game:
 global num_chalks_to_win
@@ -147,12 +147,13 @@ def create_frames_and_buttons ():
     frame_dealer_cards.grid(row=1, column=0, columnspan=6,  padx=5, pady=5)  
     
     # Add text indicating this section contains the dealer hand:
-    frame_main_board_label = Label(frame_dealer_cards, text="Computer cards", background="#c9344b", foreground="white", font=(game_font, 14), width=90)
+    frame_main_board_label = Label(frame_dealer_cards, text="Computer cards", background="#c9344b", foreground="white", font=(game_font, 14), width=50)
     frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
         
     global dealer_frame_card_0
     dealer_frame_card_0 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    dealer_frame_card_0.grid(row=2, column=0, padx=20, ipadx=40, pady=20)
+    #dealer_frame_card_0.grid(row=2, column=0, padx=20, ipadx=40, pady=20)
+    dealer_frame_card_0.grid(row=2, column=0, padx=0, pady=0, ipadx=40, ipady=40)
 
     global dealer_frame_card_0_label
     dealer_frame_card_0_label = Label(dealer_frame_card_0, text='1. This is a Label.')
@@ -164,7 +165,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_1
     dealer_frame_card_1 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    dealer_frame_card_1.grid(row=2, column=1, padx=20, ipadx=40, pady=20)
+    dealer_frame_card_1.grid(row=2, column=1, padx=0, pady=0, ipadx=40, ipady=40)
 
     global dealer_frame_card_1_label
     dealer_frame_card_1_label = Label(dealer_frame_card_1, text='1. This is a Label.')
@@ -176,7 +177,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_2
     dealer_frame_card_2 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_2.grid(row=2, column=2, padx=20, ipadx=40, pady=20)
+    dealer_frame_card_2.grid(row=2, column=2, padx=0, pady=0, ipadx=40, ipady=40)
 
     global dealer_frame_card_2_label
     dealer_frame_card_2_label = Label(dealer_frame_card_2, text='1. This is a Label.')
@@ -188,7 +189,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_3
     dealer_frame_card_3 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_3.grid(row=2, column=3, padx=20, ipadx=40, pady=20)
+    dealer_frame_card_3.grid(row=2, column=3, padx=0, pady=0, ipadx=40, ipady=40)
 
     global dealer_frame_card_3_label
     dealer_frame_card_3_label = Label(dealer_frame_card_3, text='1. This is a Label.')
@@ -200,7 +201,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_4
     dealer_frame_card_4 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_4.grid(row=2, column=4, padx=20, ipadx=40, pady=20)
+    dealer_frame_card_4.grid(row=2, column=4, padx=0, pady=0, ipadx=40, ipady=40)
 
     global dealer_frame_card_4_label
     dealer_frame_card_4_label = Label(dealer_frame_card_4, text='1. This is a Label.')
@@ -212,7 +213,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_5
     dealer_frame_card_5 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_5.grid(row=2, column=5, padx=20, ipadx=40, pady=20)
+    dealer_frame_card_5.grid(row=2, column=5, padx=0, pady=0, ipadx=40, ipady=40)
 
     global dealer_frame_card_5_label
     dealer_frame_card_5_label = Label(dealer_frame_card_5, text='1. This is a Label.')
@@ -280,12 +281,12 @@ def create_frames_and_buttons ():
     frame_player_cards.grid(row=7, column=0, columnspan=6,  padx=5, pady=5)  
 
     # Add text indicating this section contains the dealer hand:
-    player_frame_card_label = Label(frame_player_cards, text="Your cards", background="#c9344b", foreground="white", font=(game_font, 14), width=90)
+    player_frame_card_label = Label(frame_player_cards, text="Your cards", background="#c9344b", foreground="white", font=(game_font, 14), width=50)
     player_frame_card_label.grid(row=7, column=0, columnspan=6, padx=5, pady=5)
 
     global player_frame_card_0
     player_frame_card_0 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_0.grid(row=8, column=0, padx=20, ipadx=40, pady=20)
+    player_frame_card_0.grid(row=8, column=0, padx=0, pady=0, ipadx=40, ipady=40)
     #player_frame_card_1.bind("<Button-1>", player_frame_card_1_click)
 
     global player_frame_card_0_label
@@ -298,7 +299,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_1
     player_frame_card_1 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_1.grid(row=8, column=1, padx=20, ipadx=40, pady=20)
+    player_frame_card_1.grid(row=8, column=1, padx=0, pady=0, ipadx=40, ipady=40)
     #player_frame_card_2.bind("<Button-1>", player_frame_card_2_click)
 
     global player_frame_card_1_label
@@ -311,7 +312,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_2
     player_frame_card_2 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_2.grid(row=8, column=2, padx=20, ipadx=40, pady=20)
+    player_frame_card_2.grid(row=8, column=2, padx=0, pady=0, ipadx=40, ipady=40)
     #player_frame_card_3.bind("<Button-1>", player_frame_card_3_click)
 
     global player_frame_card_2_label
@@ -324,7 +325,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_3
     player_frame_card_3 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_3.grid(row=8, column=3, padx=20, ipadx=40, pady=20)
+    player_frame_card_3.grid(row=8, column=3, padx=0, pady=0, ipadx=40, ipady=40)
     #player_frame_card_4.bind("<Button-1>", player_frame_card_4_click)
 
     global player_frame_card_3_label
@@ -337,7 +338,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_4
     player_frame_card_4 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_4.grid(row=8, column=4, padx=20, ipadx=40, pady=20)
+    player_frame_card_4.grid(row=8, column=4, padx=0, pady=0, ipadx=40, ipady=40)
     #player_frame_card_5.bind("<Button-1>", player_frame_card_5_click)
 
     global player_frame_card_4_label
@@ -350,7 +351,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_5
     player_frame_card_5 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_5.grid(row=8, column=5, padx=20, ipadx=40, pady=20)
+    player_frame_card_5.grid(row=8, column=5, padx=0, pady=0, ipadx=40, ipady=40)
     ##player_frame_card_6.bind("<Button-1>", player_frame_card_6_click)
 
     global player_frame_card_5_label
@@ -1765,6 +1766,11 @@ def format_num_chalks_for_display(num_chalks):
 
     for counter in range(0,num_chalks):
 
+        # Add a dash ("-") to separate every 5th card:
+        if counter == 5:
+            num_chalks_formatted = num_chalks_formatted + "-"
+
+        # Use vertical separator ("|") to represent chalks. This simulates using matchsticks, which is very common in our family:
         num_chalks_formatted = num_chalks_formatted + "|"
 
     return num_chalks_formatted
@@ -2077,7 +2083,8 @@ def resize_card_image (card):
 
     image_path = "./AllFours/PlayingCardImages/" + card + ".png"
     pil_image = Image.open(image_path)
-    resized_image = pil_image.resize((100, 150), Image.Resampling.LANCZOS)
+    #resized_image = pil_image.resize((100, 150), Image.Resampling.LANCZOS)
+    resized_image = pil_image.resize((frame_width+60, frame_height-20), Image.Resampling.LANCZOS)
     tk_image = ImageTk.PhotoImage(resized_image)
 
     return tk_image 
