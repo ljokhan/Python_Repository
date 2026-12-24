@@ -15,8 +15,10 @@ import time
 # These set the size of the frames which holds the cards:
 global frame_width
 global frame_height
-frame_width = 27
-frame_height = 150
+#frame_width = 20
+#frame_height = 130
+frame_width = 50
+frame_height = 180
 
 # Variables for tracking total points for the game:
 global num_chalks_to_win
@@ -95,15 +97,58 @@ def exit_fullscreen (event=None):
 
 ###########################################################################################
 
+def hide_cards_6_to_12():
+
+    # Hide Player cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
+    player_frame_card_6.grid_remove()
+    player_frame_card_7.grid_remove()
+    player_frame_card_8.grid_remove()
+    player_frame_card_9.grid_remove()
+    player_frame_card_10.grid_remove()
+    player_frame_card_11.grid_remove()
+
+    # Hide Dealer cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
+    dealer_frame_card_6.grid_remove()
+    dealer_frame_card_7.grid_remove()
+    dealer_frame_card_8.grid_remove()
+    dealer_frame_card_9.grid_remove()
+    dealer_frame_card_10.grid_remove()
+    dealer_frame_card_11.grid_remove()
+
+###########################################################################################
+
+    def show_cards_6_to_12():
+
+        # Show Player cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
+        player_frame_card_6.grid()
+        player_frame_card_7.grid()
+        player_frame_card_8.grid()
+        player_frame_card_9.grid()
+        player_frame_card_10.grid()
+        player_frame_card_11.grid()
+
+        # Show Dealer cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
+        dealer_frame_card_6.grid()
+        dealer_frame_card_7.grid()
+        dealer_frame_card_8.grid()
+        dealer_frame_card_9.grid()
+        dealer_frame_card_10.grid()
+        dealer_frame_card_11.grid()
+
+###########################################################################################
+
 def create_frames_and_buttons ():
 
     ###########################################################################################
     # Split main application window into (1) side-bar to display points and (2) main board where cards are played:
     ###########################################################################################
-    root.rowconfigure(0, weight=5)
-    root.columnconfigure(0, weight=0)    
-    root.columnconfigure(1, weight=10)    
-    root.columnconfigure(2, weight=2)
+    root.rowconfigure(0, weight=100)
+    #root.columnconfigure(0, weight=0)    
+    #root.columnconfigure(1, weight=15)    
+    #root.columnconfigure(2, weight=10)
+
+    root.columnconfigure(0, weight=100)    
+    #root.columnconfigure(1, weight=1)
     
     # Prepage image of the back of a playing card, so we can start the game with all cards turned over:
     my_image = resize_card_image("back_of_playing_card")
@@ -111,9 +156,9 @@ def create_frames_and_buttons ():
     ###########################################################################################
     # Create frame for left side-bar:
     ###########################################################################################
-    global frame_left_sidebar
-    frame_left_sidebar = Frame(root, bg="yellow")
-    frame_left_sidebar.grid(row = 0, column=0, sticky="nsew")
+    #global frame_left_sidebar
+    #frame_left_sidebar = Frame(root, bg="yellow")
+    #frame_left_sidebar.grid(row = 0, column=0, sticky="nsew")
 
     ###########################################################################################
     # Create frame where cards are played:
@@ -121,7 +166,11 @@ def create_frames_and_buttons ():
 
     global frame_main_board
     frame_main_board = Frame(root, bg=bgcolor, bd=2)
-    frame_main_board.grid(row = 0, column=1, sticky="nsew")
+    #frame_main_board.grid(row = 0, column=1, sticky="nsew")
+    frame_main_board.grid(row = 0, column=0, sticky="nsew")
+
+    frame_main_board.columnconfigure(0, weight=50)    
+    frame_main_board.columnconfigure(1, weight=50)
 
     # Load the background image with Pillow (supports PNG, JPG, etc.)
     pil_img = Image.open("./AllFours/Images-BackGround/BackgroundRoot.png")
@@ -142,17 +191,17 @@ def create_frames_and_buttons ():
     ###########################################################################################
 
     global frame_dealer_cards
-    frame_dealer_cards = LabelFrame(frame_main_board, width = 1200, height = 20, border=5, background=bgcolor_hands)  
+    frame_dealer_cards = LabelFrame(frame_main_board, width = 1200, height = 5, border=5, background=bgcolor_hands)  
     frame_dealer_cards.grid(row=1, column=0, columnspan=6,  padx=5, pady=5)  
     
     # Add text indicating this section contains the dealer hand:
-    frame_main_board_label = Label(frame_dealer_cards, text="Computer cards", background="green", foreground="white", font=(game_font, 14), width=20)
+    frame_main_board_label = Label(frame_dealer_cards, text="Computer Hand", background="green", foreground="white", font=(game_font, 14), width=20)
     frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
         
     global dealer_frame_card_0
     dealer_frame_card_0 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
     #dealer_frame_card_0.grid(row=2, column=0, padx=20, ipadx=40, pady=20)
-    dealer_frame_card_0.grid(row=2, column=0, padx=0, pady=0, ipadx=40, ipady=40)
+    dealer_frame_card_0.grid(row=2, column=0, padx=0, pady=0, ipadx=40, ipady=10)
 
     global dealer_frame_card_0_label
     dealer_frame_card_0_label = Label(dealer_frame_card_0, text='1. This is a Label.')
@@ -164,7 +213,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_1
     dealer_frame_card_1 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    dealer_frame_card_1.grid(row=2, column=1, padx=0, pady=0, ipadx=40, ipady=40)
+    dealer_frame_card_1.grid(row=2, column=1, padx=0, pady=0, ipadx=40, ipady=10)
 
     global dealer_frame_card_1_label
     dealer_frame_card_1_label = Label(dealer_frame_card_1, text='1. This is a Label.')
@@ -176,7 +225,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_2
     dealer_frame_card_2 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_2.grid(row=2, column=2, padx=0, pady=0, ipadx=40, ipady=40)
+    dealer_frame_card_2.grid(row=2, column=2, padx=0, pady=0, ipadx=40, ipady=10)
 
     global dealer_frame_card_2_label
     dealer_frame_card_2_label = Label(dealer_frame_card_2, text='1. This is a Label.')
@@ -188,7 +237,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_3
     dealer_frame_card_3 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_3.grid(row=2, column=3, padx=0, pady=0, ipadx=40, ipady=40)
+    dealer_frame_card_3.grid(row=2, column=3, padx=0, pady=0, ipadx=40, ipady=10)
 
     global dealer_frame_card_3_label
     dealer_frame_card_3_label = Label(dealer_frame_card_3, text='1. This is a Label.')
@@ -200,7 +249,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_4
     dealer_frame_card_4 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_4.grid(row=2, column=4, padx=0, pady=0, ipadx=40, ipady=40)
+    dealer_frame_card_4.grid(row=2, column=4, padx=0, pady=0, ipadx=40, ipady=10)
 
     global dealer_frame_card_4_label
     dealer_frame_card_4_label = Label(dealer_frame_card_4, text='1. This is a Label.')
@@ -212,7 +261,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_5
     dealer_frame_card_5 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_5.grid(row=2, column=5, padx=0, pady=0, ipadx=40, ipady=40)
+    dealer_frame_card_5.grid(row=2, column=5, padx=0, pady=0, ipadx=40, ipady=10)
 
     global dealer_frame_card_5_label
     dealer_frame_card_5_label = Label(dealer_frame_card_5, text='1. This is a Label.')
@@ -221,6 +270,78 @@ def create_frames_and_buttons ():
     # Add image of overturned card:
     dealer_frame_card_5_label.configure(image=my_image)
     dealer_frame_card_5_label.image = my_image 
+
+    global dealer_frame_card_6
+    dealer_frame_card_6 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_6.grid(row=3, column=0, padx=0, pady=0, ipadx=0, ipady=0)
+
+    #global dealer_frame_card_6_label
+    dealer_frame_card_6_label = Label(dealer_frame_card_6, text='')
+    dealer_frame_card_6_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    dealer_frame_card_6_label.configure(image=my_image)
+    dealer_frame_card_6_label.image = my_image
+
+    global dealer_frame_card_7
+    dealer_frame_card_7 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_7.grid(row=3, column=1, padx=0, pady=0, ipadx=0, ipady=0)
+
+    #global dealer_frame_card_6_label
+    dealer_frame_card_7_label = Label(dealer_frame_card_7, text='')
+    dealer_frame_card_7_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    dealer_frame_card_7_label.configure(image=my_image)
+    dealer_frame_card_7_label.image = my_image
+
+    global dealer_frame_card_8
+    dealer_frame_card_8 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_8.grid(row=3, column=2, padx=0, pady=0, ipadx=0, ipady=0)
+
+    #global dealer_frame_card_6_label
+    dealer_frame_card_8_label = Label(dealer_frame_card_8, text='')
+    dealer_frame_card_8_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    dealer_frame_card_8_label.configure(image=my_image)
+    dealer_frame_card_8_label.image = my_image
+
+    global dealer_frame_card_9
+    dealer_frame_card_9 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_9.grid(row=3, column=3, padx=0, pady=0, ipadx=0, ipady=0)
+
+    #global dealer_frame_card_6_label
+    dealer_frame_card_9_label = Label(dealer_frame_card_9, text='')
+    dealer_frame_card_9_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    dealer_frame_card_9_label.configure(image=my_image)
+    dealer_frame_card_9_label.image = my_image    
+
+    global dealer_frame_card_10
+    dealer_frame_card_10 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_10.grid(row=3, column=4, padx=0, pady=0, ipadx=0, ipady=0)
+
+    #global dealer_frame_card_6_label
+    dealer_frame_card_10_label = Label(dealer_frame_card_10, text='')
+    dealer_frame_card_10_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    dealer_frame_card_10_label.configure(image=my_image)
+    dealer_frame_card_10_label.image = my_image      
+
+    global dealer_frame_card_11
+    dealer_frame_card_11 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_11.grid(row=3, column=5, padx=0, pady=0, ipadx=0, ipady=0)
+
+    #global dealer_frame_card_6_label
+    dealer_frame_card_11_label = Label(dealer_frame_card_11, text='')
+    dealer_frame_card_11_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    dealer_frame_card_11_label.configure(image=my_image)
+    dealer_frame_card_11_label.image = my_image       
 
     ##########################################################################################################################
     # Create frames to show cards that are played within each round:
@@ -236,7 +357,7 @@ def create_frames_and_buttons ():
     global round_frame_card_0
     round_frame_card_0 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
     #round_frame_card_0.grid(row=4, column=1) #, padx=20, ipadx=40, pady=20)
-    round_frame_card_0.grid(row=4, column=2)
+    round_frame_card_0.grid(row=4, column=0)
 
     global round_frame_card_0_label   
     round_frame_card_0_label = Label(round_frame_card_0)
@@ -250,13 +371,13 @@ def create_frames_and_buttons ():
 
     # Configure label to show messages for the current round. This label shows messages as the hands are played:
     global winner_of_current_hand_label
-    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 18), width=40)
-    winner_of_current_hand_label.grid(row=6, column=1, columnspan=4) #, padx=0, pady=0)
+    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 18), width=20)
+    winner_of_current_hand_label.grid(row=6, column=0, columnspan=4) #, padx=0, pady=0)
 
     # Create frame to hold card 2 for each round:
     global round_frame_card_1
     round_frame_card_1 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
-    round_frame_card_1.grid(row=4, column=3) #, padx=20, ipadx=40, pady=20)
+    round_frame_card_1.grid(row=4, column=1) #, padx=20, ipadx=40, pady=20)
 
     global round_frame_card_1_label
     round_frame_card_1_label = Label(round_frame_card_1)
@@ -280,12 +401,12 @@ def create_frames_and_buttons ():
     frame_player_cards.grid(row=7, column=0, columnspan=6,  padx=5, pady=5)  
 
     # Add text indicating this section contains the dealer hand:
-    player_frame_card_label = Label(frame_player_cards, text="Your cards", background="green", foreground="white", font=(game_font, 14), width=25)
+    player_frame_card_label = Label(frame_player_cards, text="Your Hand", background="green", foreground="white", font=(game_font, 14), width=25)
     player_frame_card_label.grid(row=7, column=0, columnspan=6, padx=5, pady=5)
 
     global player_frame_card_0
     player_frame_card_0 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_0.grid(row=8, column=0, padx=0, pady=0, ipadx=40, ipady=40)
+    player_frame_card_0.grid(row=8, column=0, padx=0, pady=0, ipadx=40, ipady=10)
     #player_frame_card_1.bind("<Button-1>", player_frame_card_1_click)
 
     global player_frame_card_0_label
@@ -298,7 +419,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_1
     player_frame_card_1 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_1.grid(row=8, column=1, padx=0, pady=0, ipadx=40, ipady=40)
+    player_frame_card_1.grid(row=8, column=1, padx=0, pady=0, ipadx=40, ipady=10)
     #player_frame_card_2.bind("<Button-1>", player_frame_card_2_click)
 
     global player_frame_card_1_label
@@ -311,7 +432,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_2
     player_frame_card_2 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_2.grid(row=8, column=2, padx=0, pady=0, ipadx=40, ipady=40)
+    player_frame_card_2.grid(row=8, column=2, padx=0, pady=0, ipadx=40, ipady=10)
     #player_frame_card_3.bind("<Button-1>", player_frame_card_3_click)
 
     global player_frame_card_2_label
@@ -324,7 +445,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_3
     player_frame_card_3 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_3.grid(row=8, column=3, padx=0, pady=0, ipadx=40, ipady=40)
+    player_frame_card_3.grid(row=8, column=3, padx=0, pady=0, ipadx=40, ipady=10)
     #player_frame_card_4.bind("<Button-1>", player_frame_card_4_click)
 
     global player_frame_card_3_label
@@ -337,7 +458,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_4
     player_frame_card_4 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_4.grid(row=8, column=4, padx=0, pady=0, ipadx=40, ipady=40)
+    player_frame_card_4.grid(row=8, column=4, padx=0, pady=0, ipadx=40, ipady=10)
     #player_frame_card_5.bind("<Button-1>", player_frame_card_5_click)
 
     global player_frame_card_4_label
@@ -350,7 +471,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_5
     player_frame_card_5 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_5.grid(row=8, column=5, padx=0, pady=0, ipadx=40, ipady=40)
+    player_frame_card_5.grid(row=8, column=5, padx=0, pady=0, ipadx=40, ipady=10)
     ##player_frame_card_6.bind("<Button-1>", player_frame_card_6_click)
 
     global player_frame_card_5_label
@@ -361,6 +482,80 @@ def create_frames_and_buttons ():
     player_frame_card_5_label.configure(image=my_image)
     player_frame_card_5_label.image = my_image   
 
+    global player_frame_card_6
+    player_frame_card_6 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_6.grid(row=9, column=0, padx=0, pady=0, ipadx=0, ipady=0)
+    ##player_frame_card_6.bind("<Button-1>", player_frame_card_6_click)
+
+    global player_frame_card_6_label
+    player_frame_card_6_label = Label(player_frame_card_6, text='1. This is a Label.')
+    player_frame_card_6_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    player_frame_card_6_label.configure(image=my_image)
+    player_frame_card_6_label.image = my_image   
+    
+    global player_frame_card_7
+    player_frame_card_7 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_7.grid(row=9, column=1, padx=0, pady=0, ipadx=0, ipady=0)
+    ##player_frame_card_6.bind("<Button-1>", player_frame_card_6_click)
+
+    global player_frame_card_7_label
+    player_frame_card_7_label = Label(player_frame_card_7, text='1. This is a Label.')
+    player_frame_card_7_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    player_frame_card_7_label.configure(image=my_image)
+    player_frame_card_7_label.image = my_image   
+
+    global player_frame_card_8
+    player_frame_card_8 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_8.grid(row=9, column=2, padx=0, pady=0, ipadx=0, ipady=0)
+
+    global player_frame_card_8_label
+    player_frame_card_8_label = Label(player_frame_card_8, text='1. This is a Label.')
+    player_frame_card_8_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    player_frame_card_8_label.configure(image=my_image)
+    player_frame_card_8_label.image = my_image  
+
+    global player_frame_card_9
+    player_frame_card_9 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_9.grid(row=9, column=3, padx=0, pady=0, ipadx=0, ipady=0)
+
+    global player_frame_card_9_label
+    player_frame_card_9_label = Label(player_frame_card_9, text='1. This is a Label.')
+    player_frame_card_9_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    player_frame_card_9_label.configure(image=my_image)
+    player_frame_card_9_label.image = my_image  
+
+    global player_frame_card_10
+    player_frame_card_10 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_10.grid(row=9, column=4, padx=0, pady=0, ipadx=0, ipady=0)
+
+    global player_frame_card_10_label
+    player_frame_card_10_label = Label(player_frame_card_10, text='1. This is a Label.')
+    player_frame_card_10_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    player_frame_card_10_label.configure(image=my_image)
+    player_frame_card_10_label.image = my_image      
+
+    global player_frame_card_11
+    player_frame_card_11 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_11.grid(row=9, column=5, padx=0, pady=0, ipadx=0, ipady=0)
+
+    global player_frame_card_11_label
+    player_frame_card_11_label = Label(player_frame_card_11, text='1. This is a Label.')
+    player_frame_card_11_label.place(x=0, y=5)
+
+    # Add image of overturned card:
+    player_frame_card_11_label.configure(image=my_image)
+    player_frame_card_11_label.image = my_image     
+   
     ###########################################################################################
     # Create frames, buttons and counters for right side-bar:
     ###########################################################################################
@@ -393,7 +588,7 @@ def create_frames_and_buttons ():
 
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
     global current_round_point_summary_text
-    current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=13, wrap="word", background="black", foreground ="white", font=(game_font, 14))
+    current_round_point_summary_text = Text(frame_right_sidebar, width=20, height=13, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     current_round_point_summary_text.grid(row=9, column=0, sticky="nsew", padx=20, pady=20)
     current_round_point_summary_text.insert("1.0",'\n  Computer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
 
@@ -409,6 +604,9 @@ def create_frames_and_buttons ():
     game_point_summary_text.grid (row=11, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + str(num_chalks_player))    
+
+    # Hide cards 6 to 12:
+    hide_cards_6_to_12()
 
 ###########################################################################################
 
@@ -1765,12 +1963,12 @@ def format_num_chalks_for_display(num_chalks):
 
     for counter in range(0,num_chalks):
 
-        # Add a dash ("-") to separate every 5th card:
-        if counter == 5:
-            num_chalks_formatted = num_chalks_formatted + "-"
-
         # Use vertical separator ("|") to represent chalks. This simulates using matchsticks, which is very common in our family:
         num_chalks_formatted = num_chalks_formatted + "|"
+
+        # Add a dash ("-") to separate every 5th card:
+        if counter > 0 and (1+counter) % 5 == 0 and counter != num_chalks :
+            num_chalks_formatted = num_chalks_formatted + "-"        
 
     return num_chalks_formatted
 
