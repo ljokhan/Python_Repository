@@ -117,23 +117,23 @@ def hide_cards_6_to_12():
 
 ###########################################################################################
 
-    def show_cards_6_to_12():
+def show_cards_6_to_12():
 
-        # Show Player cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
-        player_frame_card_6.grid()
-        player_frame_card_7.grid()
-        player_frame_card_8.grid()
-        player_frame_card_9.grid()
-        player_frame_card_10.grid()
-        player_frame_card_11.grid()
+    # Show Player cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
+    player_frame_card_6.grid()
+    player_frame_card_7.grid()
+    player_frame_card_8.grid()
+    player_frame_card_9.grid()
+    player_frame_card_10.grid()
+    player_frame_card_11.grid()
 
-        # Show Dealer cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
-        dealer_frame_card_6.grid()
-        dealer_frame_card_7.grid()
-        dealer_frame_card_8.grid()
-        dealer_frame_card_9.grid()
-        dealer_frame_card_10.grid()
-        dealer_frame_card_11.grid()
+    # Show Dealer cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
+    dealer_frame_card_6.grid()
+    dealer_frame_card_7.grid()
+    dealer_frame_card_8.grid()
+    dealer_frame_card_9.grid()
+    dealer_frame_card_10.grid()
+    dealer_frame_card_11.grid()
 
 ###########################################################################################
 
@@ -577,14 +577,20 @@ def create_frames_and_buttons ():
     trump_label.image = my_image 
 
     # Create button to shuffle the deck:
+    global shuffle_button
     shuffle_button = Button(frame_right_sidebar, text="Start New Round", command=start_new_round)
     shuffle_button.grid(row=1, column=0, padx=5, pady=5)
+
+    # Create button to for user to "beg" (or ask for an additional 6 cards):
+    global beg_button
+    beg_button = Button(frame_right_sidebar, text="Beg for 6 More Cards", command=start_new_round)
+    beg_button.grid(row=2, column=0, padx=5, pady=5)
 
     # Create title for the box which shows the points for this round:
     global current_round_point_summary_title
     current_round_point_summary_title = Text(frame_right_sidebar, width=10, height=2, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
     current_round_point_summary_title.grid(row=8, column=0, sticky="nsew", padx=20, pady=0)
-    current_round_point_summary_title.insert("1.0",'\n                             Current Round')
+    current_round_point_summary_title.insert("1.0",'\n           Current Round')
 
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
     global current_round_point_summary_text
@@ -596,7 +602,7 @@ def create_frames_and_buttons ():
     global game_point_summary_title
     game_point_summary_title = Text(frame_right_sidebar, width=10, height=1, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
     game_point_summary_title.grid(row=10, column=0, sticky="nsew", padx=20, pady=0)
-    game_point_summary_title.insert("1.0",'                                Current game\n\n ')
+    game_point_summary_title.insert("1.0",'           Current game\n\n ')
 
     # Create box which shows the accumulated points for this game:
     global game_point_summary_text
@@ -900,16 +906,6 @@ def play_turn (player_or_computer):
         #y_image = resize_card_image("blank_card")
         ##ealer_frame_card_1_label.configure(image=my_image)
         #dealer_frame_card_1_label.image = my_image 
-
-###########################################################################################
-
-#def is_current_hand_over():
-
-    # This function determines if the current hand is over. A hand is over when both players have played a card.
-    #if board_hand[0] is None and board_hand[1] is None:
-    #    return True
-    #else:
-        #return False
 
 ###########################################################################################
 
@@ -1897,6 +1893,9 @@ def is_this_hand_over ():
         
         # Refresh the game summary with the results:
         refresh_game_summary()
+
+        # Turn on the shuffle button:
+        shuffle_button.grid()
         
         return True
     
@@ -2323,6 +2322,8 @@ def start_new_round():
     global JackHangedBy
     global JackEscapedBy
 
+    global shuffle_button
+
     JackHangedBy = ""
     JackEscapedBy = ""
 
@@ -2347,6 +2348,10 @@ def start_new_round():
     JackHangedBy = ""
     JackEscapedBy = ""
 
+    # Enable the shuffle button during the start of every new round. Also disable the "beg"button:
+    shuffle_button.grid()
+    beg_button.grid_remove()
+
     # Clear the board for the next round of play:
     clear_board_for_next_round()
 
@@ -2370,6 +2375,10 @@ def start_new_round():
 
     # Place cards in the frames:
     put_cards_in_frames()
+
+    # Disable the shuffle button during the start of every new round. Also enable the beg button:
+    shuffle_button.grid_remove()
+    beg_button.grid()
 
     # Player gets 1st turn to play:
     play_turn ('PLAYER1')
