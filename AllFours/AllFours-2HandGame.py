@@ -17,7 +17,7 @@ global frame_width
 global frame_height
 #frame_width = 20
 #frame_height = 130
-frame_width = 50
+frame_width = 45
 frame_height = 180
 
 # Variables for tracking total points for the game:
@@ -275,7 +275,7 @@ def create_frames_and_buttons ():
     dealer_frame_card_6 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
     dealer_frame_card_6.grid(row=3, column=0, padx=0, pady=0, ipadx=0, ipady=0)
 
-    #global dealer_frame_card_6_label
+    global dealer_frame_card_6_label
     dealer_frame_card_6_label = Label(dealer_frame_card_6, text='')
     dealer_frame_card_6_label.place(x=0, y=5)
 
@@ -287,7 +287,7 @@ def create_frames_and_buttons ():
     dealer_frame_card_7 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
     dealer_frame_card_7.grid(row=3, column=1, padx=0, pady=0, ipadx=0, ipady=0)
 
-    #global dealer_frame_card_6_label
+    global dealer_frame_card_7_label
     dealer_frame_card_7_label = Label(dealer_frame_card_7, text='')
     dealer_frame_card_7_label.place(x=0, y=5)
 
@@ -299,7 +299,7 @@ def create_frames_and_buttons ():
     dealer_frame_card_8 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
     dealer_frame_card_8.grid(row=3, column=2, padx=0, pady=0, ipadx=0, ipady=0)
 
-    #global dealer_frame_card_6_label
+    global dealer_frame_card_8_label
     dealer_frame_card_8_label = Label(dealer_frame_card_8, text='')
     dealer_frame_card_8_label.place(x=0, y=5)
 
@@ -311,7 +311,7 @@ def create_frames_and_buttons ():
     dealer_frame_card_9 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
     dealer_frame_card_9.grid(row=3, column=3, padx=0, pady=0, ipadx=0, ipady=0)
 
-    #global dealer_frame_card_6_label
+    global dealer_frame_card_9_label
     dealer_frame_card_9_label = Label(dealer_frame_card_9, text='')
     dealer_frame_card_9_label.place(x=0, y=5)
 
@@ -323,7 +323,7 @@ def create_frames_and_buttons ():
     dealer_frame_card_10 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
     dealer_frame_card_10.grid(row=3, column=4, padx=0, pady=0, ipadx=0, ipady=0)
 
-    #global dealer_frame_card_6_label
+    global dealer_frame_card_10_label
     dealer_frame_card_10_label = Label(dealer_frame_card_10, text='')
     dealer_frame_card_10_label.place(x=0, y=5)
 
@@ -335,7 +335,7 @@ def create_frames_and_buttons ():
     dealer_frame_card_11 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
     dealer_frame_card_11.grid(row=3, column=5, padx=0, pady=0, ipadx=0, ipady=0)
 
-    #global dealer_frame_card_6_label
+    global dealer_frame_card_11_label
     dealer_frame_card_11_label = Label(dealer_frame_card_11, text='')
     dealer_frame_card_11_label.place(x=0, y=5)
 
@@ -583,8 +583,11 @@ def create_frames_and_buttons ():
 
     # Create button to for user to "beg" (or ask for an additional 6 cards):
     global beg_button
-    beg_button = Button(frame_right_sidebar, text="Beg for 6 More Cards", command=start_new_round)
+    beg_button = Button(frame_right_sidebar, text="Beg for 6 More Cards", command=beg_for_6_more_cards)
     beg_button.grid(row=2, column=0, padx=5, pady=5)
+
+    # Set "beg" button to hidden:
+    beg_button.grid_remove()
 
     # Create title for the box which shows the points for this round:
     global current_round_point_summary_title
@@ -2095,7 +2098,60 @@ def deal_cards ():
 
     # Now sort the cards in each player's hand by card suit and then by card value:
     player_1_hand.sort(key=lambda x: (x.card_suit, x.card_value))
-    
+
+###########################################################################################
+
+def deal_6_more_cards ():
+
+    global num_cards_per_player
+    global beg_button
+
+    # Increase # cards per player from 6 to 12:
+    num_cards_per_player = 12
+
+    # Deal cards to each player one at a time until each player has the required number of cards:
+    for counter_deal_cards in range(6, num_cards_per_player):
+
+        # Pick a random card:
+        one_card = random.choice(deck_of_cards)
+
+        # Add random card to the player hand:
+        one_card.board_location = 'P' + counter_deal_cards.__str__()
+        player_1_hand.append (one_card)
+        deck_of_cards.remove (one_card)
+
+        # Pick another random card:
+        one_card = random.choice(deck_of_cards)
+
+        # Add random card to the computer hand:
+        one_card.board_location = 'D' + counter_deal_cards.__str__()
+        computer_hand.append (one_card)
+        deck_of_cards.remove (one_card)
+
+    print (f"Number of cards in player_1_hand: {len(player_1_hand)}")
+    print (f"Number of cards in computer_hand: {len(computer_hand)}")
+
+    # Now sort the cards in each player's hand by card suit and then by card value:
+    player_1_hand.sort(key=lambda x: (x.card_suit, x.card_value))
+
+    # Hide the beg button, because you can only beg once:
+    beg_button.grid_remove()
+
+###########################################################################################
+
+def beg_for_6_more_cards():
+
+    # Deal 6 more cards:
+    deal_6_more_cards()
+
+    # Unhide cards 6-12, so now the game is played with 12 cards instead of 6:
+    show_cards_6_to_12()
+
+    # Place 12 new cards into frames:
+    put_12_cards_in_frames()
+
+    # Kick new card as Trump:
+
 ###########################################################################################
 
 def kick_trump_card (player_or_computer):
@@ -2152,7 +2208,7 @@ def kick_trump_card (player_or_computer):
 
 ###########################################################################################
 
-def put_cards_in_frames ():
+def put_6_cards_in_frames ():
     
     #######################################################################################
     # Trump card section:
@@ -2270,7 +2326,166 @@ def put_cards_in_frames ():
     # Indicate to user they can start playing:
     #player_frame_card_label = Label(frame_main_board, text="Your hand", background="red", foreground="white", font=("Arial", 12, "bold"), width=100)
     #player_frame_card_label.grid(row=5, column=0, columnspan=6, padx=5, pady=5)
+
+
+def put_12_cards_in_frames ():
     
+    #######################################################################################
+    # Trump card section:
+    #######################################################################################
+    
+    # Place the trump card in its frame:
+    my_image = resize_card_image(trump_card[0].card_name)
+    trump_label.configure(image=my_image)
+    trump_label.image = my_image 
+
+    #######################################################################################
+    # Dealer card section
+    #######################################################################################
+    my_image = resize_card_image(computer_hand[0].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_0_label.configure(image=my_image)
+    dealer_frame_card_0_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D0'
+
+    my_image = resize_card_image(computer_hand[1].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_1_label.configure(image=my_image)
+    dealer_frame_card_1_label.image = my_image  
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D1'
+
+    my_image = resize_card_image(computer_hand[2].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_2_label.configure(image=my_image)
+    dealer_frame_card_2_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D2'
+
+    my_image = resize_card_image(computer_hand[3].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_3_label.configure(image=my_image)
+    dealer_frame_card_3_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D3'
+
+    my_image = resize_card_image(computer_hand[4].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_4_label.configure(image=my_image)
+    dealer_frame_card_4_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D4'    
+
+    my_image = resize_card_image(computer_hand[5].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_5_label.configure(image=my_image)
+    dealer_frame_card_5_label.image = my_image      
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D5'           
+
+    #######################################################################################
+    # Player card section
+    #######################################################################################
+
+    # Place the player cards in their frames:
+    my_image = resize_card_image(player_1_hand[0].card_name)
+    player_frame_card_0_label.configure(image=my_image)
+    player_frame_card_0_label.image = my_image 
+    #player_frame_card_1_label.bind("<Button-1>", player_frame_card_1_click)
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[0].card_location = 'P0'
+
+    my_image = resize_card_image(player_1_hand[1].card_name)
+    player_frame_card_1_label.configure(image=my_image)
+    player_frame_card_1_label.image = my_image 
+    #player_frame_card_2_label.bind("<Button-1>", player_frame_card_2_click)
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[0].card_location = 'P1'    
+
+    my_image = resize_card_image(player_1_hand[2].card_name)
+    player_frame_card_2_label.configure(image=my_image)
+    player_frame_card_2_label.image = my_image 
+    #player_frame_card_3_label.bind("<Button-1>", player_frame_card_3_click)
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[0].card_location = 'P2'    
+
+    my_image = resize_card_image(player_1_hand[3].card_name)
+    player_frame_card_3_label.configure(image=my_image)
+    player_frame_card_3_label.image = my_image 
+    #player_frame_card_4_label.bind("<Button-1>", player_frame_card_4_click)
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[0].card_location = 'P3'    
+
+    my_image = resize_card_image(player_1_hand[4].card_name)
+    player_frame_card_4_label.configure(image=my_image)
+    player_frame_card_4_label.image = my_image 
+    #player_frame_card_5_label.bind("<Button-1>", player_frame_card_5_click)
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[0].card_location = 'P4'    
+
+    my_image = resize_card_image(player_1_hand[5].card_name)
+    player_frame_card_5_label.configure(image=my_image)
+    player_frame_card_5_label.image = my_image 
+    #player_frame_card_6_label.bind("<Button-1>", player_frame_card_6_click)   
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[0].card_location = 'P5'     
+
+    my_image = resize_card_image(player_1_hand[6].card_name)
+    player_frame_card_6_label.configure(image=my_image)
+    player_frame_card_6_label.image = my_image 
+    #player_frame_card_6_label.bind("<Button-1>", player_frame_card_6_click)   
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[6].card_location = 'P6' 
+
+    my_image = resize_card_image(player_1_hand[7].card_name)
+    player_frame_card_7_label.configure(image=my_image)
+    player_frame_card_7_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[7].card_location = 'P7'
+
+    my_image = resize_card_image(player_1_hand[8].card_name)
+    player_frame_card_8_label.configure(image=my_image)
+    player_frame_card_8_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[8].card_location = 'P8'
+
+    my_image = resize_card_image(player_1_hand[9].card_name)
+    player_frame_card_9_label.configure(image=my_image)
+    player_frame_card_9_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[9].card_location = 'P9'
+
+    my_image = resize_card_image(player_1_hand[10].card_name)
+    player_frame_card_10_label.configure(image=my_image)
+    player_frame_card_10_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[10].card_location = 'P10'
+
+    my_image = resize_card_image(player_1_hand[11].card_name)
+    player_frame_card_11_label.configure(image=my_image)
+    player_frame_card_11_label.image = my_image 
+
+    # Update location so we know which card is in which position on the screen:
+    player_1_hand[11].card_location = 'P11'
+
 ###########################################################################################
 
 def resize_card_image (card):
@@ -2348,6 +2563,9 @@ def start_new_round():
     JackHangedBy = ""
     JackEscapedBy = ""
 
+    # At the start of every round, hide cards 6-12. They are only used after a user "begs" for 6 more cards:
+    hide_cards_6_to_12()
+
     # Enable the shuffle button during the start of every new round. Also disable the "beg"button:
     shuffle_button.grid()
     beg_button.grid_remove()
@@ -2374,7 +2592,7 @@ def start_new_round():
 
 
     # Place cards in the frames:
-    put_cards_in_frames()
+    put_6_cards_in_frames()
 
     # Disable the shuffle button during the start of every new round. Also enable the beg button:
     shuffle_button.grid_remove()
