@@ -667,8 +667,9 @@ def get_highest_Trump_card_played():
 
 def dealer_chooses_card():
 
-    # Determine's which card the dealer will play:
+    global num_cards_per_player
 
+    # Determine's which card the dealer will play:
     if board_hand[0] is not None:
 
         # Get which suit was played by Player 1:
@@ -676,7 +677,7 @@ def dealer_chooses_card():
 
         # Create a list of indexes for computer hand with  cards in same suit played by Player 1:
         list_of_indexes = []
-        for cardindex in range (0,6):
+        for cardindex in range (0, num_cards_per_player):
             if computer_hand[cardindex] != None and computer_hand[cardindex].card_suit == suit_to_find:
                 list_of_indexes.append (cardindex)
 
@@ -688,11 +689,11 @@ def dealer_chooses_card():
 
         else:
             # Computer hand does not have any cards in the same suit Player 1 played, so randomly choose any of the cards:
-            random_card_index = random.randint(0,5)
+            random_card_index = random.randint(0, num_cards_per_player-1)
 
             # Keep getting random cards from Computer hand until you get a valid one:
             while computer_hand[random_card_index] == None:
-                random_card_index = random.randint(0,5)
+                random_card_index = random.randint(0, num_cards_per_player-1)
 
         # This is the card to return:
         card_to_return = computer_hand[random_card_index]
@@ -712,7 +713,7 @@ def dealer_chooses_card():
         
         # Create a list of indexes for computer hand:
         list_of_indexes = []
-        for cardindex in range (0,6):
+        for cardindex in range (0,num_cards_per_player):
             if computer_hand[cardindex] != None:
                 list_of_indexes.append (cardindex)
 
@@ -756,6 +757,8 @@ def clear_board_for_next_round():
 
 def enable_or_disable_player_1 (enable_or_disable):
 
+    global num_cards_per_player
+
     if enable_or_disable.upper() == 'ENABLE' and num_cards_per_player == 6:
 
         player_frame_card_0.bind("<Button-1>", player_frame_card_0_click)
@@ -782,12 +785,12 @@ def enable_or_disable_player_1 (enable_or_disable):
         player_frame_card_4.bind("<Button-1>", player_frame_card_4_click)
         player_frame_card_5.bind("<Button-1>", player_frame_card_5_click)
 
-        player_frame_card_6.bind("<Button-1>", player_frame_card_5_click)
-        player_frame_card_7.bind("<Button-1>", player_frame_card_5_click)
-        player_frame_card_8.bind("<Button-1>", player_frame_card_5_click)
-        player_frame_card_9.bind("<Button-1>", player_frame_card_5_click)
-        player_frame_card_10.bind("<Button-1>", player_frame_card_5_click)
-        player_frame_card_11.bind("<Button-1>", player_frame_card_5_click)
+        player_frame_card_6.bind("<Button-1>", player_frame_card_6_click)
+        player_frame_card_7.bind("<Button-1>", player_frame_card_7_click)
+        player_frame_card_8.bind("<Button-1>", player_frame_card_8_click)
+        player_frame_card_9.bind("<Button-1>", player_frame_card_9_click)
+        player_frame_card_10.bind("<Button-1>", player_frame_card_10_click)
+        player_frame_card_11.bind("<Button-1>", player_frame_card_11_click)
         
         # Bind labels to function which handles player clicks:
         player_frame_card_0_label.bind("<Button-1>", player_frame_card_0_click)
@@ -797,12 +800,12 @@ def enable_or_disable_player_1 (enable_or_disable):
         player_frame_card_4_label.bind("<Button-1>", player_frame_card_4_click)
         player_frame_card_5_label.bind("<Button-1>", player_frame_card_5_click)
 
-        player_frame_card_6_label.bind("<Button-1>", player_frame_card_0_click)
-        player_frame_card_7_label.bind("<Button-1>", player_frame_card_0_click)
-        player_frame_card_8_label.bind("<Button-1>", player_frame_card_1_click)
-        player_frame_card_9_label.bind("<Button-1>", player_frame_card_2_click)
-        player_frame_card_10_label.bind("<Button-1>", player_frame_card_3_click)
-        player_frame_card_11_label.bind("<Button-1>", player_frame_card_4_click)
+        player_frame_card_6_label.bind("<Button-1>", player_frame_card_6_click)
+        player_frame_card_7_label.bind("<Button-1>", player_frame_card_7_click)
+        player_frame_card_8_label.bind("<Button-1>", player_frame_card_8_click)
+        player_frame_card_9_label.bind("<Button-1>", player_frame_card_9_click)
+        player_frame_card_10_label.bind("<Button-1>", player_frame_card_10_click)
+        player_frame_card_11_label.bind("<Button-1>", player_frame_card_11_click)
     
     elif enable_or_disable.upper() == 'DISABLE':
 
@@ -951,10 +954,41 @@ def play_turn (player_or_computer):
             dealer_frame_card_5_label.configure(image=my_image)
             dealer_frame_card_5_label.image = my_image 
 
-        # Generate image of a blank card and place it in dealer's hand:
-        #y_image = resize_card_image("blank_card")
-        ##ealer_frame_card_1_label.configure(image=my_image)
-        #dealer_frame_card_1_label.image = my_image 
+        elif board_hand[1].board_location[1] == "6":
+            computer_hand[6] = None
+            my_image = resize_card_image("blank_card")
+            dealer_frame_card_5_label.configure(image=my_image)
+            dealer_frame_card_5_label.image = my_image 
+
+        elif board_hand[1].board_location[1] == "7":
+            computer_hand[7] = None
+            my_image = resize_card_image("blank_card")
+            dealer_frame_card_7_label.configure(image=my_image)
+            dealer_frame_card_7_label.image = my_image                        
+
+        elif board_hand[1].board_location[1] == "8":
+            computer_hand[8] = None
+            my_image = resize_card_image("blank_card")
+            dealer_frame_card_8_label.configure(image=my_image)
+            dealer_frame_card_8_label.image = my_image 
+
+        elif board_hand[1].board_location[1] == "9":
+            computer_hand[9] = None
+            my_image = resize_card_image("blank_card")
+            dealer_frame_card_9_label.configure(image=my_image)
+            dealer_frame_card_9_label.image = my_image   
+
+        elif board_hand[1].board_location[1] == "10":
+            computer_hand[10] = None
+            my_image = resize_card_image("blank_card")
+            dealer_frame_card_10_label.configure(image=my_image)
+            dealer_frame_card_10_label.image = my_image 
+
+        elif board_hand[1].board_location[1] == "11":
+            computer_hand[11] = None
+            my_image = resize_card_image("blank_card")
+            dealer_frame_card_11_label.configure(image=my_image)
+            dealer_frame_card_11_label.image = my_image   
 
 ###########################################################################################
 
@@ -1760,8 +1794,765 @@ def player_frame_card_5_click (event):
             play_turn ('PLAYER1') 
 
     print ("Exitings player_frame_card_5_click")
+  
+#####################################################################################################################################################
 
-###########################################################################################
+def player_frame_card_6_click (event):
+
+    print("Player card 6 was clicked")
+
+    show_board_hand()
+
+    #global current_round_high_card_value
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+
+    # Player clicked the card to play, so move the card from the player hand to the board:
+    board_hand[0] = player_1_hand[6]
+
+    # Generate image to place on the board:
+    my_image = resize_card_image(board_hand[0].card_name)
+    round_frame_card_0_label.configure(image=my_image)
+    round_frame_card_0_label.image = my_image  
+
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
+    # Get highest Trump card played from history of all cards played:
+    my_highest_Trump_card_played = get_highest_Trump_card_played()
+
+    # Is this the highest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is None:
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is not None and board_hand[0].card_value > my_highest_Trump_card_played.card_value:
+
+        # Clear the highest Trump card flag from history:
+        clear_highest_Trump_card_played_flag()
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    # Get lowest Trump card played from history of all cards played:
+    my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+
+    # Is this the lowest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+        
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+
+        # Clear the lowest Trump card flag from history:   
+        clear_lowest_Trump_card_played_flag()
+
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    # Add player card to the list of cards that have been used:
+    used_deck_of_cards.append (board_hand[0])
+    
+    # Replace the player card with NULL:
+    player_1_hand[6] = None
+
+    # Generate image of a blank card and place it in player's hand:
+    my_image = resize_card_image("blank_card")
+    player_frame_card_6_label.configure(image=my_image)
+    player_frame_card_6_label.image = my_image 
+
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
+
+    # Update the round summary with the results:
+    refresh_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+    
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("", "Computer won!")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
+
+        # After that, it will be Player 1's turn to play a card:
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        #clear_board_for_next_round()
+
+        if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+            play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_6_click")
+
+#####################################################################################################################################################
+
+def player_frame_card_7_click (event):
+
+    print("Player card 7 was clicked")
+
+    show_board_hand()
+
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+
+    # Player clicked the card to play, so move the card from the player hand to the board:
+    board_hand[0] = player_1_hand[7]
+
+    # Generate image to place on the board:
+    my_image = resize_card_image(board_hand[0].card_name)
+    round_frame_card_0_label.configure(image=my_image)
+    round_frame_card_0_label.image = my_image  
+
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
+    # Get highest Trump card played from history of all cards played:
+    my_highest_Trump_card_played = get_highest_Trump_card_played()
+
+    # Is this the highest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is None:
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is not None and board_hand[0].card_value > my_highest_Trump_card_played.card_value:
+
+        # Clear the highest Trump card flag from history:
+        clear_highest_Trump_card_played_flag()
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    # Get lowest Trump card played from history of all cards played:
+    my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+
+    # Is this the lowest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+        
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+
+        # Clear the lowest Trump card flag from history:   
+        clear_lowest_Trump_card_played_flag()
+
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    # Add player card to the list of cards that have been used:
+    used_deck_of_cards.append (board_hand[0])
+    
+    # Replace the player card with NULL:
+    player_1_hand[7] = None
+
+    # Generate image of a blank card and place it in player's hand:
+    my_image = resize_card_image("blank_card")
+    player_frame_card_7_label.configure(image=my_image)
+    player_frame_card_7_label.image = my_image 
+
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
+
+    # Update the round summary with the results:
+    refresh_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+    
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("", "Computer won!")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
+
+        # After that, it will be Player 1's turn to play a card:
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        #clear_board_for_next_round()
+
+        if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+            play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_7_click")
+
+###########################################################################################################################################
+
+def player_frame_card_8_click (event):
+
+    print("Player card 8 was clicked")
+
+    show_board_hand()
+
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+
+    # Player clicked the card to play, so move the card from the player hand to the board:
+    board_hand[0] = player_1_hand[8]
+
+    # Generate image to place on the board:
+    my_image = resize_card_image(board_hand[0].card_name)
+    round_frame_card_0_label.configure(image=my_image)
+    round_frame_card_0_label.image = my_image  
+
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
+    # Get highest Trump card played from history of all cards played:
+    my_highest_Trump_card_played = get_highest_Trump_card_played()
+
+    # Is this the highest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is None:
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is not None and board_hand[0].card_value > my_highest_Trump_card_played.card_value:
+
+        # Clear the highest Trump card flag from history:
+        clear_highest_Trump_card_played_flag()
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    # Get lowest Trump card played from history of all cards played:
+    my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+
+    # Is this the lowest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+        
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+
+        # Clear the lowest Trump card flag from history:   
+        clear_lowest_Trump_card_played_flag()
+
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    # Add player card to the list of cards that have been used:
+    used_deck_of_cards.append (board_hand[0])
+    
+    # Replace the player card with NULL:
+    player_1_hand[8] = None
+
+    # Generate image of a blank card and place it in player's hand:
+    my_image = resize_card_image("blank_card")
+    player_frame_card_8_label.configure(image=my_image)
+    player_frame_card_8_label.image = my_image 
+
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
+
+    # Update the round summary with the results:
+    refresh_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+    
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("", "Computer won!")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
+
+        # After that, it will be Player 1's turn to play a card:
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        #clear_board_for_next_round()
+
+        if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+            play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_8_click")
+
+###########################################################################################################################################
+
+def player_frame_card_9_click (event):
+
+    print("Player card 9 was clicked")
+
+    show_board_hand()
+
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+
+    # Player clicked the card to play, so move the card from the player hand to the board:
+    board_hand[0] = player_1_hand[9]
+
+    # Generate image to place on the board:
+    my_image = resize_card_image(board_hand[0].card_name)
+    round_frame_card_0_label.configure(image=my_image)
+    round_frame_card_0_label.image = my_image
+
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
+    # Get highest Trump card played from history of all cards played:
+    my_highest_Trump_card_played = get_highest_Trump_card_played()
+
+    # Is this the highest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is None:
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is not None and board_hand[0].card_value > my_highest_Trump_card_played.card_value:
+
+        # Clear the highest Trump card flag from history:
+        clear_highest_Trump_card_played_flag()
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    # Get lowest Trump card played from history of all cards played:
+    my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+
+    # Is this the lowest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+        
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+
+        # Clear the lowest Trump card flag from history:   
+        clear_lowest_Trump_card_played_flag()
+
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    # Add player card to the list of cards that have been used:
+    used_deck_of_cards.append (board_hand[0])
+    
+    # Replace the player card with NULL:
+    player_1_hand[9] = None
+
+    # Generate image of a blank card and place it in player's hand:
+    my_image = resize_card_image("blank_card")
+    player_frame_card_9_label.configure(image=my_image)
+    player_frame_card_9_label.image = my_image 
+
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
+
+    # Update the round summary with the results:
+    refresh_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+    
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("", "Computer won!")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
+
+        # After that, it will be Player 1's turn to play a card:
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        #clear_board_for_next_round()
+
+        if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+            play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_9_click")
+
+###########################################################################################################################################    
+
+def player_frame_card_10_click (event):
+
+    print("Player card 10 was clicked")
+
+    show_board_hand()
+
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+
+    # Player clicked the card to play, so move the card from the player hand to the board:
+    board_hand[0] = player_1_hand[10]
+
+    # Generate image to place on the board:
+    my_image = resize_card_image(board_hand[0].card_name)
+    round_frame_card_0_label.configure(image=my_image)
+    round_frame_card_0_label.image = my_image
+
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
+    # Get highest Trump card played from history of all cards played:
+    my_highest_Trump_card_played = get_highest_Trump_card_played()
+
+    # Is this the highest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is None:
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is not None and board_hand[0].card_value > my_highest_Trump_card_played.card_value:
+
+        # Clear the highest Trump card flag from history:
+        clear_highest_Trump_card_played_flag()
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    # Get lowest Trump card played from history of all cards played:
+    my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+
+    # Is this the lowest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+        
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+
+        # Clear the lowest Trump card flag from history:   
+        clear_lowest_Trump_card_played_flag()
+
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    # Add player card to the list of cards that have been used:
+    used_deck_of_cards.append (board_hand[0])
+    
+    # Replace the player card with NULL:
+    player_1_hand[10] = None
+
+    # Generate image of a blank card and place it in player's hand:
+    my_image = resize_card_image("blank_card")
+    player_frame_card_10_label.configure(image=my_image)
+    player_frame_card_10_label.image = my_image 
+
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
+
+    # Update the round summary with the results:
+    refresh_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+    
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("", "Computer won!")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
+
+        # After that, it will be Player 1's turn to play a card:
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        #clear_board_for_next_round()
+
+        if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+            play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_10_click")
+
+###########################################################################################################################################
+
+def player_frame_card_11_click (event):
+
+    print("Player card 11 was clicked")
+
+    show_board_hand()
+
+    global current_round_high_card_name
+    global current_round_low_card_value
+    global current_round_low_card_name
+
+    # Player clicked the card to play, so move the card from the player hand to the board:
+    board_hand[0] = player_1_hand[11]
+
+    # Generate image to place on the board:
+    my_image = resize_card_image(board_hand[0].card_name)
+    round_frame_card_0_label.configure(image=my_image)
+    round_frame_card_0_label.image = my_image
+
+    # If this is the 1st card played this round, turn on that flag. This is important because the first card played determines the suit that must be played by the other player:
+    if board_hand[1] is None:
+        board_hand[0].played_first_this_round = True
+    else:
+        board_hand[0].played_first_this_round = False 
+
+    # Get highest Trump card played from history of all cards played:
+    my_highest_Trump_card_played = get_highest_Trump_card_played()
+
+    # Is this the highest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is None:
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_highest_Trump_card_played is not None and board_hand[0].card_value > my_highest_Trump_card_played.card_value:
+
+        # Clear the highest Trump card flag from history:
+        clear_highest_Trump_card_played_flag()
+
+        # Set this to be the "new" highest Trump card:
+        board_hand[0].highest_Trump_card_played = 1
+        board_hand[0].highest_Trump_card_played_by = 'PLAYER1'
+
+    # Get lowest Trump card played from history of all cards played:
+    my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+
+    # Is this the lowest Trump card played this round?
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+        
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+
+        # Clear the lowest Trump card flag from history:   
+        clear_lowest_Trump_card_played_flag()
+
+        # Set this to be the "new" lowest Trump card:
+        board_hand[0].lowest_Trump_card_played = 1
+        board_hand[0].lowest_Trump_card_played_by = 'PLAYER1'
+
+    # Add player card to the list of cards that have been used:
+    used_deck_of_cards.append (board_hand[0])
+    
+    # Replace the player card with NULL:
+    player_1_hand[11] = None
+
+    # Generate image of a blank card and place it in player's hand:
+    my_image = resize_card_image("blank_card")
+    player_frame_card_11_label.configure(image=my_image)
+    player_frame_card_11_label.image = my_image 
+
+    # Determine if it is the computer's turn to play a card: 
+    if board_hand[1] is None and not is_this_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
+
+    # Update the round summary with the results:
+    refresh_round_summary()
+
+    if determine_winner_of_this_hand() == 'COMPUTER':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+    
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("", "Computer won!")
+        
+        # Clear the board for the next round of play:
+        clear_board_for_next_round()
+
+        # It is the computer's turn to play:
+        if not is_this_hand_over():
+            play_turn ('COMPUTER') 
+
+        # After that, it will be Player 1's turn to play a card:
+        if not is_this_hand_over():
+            play_turn ('PLAYER1') 
+
+    elif determine_winner_of_this_hand() == 'PLAYER1':
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+
+        # Update the round summary with the results:
+        refresh_round_summary()
+
+        # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+
+        # Clear the board for the next round of play:
+        #clear_board_for_next_round()
+
+        if not is_this_hand_over():
+
+            # Clear the board for the next round of play:
+            clear_board_for_next_round()
+            play_turn ('PLAYER1') 
+
+    print ("Exitings player_frame_card_110_click")
+
+###########################################################################################################################################
 
 def Jack_was_captured():
 
@@ -1937,8 +2728,15 @@ def determine_winner_of_this_hand ():
 
 def is_this_hand_over ():
 
-    if player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
-        and computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None:
+    if ((num_cards_per_player == 6) \
+        and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None    \
+        and computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None))   \
+        or \
+        ((num_cards_per_player == 12) \
+        and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
+        and  player_1_hand [6] is None and player_1_hand [7] is None and player_1_hand [8] is None and player_1_hand [9] is None and player_1_hand [10] is None and player_1_hand [11] is None \
+        and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None \
+        and  computer_hand [6] is None and computer_hand [7] is None and computer_hand [8] is None and computer_hand [9] is None and computer_hand [10] is None and computer_hand [11] is None)):
         
         # Refresh the game summary with the results:
         refresh_game_summary()
@@ -2206,6 +3004,7 @@ def beg_for_6_more_cards():
         print ("Same trump card, so we need to loop")
         kick_trump_card('PLAYER1')
 
+    enable_or_disable_player_1()        
 
 ###########################################################################################
 
@@ -2387,6 +3186,8 @@ def put_6_cards_in_frames ():
     # Indicate to user they can start playing:
     #player_frame_card_label = Label(frame_main_board, text="Your hand", background="red", foreground="white", font=("Arial", 12, "bold"), width=100)
     #player_frame_card_label.grid(row=5, column=0, columnspan=6, padx=5, pady=5)
+
+######################################################################################################################################################################################
 
 def put_12_cards_in_frames ():
     
