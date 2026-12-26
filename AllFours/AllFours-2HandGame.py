@@ -756,7 +756,7 @@ def clear_board_for_next_round():
 
 def enable_or_disable_player_1 (enable_or_disable):
 
-    if enable_or_disable.upper() == 'ENABLE':
+    if enable_or_disable.upper() == 'ENABLE' and num_cards_per_player == 6:
 
         player_frame_card_0.bind("<Button-1>", player_frame_card_0_click)
         player_frame_card_1.bind("<Button-1>", player_frame_card_1_click)
@@ -771,7 +771,39 @@ def enable_or_disable_player_1 (enable_or_disable):
         player_frame_card_3_label.bind("<Button-1>", player_frame_card_3_click)
         player_frame_card_4_label.bind("<Button-1>", player_frame_card_4_click)
         player_frame_card_5_label.bind("<Button-1>", player_frame_card_5_click)
+        
+    elif enable_or_disable.upper() == 'ENABLE' and num_cards_per_player == 12:
 
+        # Bind frames to function which handles player clicks:
+        player_frame_card_0.bind("<Button-1>", player_frame_card_0_click)
+        player_frame_card_1.bind("<Button-1>", player_frame_card_1_click)
+        player_frame_card_2.bind("<Button-1>", player_frame_card_2_click)
+        player_frame_card_3.bind("<Button-1>", player_frame_card_3_click)
+        player_frame_card_4.bind("<Button-1>", player_frame_card_4_click)
+        player_frame_card_5.bind("<Button-1>", player_frame_card_5_click)
+
+        player_frame_card_6.bind("<Button-1>", player_frame_card_5_click)
+        player_frame_card_7.bind("<Button-1>", player_frame_card_5_click)
+        player_frame_card_8.bind("<Button-1>", player_frame_card_5_click)
+        player_frame_card_9.bind("<Button-1>", player_frame_card_5_click)
+        player_frame_card_10.bind("<Button-1>", player_frame_card_5_click)
+        player_frame_card_11.bind("<Button-1>", player_frame_card_5_click)
+        
+        # Bind labels to function which handles player clicks:
+        player_frame_card_0_label.bind("<Button-1>", player_frame_card_0_click)
+        player_frame_card_1_label.bind("<Button-1>", player_frame_card_1_click)
+        player_frame_card_2_label.bind("<Button-1>", player_frame_card_2_click)
+        player_frame_card_3_label.bind("<Button-1>", player_frame_card_3_click)
+        player_frame_card_4_label.bind("<Button-1>", player_frame_card_4_click)
+        player_frame_card_5_label.bind("<Button-1>", player_frame_card_5_click)
+
+        player_frame_card_6_label.bind("<Button-1>", player_frame_card_0_click)
+        player_frame_card_7_label.bind("<Button-1>", player_frame_card_0_click)
+        player_frame_card_8_label.bind("<Button-1>", player_frame_card_1_click)
+        player_frame_card_9_label.bind("<Button-1>", player_frame_card_2_click)
+        player_frame_card_10_label.bind("<Button-1>", player_frame_card_3_click)
+        player_frame_card_11_label.bind("<Button-1>", player_frame_card_4_click)
+    
     elif enable_or_disable.upper() == 'DISABLE':
 
         player_frame_card_0.unbind("<Button-1>")
@@ -781,12 +813,26 @@ def enable_or_disable_player_1 (enable_or_disable):
         player_frame_card_4.unbind("<Button-1>")
         player_frame_card_5.unbind("<Button-1>")
 
+        player_frame_card_6.unbind("<Button-1>")
+        player_frame_card_7.unbind("<Button-1>")
+        player_frame_card_8.unbind("<Button-1>")
+        player_frame_card_9.unbind("<Button-1>")
+        player_frame_card_10.unbind("<Button-1>")
+        player_frame_card_11.unbind("<Button-1>")
+
         player_frame_card_0_label.unbind("<Button-1>")
         player_frame_card_1_label.unbind("<Button-1>")
         player_frame_card_2_label.unbind("<Button-1>")
         player_frame_card_3_label.unbind("<Button-1>")
         player_frame_card_4_label.unbind("<Button-1>")
         player_frame_card_5_label.unbind("<Button-1>")
+        
+        player_frame_card_6_label.unbind("<Button-1>")
+        player_frame_card_7_label.unbind("<Button-1>")
+        player_frame_card_8_label.unbind("<Button-1>")
+        player_frame_card_9_label.unbind("<Button-1>")
+        player_frame_card_10_label.unbind("<Button-1>")
+        player_frame_card_11_label.unbind("<Button-1>")
 
 ###########################################################################################
 
@@ -2150,7 +2196,16 @@ def beg_for_6_more_cards():
     # Place 12 new cards into frames:
     put_12_cards_in_frames()
 
+    # Save suit of current Trump card, so we can ensure kicking a new suit:
+    last_Trump_card_suit = trump_card[0].card_suit
+
     # Kick new card as Trump:
+    kick_trump_card('PLAYER1')
+    
+    while last_Trump_card_suit == trump_card[0].card_suit:
+        print ("Same trump card, so we need to loop")
+        kick_trump_card('PLAYER1')
+
 
 ###########################################################################################
 
@@ -2164,6 +2219,7 @@ def kick_trump_card (player_or_computer):
     one_card = random.choice(deck_of_cards)
 
     # Add random card the trump list and remove it from the deck:
+    trump_card.clear ()
     trump_card.append (one_card)
     deck_of_cards.remove (one_card)
 
@@ -2203,6 +2259,11 @@ def kick_trump_card (player_or_computer):
         else: 
             messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")}. \n\n{trump_card[0].card_suit} is Trump!")
 
+    # Place the trump card in its frame:
+    my_image = resize_card_image(trump_card[0].card_name)
+    trump_label.configure(image=my_image)
+    trump_label.image = my_image 
+
     # Update the round summary with any points earned for kicking the trump card:
     refresh_round_summary()
 
@@ -2215,9 +2276,9 @@ def put_6_cards_in_frames ():
     #######################################################################################
     
     # Place the trump card in its frame:
-    my_image = resize_card_image(trump_card[0].card_name)
-    trump_label.configure(image=my_image)
-    trump_label.image = my_image 
+    #my_image = resize_card_image(trump_card[0].card_name)
+    #trump_label.configure(image=my_image)
+    #trump_label.image = my_image 
 
     #######################################################################################
     # Dealer card section
@@ -2326,7 +2387,6 @@ def put_6_cards_in_frames ():
     # Indicate to user they can start playing:
     #player_frame_card_label = Label(frame_main_board, text="Your hand", background="red", foreground="white", font=("Arial", 12, "bold"), width=100)
     #player_frame_card_label.grid(row=5, column=0, columnspan=6, padx=5, pady=5)
-
 
 def put_12_cards_in_frames ():
     
@@ -2585,11 +2645,7 @@ def start_new_round():
     # During the 1st turn, the computer is the dealer and gets to kick the trump card:
     kick_trump_card('COMPUTER')
 
-
-
-    #######custom_message_box()
-
-
+    #####################################################custom_message_box()
 
     # Place cards in the frames:
     put_6_cards_in_frames()
@@ -2601,11 +2657,11 @@ def start_new_round():
     # Player gets 1st turn to play:
     play_turn ('PLAYER1')
 
-###########################################################################################
+######################################################################################################################################
 # Main program:
-###########################################################################################
+######################################################################################################################################
 
-# Create the All Fours game application:
+# Create  "All Four"s game application:
 create_application()
 
 # Create frames to hold the cards:
@@ -2613,5 +2669,3 @@ create_frames_and_buttons()
 
 # Start application:
 root.mainloop()
-
-
