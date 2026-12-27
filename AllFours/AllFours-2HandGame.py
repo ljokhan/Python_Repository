@@ -15,8 +15,6 @@ import time
 # These set the size of the frames which holds the cards:
 global frame_width
 global frame_height
-#frame_width = 20
-#frame_height = 130
 frame_width = 45
 frame_height = 180
 
@@ -2988,6 +2986,9 @@ def beg_for_6_more_cards():
     # Deal 6 more cards:
     deal_6_more_cards()
 
+    # Shrink size of all cards, so 12 cards per person can fit:
+    ######################shrink_all_cards()
+
     # Unhide cards 6-12, so now the game is played with 12 cards instead of 6:
     show_cards_6_to_12()
 
@@ -3065,6 +3066,18 @@ def kick_trump_card (player_or_computer):
 
     # Update the round summary with any points earned for kicking the trump card:
     refresh_round_summary()
+
+###########################################################################################
+
+def shrink_all_cards():
+
+    global frame_width
+    global frame_height
+
+    # Reduce size of cards, so that 12 cards per player will fit on the screen:
+    frame_height = 150
+    frame_width = 30
+
 
 ###########################################################################################
 
@@ -3249,8 +3262,57 @@ def put_12_cards_in_frames ():
     dealer_frame_card_5_label.image = my_image      
 
     # Update location so we know which card is in which position on the screen:
-    computer_hand[0].card_location = 'D5'           
+    computer_hand[0].card_location = 'D5'    
 
+    my_image = resize_card_image(computer_hand[6].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_6_label.configure(image=my_image)
+    dealer_frame_card_6_label.image = my_image      
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D6'
+
+    my_image = resize_card_image(computer_hand[7].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_7_label.configure(image=my_image)
+    dealer_frame_card_7_label.image = my_image      
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D7'
+
+    my_image = resize_card_image(computer_hand[8].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_8_label.configure(image=my_image)
+    dealer_frame_card_8_label.image = my_image      
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D8'
+
+    my_image = resize_card_image(computer_hand[9].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_9_label.configure(image=my_image)
+    dealer_frame_card_9_label.image = my_image      
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D9'
+
+    my_image = resize_card_image(computer_hand[10].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_10_label.configure(image=my_image)
+    dealer_frame_card_10_label.image = my_image      
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D10'
+
+
+    my_image = resize_card_image(computer_hand[11].card_name)
+    my_image = resize_card_image("back_of_playing_card")
+    dealer_frame_card_11_label.configure(image=my_image)
+    dealer_frame_card_11_label.image = my_image      
+
+    # Update location so we know which card is in which position on the screen:
+    computer_hand[0].card_location = 'D11'
+    
     #######################################################################################
     # Player card section
     #######################################################################################
