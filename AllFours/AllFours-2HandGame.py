@@ -15,8 +15,13 @@ import time
 # These set the size of the frames which holds the cards:
 global frame_width
 global frame_height
-frame_width = 45
-frame_height = 180
+global resized_image_width
+global resized_image_height
+
+frame_width = 55
+frame_height = 190
+resized_image_width = 115
+resized_image_height = 170
 
 # Variables for tracking total points for the game:
 global num_chalks_to_win
@@ -197,9 +202,9 @@ def create_frames_and_buttons ():
     frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
         
     global dealer_frame_card_0
-    dealer_frame_card_0 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    dealer_frame_card_0 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=1, background=bgcolor_hands)
     #dealer_frame_card_0.grid(row=2, column=0, padx=20, ipadx=40, pady=20)
-    dealer_frame_card_0.grid(row=2, column=0, padx=0, pady=0, ipadx=40, ipady=10)
+    dealer_frame_card_0.grid(row=2, column=0, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_0_label
     dealer_frame_card_0_label = Label(dealer_frame_card_0, text='1. This is a Label.')
@@ -211,7 +216,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_1
     dealer_frame_card_1 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    dealer_frame_card_1.grid(row=2, column=1, padx=0, pady=0, ipadx=40, ipady=10)
+    dealer_frame_card_1.grid(row=2, column=1, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_1_label
     dealer_frame_card_1_label = Label(dealer_frame_card_1, text='1. This is a Label.')
@@ -223,7 +228,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_2
     dealer_frame_card_2 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_2.grid(row=2, column=2, padx=0, pady=0, ipadx=40, ipady=10)
+    dealer_frame_card_2.grid(row=2, column=2, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_2_label
     dealer_frame_card_2_label = Label(dealer_frame_card_2, text='1. This is a Label.')
@@ -235,7 +240,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_3
     dealer_frame_card_3 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_3.grid(row=2, column=3, padx=0, pady=0, ipadx=40, ipady=10)
+    dealer_frame_card_3.grid(row=2, column=3, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_3_label
     dealer_frame_card_3_label = Label(dealer_frame_card_3, text='1. This is a Label.')
@@ -247,7 +252,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_4
     dealer_frame_card_4 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_4.grid(row=2, column=4, padx=0, pady=0, ipadx=40, ipady=10)
+    dealer_frame_card_4.grid(row=2, column=4, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_4_label
     dealer_frame_card_4_label = Label(dealer_frame_card_4, text='1. This is a Label.')
@@ -259,7 +264,7 @@ def create_frames_and_buttons ():
 
     global dealer_frame_card_5
     dealer_frame_card_5 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
-    dealer_frame_card_5.grid(row=2, column=5, padx=0, pady=0, ipadx=40, ipady=10)
+    dealer_frame_card_5.grid(row=2, column=5, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_5_label
     dealer_frame_card_5_label = Label(dealer_frame_card_5, text='1. This is a Label.')
@@ -270,8 +275,8 @@ def create_frames_and_buttons ():
     dealer_frame_card_5_label.image = my_image 
 
     global dealer_frame_card_6
-    dealer_frame_card_6 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
-    dealer_frame_card_6.grid(row=3, column=0, padx=0, pady=0, ipadx=0, ipady=0)
+    dealer_frame_card_6 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=1, background=bgcolor_hands)
+    dealer_frame_card_6.grid(row=3, column=0, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_6_label
     dealer_frame_card_6_label = Label(dealer_frame_card_6, text='')
@@ -282,8 +287,8 @@ def create_frames_and_buttons ():
     dealer_frame_card_6_label.image = my_image
 
     global dealer_frame_card_7
-    dealer_frame_card_7 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
-    dealer_frame_card_7.grid(row=3, column=1, padx=0, pady=0, ipadx=0, ipady=0)
+    dealer_frame_card_7 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_7.grid(row=3, column=1, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_7_label
     dealer_frame_card_7_label = Label(dealer_frame_card_7, text='')
@@ -294,8 +299,8 @@ def create_frames_and_buttons ():
     dealer_frame_card_7_label.image = my_image
 
     global dealer_frame_card_8
-    dealer_frame_card_8 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
-    dealer_frame_card_8.grid(row=3, column=2, padx=0, pady=0, ipadx=0, ipady=0)
+    dealer_frame_card_8 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_8.grid(row=3, column=2, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_8_label
     dealer_frame_card_8_label = Label(dealer_frame_card_8, text='')
@@ -306,8 +311,8 @@ def create_frames_and_buttons ():
     dealer_frame_card_8_label.image = my_image
 
     global dealer_frame_card_9
-    dealer_frame_card_9 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
-    dealer_frame_card_9.grid(row=3, column=3, padx=0, pady=0, ipadx=0, ipady=0)
+    dealer_frame_card_9 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_9.grid(row=3, column=3, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_9_label
     dealer_frame_card_9_label = Label(dealer_frame_card_9, text='')
@@ -318,8 +323,8 @@ def create_frames_and_buttons ():
     dealer_frame_card_9_label.image = my_image    
 
     global dealer_frame_card_10
-    dealer_frame_card_10 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
-    dealer_frame_card_10.grid(row=3, column=4, padx=0, pady=0, ipadx=0, ipady=0)
+    dealer_frame_card_10 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_10.grid(row=3, column=4, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_10_label
     dealer_frame_card_10_label = Label(dealer_frame_card_10, text='')
@@ -330,8 +335,8 @@ def create_frames_and_buttons ():
     dealer_frame_card_10_label.image = my_image      
 
     global dealer_frame_card_11
-    dealer_frame_card_11 = LabelFrame(frame_dealer_cards, width = 90, height = frame_height, bd=0, background=bgcolor_hands)
-    dealer_frame_card_11.grid(row=3, column=5, padx=0, pady=0, ipadx=0, ipady=0)
+    dealer_frame_card_11 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, bd=0, background=bgcolor_hands)
+    dealer_frame_card_11.grid(row=3, column=5, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_11_label
     dealer_frame_card_11_label = Label(dealer_frame_card_11, text='')
@@ -403,8 +408,8 @@ def create_frames_and_buttons ():
     player_frame_card_label.grid(row=7, column=0, columnspan=6, padx=5, pady=5)
 
     global player_frame_card_0
-    player_frame_card_0 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_0.grid(row=8, column=0, padx=0, pady=0, ipadx=40, ipady=10)
+    player_frame_card_0 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=1, background=bgcolor_hands)
+    player_frame_card_0.grid(row=8, column=0, padx=0, pady=0, ipadx=34, ipady=0)
     #player_frame_card_1.bind("<Button-1>", player_frame_card_1_click)
 
     global player_frame_card_0_label
@@ -416,8 +421,8 @@ def create_frames_and_buttons ():
     player_frame_card_0_label.image = my_image 
 
     global player_frame_card_1
-    player_frame_card_1 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_1.grid(row=8, column=1, padx=0, pady=0, ipadx=40, ipady=10)
+    player_frame_card_1 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=1, background=bgcolor_hands)
+    player_frame_card_1.grid(row=8, column=1, padx=0, pady=0, ipadx=34, ipady=0)
     #player_frame_card_2.bind("<Button-1>", player_frame_card_2_click)
 
     global player_frame_card_1_label
@@ -430,7 +435,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_2
     player_frame_card_2 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_2.grid(row=8, column=2, padx=0, pady=0, ipadx=40, ipady=10)
+    player_frame_card_2.grid(row=8, column=2, padx=0, pady=0, ipadx=34, ipady=0)
     #player_frame_card_3.bind("<Button-1>", player_frame_card_3_click)
 
     global player_frame_card_2_label
@@ -443,7 +448,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_3
     player_frame_card_3 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_3.grid(row=8, column=3, padx=0, pady=0, ipadx=40, ipady=10)
+    player_frame_card_3.grid(row=8, column=3, padx=0, pady=0, ipadx=34, ipady=0)
     #player_frame_card_4.bind("<Button-1>", player_frame_card_4_click)
 
     global player_frame_card_3_label
@@ -456,7 +461,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_4
     player_frame_card_4 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_4.grid(row=8, column=4, padx=0, pady=0, ipadx=40, ipady=10)
+    player_frame_card_4.grid(row=8, column=4, padx=0, pady=0, ipadx=34, ipady=0)
     #player_frame_card_5.bind("<Button-1>", player_frame_card_5_click)
 
     global player_frame_card_4_label
@@ -469,7 +474,7 @@ def create_frames_and_buttons ():
 
     global player_frame_card_5
     player_frame_card_5 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_5.grid(row=8, column=5, padx=0, pady=0, ipadx=40, ipady=10)
+    player_frame_card_5.grid(row=8, column=5, padx=0, pady=0, ipadx=34, ipady=0)
     ##player_frame_card_6.bind("<Button-1>", player_frame_card_6_click)
 
     global player_frame_card_5_label
@@ -481,8 +486,8 @@ def create_frames_and_buttons ():
     player_frame_card_5_label.image = my_image   
 
     global player_frame_card_6
-    player_frame_card_6 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_6.grid(row=9, column=0, padx=0, pady=0, ipadx=0, ipady=0)
+    player_frame_card_6 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_6.grid(row=9, column=0, padx=0, pady=0, ipadx=34, ipady=0)
     ##player_frame_card_6.bind("<Button-1>", player_frame_card_6_click)
 
     global player_frame_card_6_label
@@ -494,8 +499,8 @@ def create_frames_and_buttons ():
     player_frame_card_6_label.image = my_image   
     
     global player_frame_card_7
-    player_frame_card_7 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_7.grid(row=9, column=1, padx=0, pady=0, ipadx=0, ipady=0)
+    player_frame_card_7 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_7.grid(row=9, column=1, padx=0, pady=0, ipadx=34, ipady=0)
     ##player_frame_card_6.bind("<Button-1>", player_frame_card_6_click)
 
     global player_frame_card_7_label
@@ -507,8 +512,8 @@ def create_frames_and_buttons ():
     player_frame_card_7_label.image = my_image   
 
     global player_frame_card_8
-    player_frame_card_8 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_8.grid(row=9, column=2, padx=0, pady=0, ipadx=0, ipady=0)
+    player_frame_card_8 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_8.grid(row=9, column=2, padx=0, pady=0, ipadx=34, ipady=0)
 
     global player_frame_card_8_label
     player_frame_card_8_label = Label(player_frame_card_8, text='1. This is a Label.')
@@ -519,8 +524,8 @@ def create_frames_and_buttons ():
     player_frame_card_8_label.image = my_image  
 
     global player_frame_card_9
-    player_frame_card_9 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_9.grid(row=9, column=3, padx=0, pady=0, ipadx=0, ipady=0)
+    player_frame_card_9 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_9.grid(row=9, column=3, padx=0, pady=0, ipadx=34, ipady=0)
 
     global player_frame_card_9_label
     player_frame_card_9_label = Label(player_frame_card_9, text='1. This is a Label.')
@@ -531,8 +536,8 @@ def create_frames_and_buttons ():
     player_frame_card_9_label.image = my_image  
 
     global player_frame_card_10
-    player_frame_card_10 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_10.grid(row=9, column=4, padx=0, pady=0, ipadx=0, ipady=0)
+    player_frame_card_10 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_10.grid(row=9, column=4, padx=0, pady=0, ipadx=34, ipady=0)
 
     global player_frame_card_10_label
     player_frame_card_10_label = Label(player_frame_card_10, text='1. This is a Label.')
@@ -543,8 +548,8 @@ def create_frames_and_buttons ():
     player_frame_card_10_label.image = my_image      
 
     global player_frame_card_11
-    player_frame_card_11 = LabelFrame(frame_player_cards, width = 90, height = frame_height, text="",bd=0, background=bgcolor_hands)
-    player_frame_card_11.grid(row=9, column=5, padx=0, pady=0, ipadx=0, ipady=0)
+    player_frame_card_11 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
+    player_frame_card_11.grid(row=9, column=5, padx=0, pady=0, ipadx=34, ipady=0)
 
     global player_frame_card_11_label
     player_frame_card_11_label = Label(player_frame_card_11, text='1. This is a Label.')
@@ -611,9 +616,6 @@ def create_frames_and_buttons ():
     game_point_summary_text.grid (row=11, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + str(num_chalks_player))    
-
-    # Hide cards 6 to 12:
-    hide_cards_6_to_12()
 
 ###########################################################################################
 
@@ -2981,13 +2983,108 @@ def deal_6_more_cards ():
 
 ###########################################################################################
 
+def shrink_all_cards():
+
+    global frame_width
+    global frame_height
+    global resized_image_width
+    global resized_image_height
+    
+    # Reduce size of cards, so that 12 cards per player will fit on the screen:
+    frame_width = int (55 * .75)
+    frame_height = int (190 * .75)
+    resized_image_width = int (115 * .75)
+    resized_image_height = int (170 * .75)
+
+    # Shrink frames which hold each computer card:
+    dealer_frame_card_0.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_1.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_2.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_3.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_4.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_5.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_6.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_7.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_8.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_9.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_10.config (width = frame_width, height = frame_height)
+    dealer_frame_card_11.config (width = frame_width, height = frame_height)
+
+    # Shrink frames which hold each player card:
+    player_frame_card_0.config  (width = frame_width, height = frame_height)
+    player_frame_card_1.config  (width = frame_width, height = frame_height)
+    player_frame_card_2.config  (width = frame_width, height = frame_height)
+    player_frame_card_3.config  (width = frame_width, height = frame_height)
+    player_frame_card_4.config  (width = frame_width, height = frame_height)
+    player_frame_card_5.config  (width = frame_width, height = frame_height)
+    player_frame_card_6.config  (width = frame_width, height = frame_height)
+    player_frame_card_7.config  (width = frame_width, height = frame_height)
+    player_frame_card_8.config  (width = frame_width, height = frame_height)
+    player_frame_card_9.config  (width = frame_width, height = frame_height)
+    player_frame_card_10.config (width = frame_width, height = frame_height)
+    player_frame_card_11.config (width = frame_width, height = frame_height)
+
+    # Shrink frames which hold the cards during each round:
+    round_frame_card_0.config (width = frame_width, height = frame_height)
+    round_frame_card_1.config (width = frame_width, height = frame_height)
+
+###########################################################################################
+
+def restore_all_cards_sizes():
+
+    global frame_width
+    global frame_height
+    global resized_image_width
+    global resized_image_height
+    
+    # Reduce size of cards, so that 12 cards per player will fit on the screen:
+    frame_width = 55
+    frame_height = 190
+    resized_image_width = 115
+    resized_image_height = 170
+
+    # Shrink frames which hold each computer card:
+    dealer_frame_card_0.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_1.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_2.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_3.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_4.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_5.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_6.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_7.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_8.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_9.config  (width = frame_width, height = frame_height)
+    dealer_frame_card_10.config (width = frame_width, height = frame_height)
+    dealer_frame_card_11.config (width = frame_width, height = frame_height)
+
+    # Shrink frames which hold each player card:
+    player_frame_card_0.config  (width = frame_width, height = frame_height)
+    player_frame_card_1.config  (width = frame_width, height = frame_height)
+    player_frame_card_2.config  (width = frame_width, height = frame_height)
+    player_frame_card_3.config  (width = frame_width, height = frame_height)
+    player_frame_card_4.config  (width = frame_width, height = frame_height)
+    player_frame_card_5.config  (width = frame_width, height = frame_height)
+    player_frame_card_6.config  (width = frame_width, height = frame_height)
+    player_frame_card_7.config  (width = frame_width, height = frame_height)
+    player_frame_card_8.config  (width = frame_width, height = frame_height)
+    player_frame_card_9.config  (width = frame_width, height = frame_height)
+    player_frame_card_10.config (width = frame_width, height = frame_height)
+    player_frame_card_11.config (width = frame_width, height = frame_height)
+
+    # Shrink frames which hold the cards during each round:
+    round_frame_card_0.config (width = frame_width, height = frame_height)
+    round_frame_card_1.config (width = frame_width, height = frame_height)
+
+
+###########################################################################################
+
 def beg_for_6_more_cards():
 
     # Deal 6 more cards:
     deal_6_more_cards()
 
     # Shrink size of all cards, so 12 cards per person can fit:
-    ######################shrink_all_cards()
+    shrink_all_cards()
 
     # Unhide cards 6-12, so now the game is played with 12 cards instead of 6:
     show_cards_6_to_12()
@@ -3005,7 +3102,7 @@ def beg_for_6_more_cards():
         print ("Same trump card, so we need to loop")
         kick_trump_card('PLAYER1')
 
-    enable_or_disable_player_1()        
+    enable_or_disable_player_1("ENABLE")        
 
 ###########################################################################################
 
@@ -3066,18 +3163,6 @@ def kick_trump_card (player_or_computer):
 
     # Update the round summary with any points earned for kicking the trump card:
     refresh_round_summary()
-
-###########################################################################################
-
-def shrink_all_cards():
-
-    global frame_width
-    global frame_height
-
-    # Reduce size of cards, so that 12 cards per player will fit on the screen:
-    frame_height = 150
-    frame_width = 30
-
 
 ###########################################################################################
 
@@ -3415,10 +3500,14 @@ def resize_card_image (card):
 
     # Gets image related to the card and resizes it to fit in the GUI:
 
+    global resized_image_width
+    global resized_image_height
+
     image_path = "./AllFours/PlayingCardImages/" + card + ".png"
     pil_image = Image.open(image_path)
     #resized_image = pil_image.resize((100, 150), Image.Resampling.LANCZOS)
-    resized_image = pil_image.resize((frame_width+60, frame_height-20), Image.Resampling.LANCZOS)
+    #resized_image = pil_image.resize((frame_width+60, frame_height-20), Image.Resampling.LANCZOS)
+    resized_image = pil_image.resize((resized_image_width,resized_image_height, ), Image.Resampling.LANCZOS)
     tk_image = ImageTk.PhotoImage(resized_image)
 
     return tk_image 
@@ -3486,6 +3575,9 @@ def start_new_round():
     JackHangedBy = ""
     JackEscapedBy = ""
 
+    # At start of every round, restore the original card sizes:
+    restore_all_cards_sizes()
+
     # At the start of every round, hide cards 6-12. They are only used after a user "begs" for 6 more cards:
     hide_cards_6_to_12()
 
@@ -3503,7 +3595,7 @@ def start_new_round():
     deal_cards()
 
     # Allow user to kick the Trump card:
-    # messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
+    messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
 
     # During the 1st turn, the computer is the dealer and gets to kick the trump card:
     kick_trump_card('COMPUTER')
@@ -3530,5 +3622,9 @@ create_application()
 # Create frames to hold the cards:
 create_frames_and_buttons()
 
+# Hide cards 6 to 12:
+hide_cards_6_to_12()
+
 # Start application:
 root.mainloop()
+
