@@ -19,12 +19,18 @@ global frame_width_normal
 global frame_height_normal
 global frame_width_reduced
 global frame_height_reduced
+global frame_width_trump_card
+global frame_height_trump_card
 
 # These are the frame sizes for (1) normal size & (2) reducde  size (when there are 12 cards per user):
 frame_width_normal = 55
 frame_height_normal = 190
 frame_width_reduced = int (55 * .75)
 frame_height_reduced = int (190 * .75)
+
+# These are the frame sizes for the Trump card:
+frame_width_trump_card = 43
+frame_height_trump_card = 235
 
 # Initially set the frame sizes to the normal sizes:
 frame_width = frame_width_normal
@@ -36,6 +42,8 @@ global image_width_normal
 global image_height_normal
 global image_width_reduced
 global image_height_reduced
+global image_width_trump_card
+global image_height_trump_card
 
 # These are the image sizes for (1) normal size & (2) reducde  size (when there are 12 cards per user):
 image_width_normal = 115
@@ -46,6 +54,10 @@ image_height_reduced = int (170 * .75)
 # Initially set the frame sizes to the normal sizes:
 image_width = image_width_normal
 image_height = image_height_normal
+
+# These are the image sizes for the Trump card:
+image_width_trump_card = 115
+image_height_trump_card = 170
 
 # Variables for tracking total points for the game:
 global num_chalks_to_win
@@ -179,13 +191,6 @@ def create_frames_and_buttons ():
     
     # Prepage image of the back of a playing card, so we can start the game with all cards turned over:
     my_image = resize_card_image("back_of_playing_card")
-
-    ###########################################################################################
-    # Create frame for left side-bar:
-    ###########################################################################################
-    #global frame_left_sidebar
-    #frame_left_sidebar = Frame(root, bg="yellow")
-    #frame_left_sidebar.grid(row = 0, column=0, sticky="nsew")
 
     ###########################################################################################
     # Create frame where cards are played:
@@ -594,7 +599,7 @@ def create_frames_and_buttons ():
 
     # Configure frame for Trump card within right-side frame:
     global trump_frame
-    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width, height = 60 + frame_height, bd=0, text="Trump Card \n", background=bgcolor_right_sidebar, foreground="white", font=(game_font, 16))
+    trump_frame = LabelFrame(frame_right_sidebar, width = frame_width_trump_card, height = frame_height_trump_card, bd=0, text="Trump Card \n", background=bgcolor_right_sidebar, foreground="white", font=(game_font, 16))
     trump_frame.grid(row=0, column=0, padx=20, ipadx=40, pady=20)
 
     # Start Trump frame with image of overturned card:
@@ -620,19 +625,19 @@ def create_frames_and_buttons ():
     global current_round_point_summary_title
     current_round_point_summary_title = Text(frame_right_sidebar, width=10, height=2, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
     current_round_point_summary_title.grid(row=8, column=0, sticky="nsew", padx=20, pady=0)
-    current_round_point_summary_title.insert("1.0",'\n           Current Round')
+    current_round_point_summary_title.insert("1.0",'\n  Current Round')
 
     # Create box which shows the accumulated points for this round (dealer points, player points, high card, low card, etc)
     global current_round_point_summary_text
-    current_round_point_summary_text = Text(frame_right_sidebar, width=20, height=13, wrap="word", background="black", foreground ="white", font=(game_font, 14))
-    current_round_point_summary_text.grid(row=9, column=0, sticky="nsew", padx=20, pady=20)
-    current_round_point_summary_text.insert("1.0",'\n  Computer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass jack: \n\n  Hang jack:')
+    current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=13, wrap="word", background="black", foreground ="white", font=(game_font, 14))
+    current_round_point_summary_text.grid(row=9, column=0, sticky="nsew", padx=20, pady=10)
+    current_round_point_summary_text.insert("1.0",'\n  Computer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass Jack: \n\n  Hang Jack:')
 
     # Create title for the box which shows the accumulated chalks (points) for this game:
     global game_point_summary_title
     game_point_summary_title = Text(frame_right_sidebar, width=10, height=1, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
     game_point_summary_title.grid(row=10, column=0, sticky="nsew", padx=20, pady=0)
-    game_point_summary_title.insert("1.0",'           Current game\n\n ')
+    game_point_summary_title.insert("1.0",' Current game\n\n ')
 
     # Create box which shows the accumulated points for this game:
     global game_point_summary_text
@@ -3220,8 +3225,8 @@ def kick_trump_card (player_or_computer):
             messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")}. \n\n{trump_card[0].card_suit} is Trump!")
 
     # Place the trump card in its frame:
-    my_image = resize_card_image(trump_card[0].card_name)
-    trump_label.configure(image=my_image)
+    my_image = resize_Trump_card_image (trump_card[0].card_name)
+    trump_label.configure (image=my_image)
     trump_label.image = my_image 
 
     # Update the round summary with any points earned for kicking the trump card:
@@ -3357,9 +3362,9 @@ def put_12_cards_in_frames ():
     #######################################################################################
     
     # Place the trump card in its frame:
-    my_image = resize_card_image(trump_card[0].card_name)
-    trump_label.configure(image=my_image)
-    trump_label.image = my_image 
+    #my_image = resize_card_image(trump_card[0].card_name)
+    #trump_label.configure(image=my_image)
+    #trump_label.image = my_image 
 
     #######################################################################################
     # Dealer card section
@@ -3569,6 +3574,29 @@ def resize_card_image (card):
     image_path = "./AllFours/PlayingCardImages/" + card + ".png"
     pil_image = Image.open(image_path)
     resized_image = pil_image.resize((image_width, image_height), Image.Resampling.LANCZOS)
+    tk_image = ImageTk.PhotoImage(resized_image)
+
+    return tk_image 
+
+###########################################################################################
+
+def resize_Trump_card_image (card):
+
+    # Gets image related to the Trump card and resizes it to fit in the GUI:
+    # Reviewed 12/28/2026
+
+    # Global variables which store the Trump card image size:
+    global image_width_trump_card
+    global image_height_trump_card
+
+    # Calculate path to image based on on parameter:
+    image_path = "./AllFours/PlayingCardImages/" + card + ".png"
+
+    # Open image:
+    pil_image = Image.open(image_path)
+
+    # Resize the image and return it:
+    resized_image = pil_image.resize((image_width_trump_card, image_height_trump_card), Image.Resampling.LANCZOS)
     tk_image = ImageTk.PhotoImage(resized_image)
 
     return tk_image 
