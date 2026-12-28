@@ -15,13 +15,37 @@ import time
 # These set the size of the frames which holds the cards:
 global frame_width
 global frame_height
-global resized_image_width
-global resized_image_height
+global frame_width_normal
+global frame_height_normal
+global frame_width_reduced
+global frame_height_reduced
 
-frame_width = 55
-frame_height = 190
-resized_image_width = 115
-resized_image_height = 170
+# These are the frame sizes for (1) normal size & (2) reducde  size (when there are 12 cards per user):
+frame_width_normal = 55
+frame_height_normal = 190
+frame_width_reduced = int (55 * .75)
+frame_height_reduced = int (190 * .75)
+
+# Initially set the frame sizes to the normal sizes:
+frame_width = frame_width_normal
+frame_height = frame_height_normal
+
+global image_width
+global image_height
+global image_width_normal
+global image_height_normal
+global image_width_reduced
+global image_height_reduced
+
+# These are the image sizes for (1) normal size & (2) reducde  size (when there are 12 cards per user):
+image_width_normal = 115
+image_height_normal = 170
+image_width_reduced = int (115 * .75)
+image_height_reduced = int (170 * .75)
+
+# Initially set the frame sizes to the normal sizes:
+image_width = image_width_normal
+image_height = image_height_normal
 
 # Variables for tracking total points for the game:
 global num_chalks_to_win
@@ -665,7 +689,7 @@ def get_highest_Trump_card_played():
 
 ###########################################################################################
 
-def dealer_chooses_card():
+def computer_chooses_card ():
 
     global num_cards_per_player
 
@@ -855,7 +879,7 @@ def play_turn (player_or_computer):
 
         # Now is the computer's turn to play a card, so move the card from the computer hand to the board:
         #board_hand[1] = computer_hand[0]
-        board_hand[1] = dealer_chooses_card()
+        board_hand[1] = computer_chooses_card()
 
         #print ("dealer plays card - card value...")
         #print(board_hand[1].card_value)
@@ -917,78 +941,98 @@ def play_turn (player_or_computer):
         # Add computer's card to the list of cards that have been used:
         used_deck_of_cards.append (board_hand[1])
 
+        print (f"Board hand, Board location... {board_hand[1].board_location}")
+
         # Replace the dealer card with NULL. Then replace the card from with a blank card:
-        if board_hand[1].board_location[1] == "0":
+        if board_hand[1].board_location == "D0":
             computer_hand[0] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_0_label.configure(image=my_image)
             dealer_frame_card_0_label.image = my_image 
 
-        elif board_hand[1].board_location[1] == "1":
+            print ("Replacing computer hand 0")
+
+        elif board_hand[1].board_location == "D1":
             computer_hand[1] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_1_label.configure(image=my_image)
             dealer_frame_card_1_label.image = my_image 
 
-        elif board_hand[1].board_location[1] == "2":
+            print ("Replacing computer hand 1")
+
+        elif board_hand[1].board_location == "D2":
             computer_hand[2] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_2_label.configure(image=my_image)
             dealer_frame_card_2_label.image = my_image 
 
-        elif board_hand[1].board_location[1] == "3":
+            print ("Replacing computer hand 2")
+
+        elif board_hand[1].board_location == "D3":
             computer_hand[3] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_3_label.configure(image=my_image)
             dealer_frame_card_3_label.image = my_image 
 
-        elif board_hand[1].board_location[1] == "4":
+            print ("Replacing computer hand 3")
+
+        elif board_hand[1].board_location == "D4":
             computer_hand[4] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_4_label.configure(image=my_image)
             dealer_frame_card_4_label.image = my_image 
 
-        elif board_hand[1].board_location[1] == "5":
+            print ("Replacing computer hand 4")
+
+        elif board_hand[1].board_location == "D5":
             computer_hand[5] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_5_label.configure(image=my_image)
             dealer_frame_card_5_label.image = my_image 
 
-        elif board_hand[1].board_location[1] == "6":
+            print ("Replacing computer hand 5")
+
+        elif board_hand[1].board_location == "D6":
             computer_hand[6] = None
             my_image = resize_card_image("blank_card")
-            dealer_frame_card_5_label.configure(image=my_image)
-            dealer_frame_card_5_label.image = my_image 
+            dealer_frame_card_6_label.configure(image=my_image)
+            dealer_frame_card_6_label.image = my_image
 
-        elif board_hand[1].board_location[1] == "7":
+            print ("Replacing computer hand 6")
+
+        elif board_hand[1].board_location == "D7":
             computer_hand[7] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_7_label.configure(image=my_image)
-            dealer_frame_card_7_label.image = my_image                        
+            dealer_frame_card_7_label.image = my_image   
 
-        elif board_hand[1].board_location[1] == "8":
+            print ("Replacing computer hand 7")                     
+
+        elif board_hand[1].board_location == "D8":
             computer_hand[8] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_8_label.configure(image=my_image)
             dealer_frame_card_8_label.image = my_image 
 
-        elif board_hand[1].board_location[1] == "9":
+        elif board_hand[1].board_location == "D9":
             computer_hand[9] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_9_label.configure(image=my_image)
             dealer_frame_card_9_label.image = my_image   
 
-        elif board_hand[1].board_location[1] == "10":
+        elif board_hand[1].board_location == "D10":
             computer_hand[10] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_10_label.configure(image=my_image)
             dealer_frame_card_10_label.image = my_image 
 
-        elif board_hand[1].board_location[1] == "11":
+        elif board_hand[1].board_location == "D11":
             computer_hand[11] = None
             my_image = resize_card_image("blank_card")
             dealer_frame_card_11_label.configure(image=my_image)
             dealer_frame_card_11_label.image = my_image   
+
+            print ("Replacing computer hand 11")
 
 ###########################################################################################
 
@@ -2918,6 +2962,8 @@ def create_new_deck ():
 
 def deal_cards ():
 
+    global num_cards_per_player
+
     # Deal cards to each player one at a time until each player has the required number of cards:
     for counter_deal_cards in range(0, num_cards_per_player):
 
@@ -2987,14 +3033,22 @@ def shrink_all_cards():
 
     global frame_width
     global frame_height
-    global resized_image_width
-    global resized_image_height
+    global image_width
+    global image_height
+
+    global frame_width_reduced
+    global frame_height_reduced
     
     # Reduce size of cards, so that 12 cards per player will fit on the screen:
-    frame_width = int (55 * .75)
-    frame_height = int (190 * .75)
-    resized_image_width = int (115 * .75)
-    resized_image_height = int (170 * .75)
+    #frame_width = int (55 * .75)
+    #frame_height = int (190 * .75)
+    #image_width = int (115 * .75)
+    #image_height = int (170 * .75)
+    
+    frame_width = frame_width_reduced
+    frame_height = frame_height_reduced
+    image_width = int (115 * .75)
+    image_height = int (170 * .75)
 
     # Shrink frames which hold each computer card:
     dealer_frame_card_0.config  (width = frame_width, height = frame_height)
@@ -3034,14 +3088,24 @@ def restore_all_cards_sizes():
 
     global frame_width
     global frame_height
-    global resized_image_width
-    global resized_image_height
+    global frame_width_normal
+    global frame_height_normal
+    global image_width
+    global image_height
+    global image_width_normal
+    global image_height_normal
     
-    # Reduce size of cards, so that 12 cards per player will fit on the screen:
-    frame_width = 55
-    frame_height = 190
-    resized_image_width = 115
-    resized_image_height = 170
+    # Restore frame sizes to the normal size:
+    #frame_width = 55
+    #frame_height = 190
+    #image_width = 115
+    #image_height = 170
+
+    frame_width = frame_width_normal
+    frame_height = frame_height_normal
+
+    image_width = image_width_normal
+    image_height = image_height_normal
 
     # Shrink frames which hold each computer card:
     dealer_frame_card_0.config  (width = frame_width, height = frame_height)
@@ -3074,7 +3138,6 @@ def restore_all_cards_sizes():
     # Shrink frames which hold the cards during each round:
     round_frame_card_0.config (width = frame_width, height = frame_height)
     round_frame_card_1.config (width = frame_width, height = frame_height)
-
 
 ###########################################################################################
 
@@ -3500,14 +3563,12 @@ def resize_card_image (card):
 
     # Gets image related to the card and resizes it to fit in the GUI:
 
-    global resized_image_width
-    global resized_image_height
+    global image_width
+    global image_height
 
     image_path = "./AllFours/PlayingCardImages/" + card + ".png"
     pil_image = Image.open(image_path)
-    #resized_image = pil_image.resize((100, 150), Image.Resampling.LANCZOS)
-    #resized_image = pil_image.resize((frame_width+60, frame_height-20), Image.Resampling.LANCZOS)
-    resized_image = pil_image.resize((resized_image_width,resized_image_height, ), Image.Resampling.LANCZOS)
+    resized_image = pil_image.resize((image_width, image_height), Image.Resampling.LANCZOS)
     tk_image = ImageTk.PhotoImage(resized_image)
 
     return tk_image 
