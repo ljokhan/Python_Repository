@@ -631,7 +631,7 @@ def create_frames_and_buttons ():
     global current_round_point_summary_text
     current_round_point_summary_text = Text(frame_right_sidebar, width=30, height=13, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     current_round_point_summary_text.grid(row=9, column=0, sticky="nsew", padx=20, pady=10)
-    current_round_point_summary_text.insert("1.0",'\n  Computer points: 0 \n\n  Player points: 0 \n\n  High card: \n\n  Low card: \n\n  Pass Jack: \n\n  Hang Jack:')
+    current_round_point_summary_text.insert("1.0",'\n  Computer points:\n\n  Player points:\n\n  High card: \n\n  Low card: \n\n  Pass Jack: \n\n  Hang Jack:')
 
     # Create title for the box which shows the accumulated chalks (points) for this game:
     global game_point_summary_title
@@ -643,8 +643,7 @@ def create_frames_and_buttons ():
     global game_point_summary_text
     game_point_summary_text = Text(frame_right_sidebar, width=5, height=5, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     game_point_summary_text.grid (row=11, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
-    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + str(num_chalks_dealer) + \
-                                    '\n\n  Player chalks: ' + str(num_chalks_player))    
+    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' +  '\n\n  Player chalks: ' )    
 
 ###########################################################################################
 
@@ -2850,7 +2849,7 @@ def refresh_round_summary ():
     current_round_point_summary_text.delete ("1.0", "end")
     current_round_point_summary_text.insert ("1.0", summary)    
 
-###########################################################################################
+######################################################################################################################################################################################
 
 def format_num_chalks_for_display(num_chalks):
 
@@ -2858,12 +2857,12 @@ def format_num_chalks_for_display(num_chalks):
 
     for counter in range(0,num_chalks):
 
+        # Add a dash ("-") to separate every 5th card:
+        if counter > 0 and (counter) % 5 == 0 and counter != num_chalks :
+            num_chalks_formatted = num_chalks_formatted + "-"
+
         # Use vertical separator ("|") to represent chalks. This simulates using matchsticks, which is very common in our family:
         num_chalks_formatted = num_chalks_formatted + "|"
-
-        # Add a dash ("-") to separate every 5th card:
-        if counter > 0 and (1+counter) % 5 == 0 and counter != num_chalks :
-            num_chalks_formatted = num_chalks_formatted + "-"        
 
     return num_chalks_formatted
 
@@ -3567,12 +3566,19 @@ def put_12_cards_in_frames ():
 def resize_card_image (card):
 
     # Gets image related to the card and resizes it to fit in the GUI:
+    # Reviewed 12/28/2026
 
+    # Global variables which store the card image size:
     global image_width
     global image_height
 
+    # Calculate path to image based on parameter:
     image_path = "./AllFours/PlayingCardImages/" + card + ".png"
+
+    # Open image:
     pil_image = Image.open(image_path)
+
+    # Resize the image and return it:
     resized_image = pil_image.resize((image_width, image_height), Image.Resampling.LANCZOS)
     tk_image = ImageTk.PhotoImage(resized_image)
 
@@ -3589,7 +3595,7 @@ def resize_Trump_card_image (card):
     global image_width_trump_card
     global image_height_trump_card
 
-    # Calculate path to image based on on parameter:
+    # Calculate path to image based on parameter:
     image_path = "./AllFours/PlayingCardImages/" + card + ".png"
 
     # Open image:
