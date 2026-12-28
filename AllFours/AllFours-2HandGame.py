@@ -2801,20 +2801,23 @@ def is_this_hand_over ():
 
 def refresh_round_summary ():
 
+    # Refreshes the current round summary after every round is complete:
+
     global num_chalks_dealer
     global num_chalks_player
     global points_this_round_computer
     global points_this_round_player
     global round_summary_text
-    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
     global JackHangedBy
     global JackEscapedBy
 
-    # Get highest Trump card played this round:
+    # Get highest Trump card played this round (if it exists):
     my_highest_Trump_card_played = get_highest_Trump_card_played()
+
+    # Create text to display Highest Trump Card in the round summary box:
     if my_highest_Trump_card_played is None:
         my_highest_Trump_card_played_text = '' 
     elif my_highest_Trump_card_played.card_name is None:
@@ -2822,8 +2825,10 @@ def refresh_round_summary ():
     else:
         my_highest_Trump_card_played_text = my_highest_Trump_card_played.card_name
 
-    # Get lowest Trump card played this round:
+    # Get lowest Trump card played this round (if it exists):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
+
+    # Create text to display Lowest Trump Card in the round summary box:
     if my_lowest_Trump_card_played is None:
         my_lowest_Trump_card_played_text = '' 
     elif my_lowest_Trump_card_played.card_name is None:
@@ -2831,15 +2836,15 @@ def refresh_round_summary ():
     else:
         my_lowest_Trump_card_played_text = my_lowest_Trump_card_played.card_name
 
-    # For the summary, if JackEscapedBy or JackHangedBy is "PLAYER1", change it to "You" for clarity:
+    # For the round summary box, if JackEscapedBy or JackHangedBy is "PLAYER1", change it to "You" for clarity:
     if JackEscapedBy == "PLAYER1":
         JackEscapedBy = "You"
     if JackHangedBy == "PLAYER1":
         JackHangedBy = "You"
 
     # Generate summary of points in this round:
-    #summary = '\n  Current round ' \
-    summary =     '\n  Computer points: ' + points_this_round_computer.__str__() + ' \n\n  Player points: ' + points_this_round_player.__str__() \
+    summary =     '\n  Computer points: ' + points_this_round_computer.__str__() \
+                + '\n\n  Player points: ' + points_this_round_player.__str__() \
                 + '\n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Pass Jack: ' + JackEscapedBy.title() \
