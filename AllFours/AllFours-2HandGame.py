@@ -1100,8 +1100,7 @@ def player_frame_card_0_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None \
-        and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -1191,7 +1190,6 @@ def player_frame_card_1_click (event):
 
     show_board_hand()
 
-    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name  
@@ -1234,7 +1232,8 @@ def player_frame_card_1_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    #if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -1281,7 +1280,7 @@ def player_frame_card_1_click (event):
         refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-        messagebox.showinfo("Computer won this hand", "Computer won this hand, so computer will play first in the next hand.")
+        messagebox.showinfo("Computer won this hand", "Computer won this hand.")
         
         # Clear the board for the next round of play:
         clear_board_for_next_round()
@@ -1302,7 +1301,7 @@ def player_frame_card_1_click (event):
         refresh_round_summary()
 
         # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-        messagebox.showinfo("You won!", "You won this hand, so you will play first in the next hand.")
+        messagebox.showinfo("You won!", "You won this hand.")
 
         # Clear the board for the next round of play:
         #clear_board_for_next_round()
@@ -1366,7 +1365,7 @@ def player_frame_card_2_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -1498,7 +1497,7 @@ def player_frame_card_3_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -1629,7 +1628,7 @@ def player_frame_card_4_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -1762,7 +1761,7 @@ def player_frame_card_5_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -1893,7 +1892,7 @@ def player_frame_card_6_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -2019,7 +2018,7 @@ def player_frame_card_7_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -2145,7 +2144,7 @@ def player_frame_card_8_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -2271,7 +2270,7 @@ def player_frame_card_9_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -2397,7 +2396,7 @@ def player_frame_card_10_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -2523,7 +2522,7 @@ def player_frame_card_11_click (event):
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
 
     # Is this the lowest Trump card played this round?
-    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is not None and board_hand[0].card_value < my_lowest_Trump_card_played.card_value:
+    if board_hand[0].card_suit == trump_card[0].card_suit and my_lowest_Trump_card_played is None:
         
         # Set this to be the "new" lowest Trump card:
         board_hand[0].lowest_Trump_card_played = 1
@@ -2778,7 +2777,7 @@ def is_this_hand_over ():
 
     if ((num_cards_per_player == 6) \
         and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None    \
-        and computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None))   \
+        and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None))   \
         or \
         ((num_cards_per_player == 12) \
         and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
@@ -2916,6 +2915,9 @@ def refresh_game_summary ():
     print (f"Lowest Trump card played by {my_lowest_Trump_card_played.lowest_Trump_card_played_by}")
     print (f"Lowest Trump card {my_lowest_Trump_card_played.card_value}")
 
+    print (f"Number of chalks for dealer {num_chalks_dealer}")
+    print (f"Number of chalks for player {num_chalks_player}")
+
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
@@ -2928,7 +2930,7 @@ def create_new_deck ():
     # Create class to store each playing card:
     class class_playing_card:
         def __init__(self, card_name, card_value, card_suit, card_image_path, board_location, highest_Trump_card_played, highest_Trump_card_played_by, 
-                     lowest_Trump_card_played, lowest_Trump_card_played_by, played_first_this_round):
+                     lowest_Trump_card_played, lowest_Trump_card_played_by, played_first_this_round, Jack_was_hung, Jack_was_hung_by, Jack_escaped, Jack_escaped_by):
             self.card_name = card_name
             self.card_value = card_value
             self.card_suit = card_suit
@@ -2939,6 +2941,10 @@ def create_new_deck ():
             self.lowest_Trump_card_played = lowest_Trump_card_played
             self.lowest_Trump_card_played_by = lowest_Trump_card_played_by
             self.played_first_this_round = played_first_this_round
+            self.Jack_was_hung = Jack_was_hung
+            self.Jack_was_hung_by = Jack_was_hung_by
+            self.Jack_escaped = Jack_escaped
+            self.Jack_escaped_by = Jack_escaped_by
     
     # Create suits and individual cards:
     suits = ["Hearts","Diamonds","Clubs","Spades"]
@@ -2960,7 +2966,8 @@ def create_new_deck ():
                 tempcard = (f"{one_card_value}_of_{one_suit}")
 
             # Generate one instance of the playing card class:
-            one_card = class_playing_card (tempcard, one_card_value, one_suit, "./AllFours/PlayingCardImages/" + tempcard + ".png", None, None, None, None, None, None)
+            one_card = class_playing_card (tempcard, one_card_value, one_suit, "./AllFours/PlayingCardImages/" + tempcard + ".png", \
+                                            None, None, None, None, None, None, None, None, None, None)
 
             # Append playing card to list:
             deck_of_cards.append(one_card)
