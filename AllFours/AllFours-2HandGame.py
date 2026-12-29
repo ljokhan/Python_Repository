@@ -129,7 +129,7 @@ def create_application ():
     root.attributes('-fullscreen',True)
 
     # Allow Escape key to exit full screen mode:
-    root.bind('<Escape>', lambda e: root.attributes('-fullscreen', False))
+    # root.bind('<Escape>', lambda e: root.attributes('-fullscreen', False))
 
 ###########################################################################################
 
@@ -376,13 +376,6 @@ def create_frames_and_buttons ():
     # Create frames to show cards that are played within each round:
     ##########################################################################################################################
     
-    # Resize the image of the back of a playing card, so we can start the game with all card turned over:
-    #my_image = resize_card_image("back_of_playing_card")
-
-    # Add text indicating this section contains the dealer hand:
-    #player_frame_card_label = Label(frame_main_board, text="Playing area", background="black", foreground="white", font=("Arial", 12, "bold"), width=100)
-    #player_frame_card_label.grid(row=3, column=0, columnspan=6, padx=5, pady=5)
-
     global round_frame_card_0
     round_frame_card_0 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
     #round_frame_card_0.grid(row=4, column=1) #, padx=20, ipadx=40, pady=20)
@@ -641,6 +634,11 @@ def create_frames_and_buttons ():
     game_point_summary_text = Text(frame_right_sidebar, width=5, height=5, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     game_point_summary_text.grid (row=11, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' +  '\n\n  Player chalks: ' )    
+
+    # Create button to quit the application:
+    global button_quit_game
+    button_quit_game = Button(frame_right_sidebar, text="Quit Game", command=quit_game)
+    button_quit_game.grid(row=12, column=0, padx=5, pady=5)
 
 ###########################################################################################
 
@@ -3827,7 +3825,7 @@ def custom_message_box():
 
 ###########################################################################################
 
-def exit_game():
+def quit_game():
 
     # This will close the game window:
     root.destroy() 
