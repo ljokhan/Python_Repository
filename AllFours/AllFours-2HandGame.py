@@ -403,7 +403,7 @@ def create_frames_and_buttons ():
 
     # Configure label to show messages for the current round. This label shows messages as the hands are played:
     global winner_of_current_hand_label
-    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="white", font=(game_font, 18), width=20)
+    winner_of_current_hand_label = Label(frame_main_board, background="gold", foreground="red", font=(game_font, 18), width=40)
     winner_of_current_hand_label.grid(row=6, column=0, columnspan=4) #, padx=0, pady=0)
 
     # Create frame to hold card 2 for each round:
@@ -869,6 +869,8 @@ def enable_or_disable_player_1 (enable_or_disable):
 
 def play_turn (player_or_computer):
 
+    print (f"Play turn for {player_or_computer}...")
+
     if player_or_computer.upper() == 'PLAYER1':
 
         # If Player 1 turn to play, enable Player 1 ability to click cards. Then wait for Player 1 to click a card to play:
@@ -1057,7 +1059,6 @@ def player_frame_card_0_click (event):
 
     show_board_hand()
 
-    #global current_round_high_card_value
     global current_round_high_card_name
     global current_round_low_card_value
     global current_round_low_card_name
@@ -1135,9 +1136,6 @@ def player_frame_card_0_click (event):
         # It is the computer's turn to play:
         play_turn ('COMPUTER')
     
-    ####print("Determining winner of this hand...")
-    ####print (determine_winner_of_this_hand())
-
     # Determine who won this hand:
     if determine_winner_of_this_hand() == 'COMPUTER':
 
@@ -2849,15 +2847,9 @@ def determine_winner_of_this_hand ():
 
 def is_this_hand_over ():
 
-    if ((num_cards_per_player == 6) \
-        and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None    \
-        and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None))   \
-        or \
-        ((num_cards_per_player == 12) \
-        and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
-        and  player_1_hand [6] is None and player_1_hand [7] is None and player_1_hand [8] is None and player_1_hand [9] is None and player_1_hand [10] is None and player_1_hand [11] is None \
-        and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None \
-        and  computer_hand [6] is None and computer_hand [7] is None and computer_hand [8] is None and computer_hand [9] is None and computer_hand [10] is None and computer_hand [11] is None)):
+    if board_hand[0] is not None and board_hand[1] is not None:
+
+        print ("This hand is over...")
         
         # Refresh the game summary with the results:
         refresh_game_summary()
@@ -2868,6 +2860,35 @@ def is_this_hand_over ():
         return True
     
     else:
+        print ("This hand is NOT over...")
+        return False  
+
+###########################################################################################
+
+def is_this_game_over ():
+
+    if ((num_cards_per_player == 6) \
+        and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None    \
+        and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None))   \
+        or \
+        ((num_cards_per_player == 12) \
+        and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
+        and  player_1_hand [6] is None and player_1_hand [7] is None and player_1_hand [8] is None and player_1_hand [9] is None and player_1_hand [10] is None and player_1_hand [11] is None \
+        and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None \
+        and  computer_hand [6] is None and computer_hand [7] is None and computer_hand [8] is None and computer_hand [9] is None and computer_hand [10] is None and computer_hand [11] is None)):
+
+        print ("This hand is over...")
+        
+        # Refresh the game summary with the results:
+        refresh_game_summary()
+
+        # Turn on the shuffle button:
+        shuffle_button.grid()
+        
+        return True
+    
+    else:
+        print ("This hand is NOT over...")
         return False  
 
 ###########################################################################################
@@ -2961,7 +2982,7 @@ def refresh_game_summary ():
     global JackEscapedBy
     global game_point_summary_text
 
-    print (f"Refreshing game summary...Computer points this round: {points_this_round_computer}, Player points this round: {points_this_round_player}")
+    print (f"Function refresh_game_summary...Computer points this round: {points_this_round_computer}, Player points this round: {points_this_round_player}")
     
     # Grant 1 point for whoever score the most points this round:
     if points_this_round_computer > points_this_round_player:
@@ -2971,15 +2992,19 @@ def refresh_game_summary ():
 
     # Grant 1 point for highest Trump card played this round:
     my_highest_Trump_card_played = get_highest_Trump_card_played()
-    if my_highest_Trump_card_played.highest_Trump_card_played_by == 'COMPUTER':
+    if my_highest_Trump_card_played is None:
+        num_chalks_dealer += 0        
+    elif my_highest_Trump_card_played.highest_Trump_card_played_by == 'COMPUTER':
          num_chalks_dealer += 1
     elif my_highest_Trump_card_played.highest_Trump_card_played_by == 'PLAYER1':
         num_chalks_player += 1
 
     # Grant 1 point for lowest Trump card played this round:
     my_lowest_Trump_card_played = get_lowest_Trump_card_played()
-    if my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'COMPUTER':
-         num_chalks_dealer += 1
+    if my_lowest_Trump_card_played is None:
+         num_chalks_dealer += 0
+    elif my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'COMPUTER':
+         num_chalks_dealer += 1         
     elif my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'PLAYER1':
         num_chalks_player += 1
 
@@ -2989,11 +3014,11 @@ def refresh_game_summary ():
     elif Jack_escaped () and Jack_escaped_by () == 'PLAYER1':
         num_chalks_player += 1
 
-    print (f"Highest Trump card played by {my_highest_Trump_card_played.highest_Trump_card_played_by}")
-    print (f"Highest Trump card {my_highest_Trump_card_played.card_value}")
+    #print (f"Highest Trump card played by {my_highest_Trump_card_played.highest_Trump_card_played_by}")
+    #print (f"Highest Trump card {my_highest_Trump_card_played.card_value}")
 
-    print (f"Lowest Trump card played by {my_lowest_Trump_card_played.lowest_Trump_card_played_by}")
-    print (f"Lowest Trump card {my_lowest_Trump_card_played.card_value}")
+    #print (f"Lowest Trump card played by {my_lowest_Trump_card_played.lowest_Trump_card_played_by}")
+    #print (f"Lowest Trump card {my_lowest_Trump_card_played.card_value}")
 
     print (f"Number of chalks for dealer {num_chalks_dealer}")
     print (f"Number of chalks for player {num_chalks_player}")
@@ -3270,7 +3295,7 @@ def kick_trump_card (player_or_computer):
     global points_this_round_player
     global points_this_round_computer
     global trump_frame
-
+    
     # Pick a random card:
     one_card = random.choice(deck_of_cards)
 
@@ -3313,7 +3338,7 @@ def kick_trump_card (player_or_computer):
             #messagebox.showinfo ("","Computer kicked a 6 for 2 points")
             messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 points. \n\n{trump_card[0].card_suit} is Trump!")
         else: 
-            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")}. \n\n{trump_card[0].card_suit} is Trump!")
+            winner_of_current_hand_label.configure(text = (trump_card[0].card_suit + " is Trump!"))
 
     # Place the trump card in its frame:
     my_image = resize_Trump_card_image (trump_card[0].card_name)
