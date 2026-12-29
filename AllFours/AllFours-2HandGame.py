@@ -131,13 +131,6 @@ def create_application ():
 
 ###########################################################################################
 
-def exit_fullscreen (event=None):
-
-    # This functions changes game to full screen:
-    root.attributes('-fullscreen', False)
-
-###########################################################################################
-
 def hide_cards_6_to_12():
 
     # Hide Player cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
