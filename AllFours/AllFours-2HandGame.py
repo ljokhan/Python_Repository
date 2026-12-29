@@ -6,7 +6,9 @@ from tkinter import *
 from tkinter import messagebox
 from PIL import Image, ImageTk
 import random
-import time
+
+### Commented out 12/29/2026. I don't think this is used:
+### import time
 
 ###########################################################################################
 # Declare global variables:
