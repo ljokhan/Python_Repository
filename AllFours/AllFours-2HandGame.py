@@ -2601,25 +2601,73 @@ def player_frame_card_11_click (event):
 
 ###########################################################################################################################################
 
-def Jack_was_captured():
+def Jack_was_captured ():
 
     # Determine if Jack was captured, or in AllFos terms...a Jack was hung:
-    if board_hand[0].card_suit == trump_card[0].card_suit and board_hand[1].card_suit == trump_card[0].card_suit and \
-        ( (board_hand[0].card_value == 11 and board_hand[1].card_value > 11) or (board_hand[1].card_value == 11 and board_hand[0].card_value > 11) ):
-        return True
-    else: return False
 
-###########################################################################################
+    local_Jack_was_captured = False
+    local_Jack_was_captured_by = ""
 
-def Jack_escaped():
+    for counter in range(0, len(used_deck_of_cards)):
+
+        if used_deck_of_cards[counter].Jack_was_hung == True:
+            local_Jack_was_captured = True 
+            local_Jack_was_captured_by = used_deck_of_cards[counter].Jack_was_hung_by
+
+    return local_Jack_was_captured
+
+###########################################################################################################################################
+
+def Jack_was_captured_by ():
 
     # Determine if Jack was captured, or in AllFos terms...a Jack was hung:
-    if (   (board_hand[0].card_value == 11 and board_hand[0].card_suit == trump_card[0].card_suit and (board_hand[1].card_suit != trump_card[0].card_suit or board_hand[1].card_value < 11 ) ) \
-        or (board_hand[1].card_value == 11 and board_hand[1].card_suit == trump_card[0].card_suit and (board_hand[0].card_suit != trump_card[0].card_suit or board_hand[0].card_value < 11 ) )  ):
-        return True
-    else: return False
 
-###########################################################################################
+    local_Jack_was_captured = False
+    local_Jack_was_captured_by = ""
+
+    for counter in range(0, len(used_deck_of_cards)):
+
+        if used_deck_of_cards[counter].Jack_was_hung == True:
+            local_Jack_was_captured = True 
+            local_Jack_was_captured_by = used_deck_of_cards[counter].Jack_was_hung_by
+
+    return local_Jack_was_captured_by    
+
+###########################################################################################################################################
+
+def Jack_escaped ():
+
+    # Determine if Jack was played and escaped:
+
+    local_Jack_escaped = False
+    local_Jack_escaped_by = ""
+
+    for counter in range(0, len(used_deck_of_cards)):
+
+        if used_deck_of_cards[counter].Jack_escaped == True:
+            local_Jack_escaped = True 
+            local_Jack_escaped_by = used_deck_of_cards[counter].Jack_was_hung_by
+
+    return local_Jack_escaped
+
+###########################################################################################################################################
+
+def Jack_escaped_by ():
+
+    # Determine if Jack was played and escaped:
+
+    local_Jack_escaped = False
+    local_Jack_escaped_by = ""
+
+    for counter in range(0, len(used_deck_of_cards)):
+
+        if used_deck_of_cards[counter].Jack_escaped == True:
+            local_Jack_escaped = True 
+            local_Jack_escaped_by = used_deck_of_cards[counter].Jack_was_hung_by
+
+    return local_Jack_escaped_by
+
+###########################################################################################################################################
 
 def calculate_points_per_card (one_card):
 
@@ -2687,21 +2735,47 @@ def calculate_points_this_round (winner):
     elif winner == 'COMPUTER':
         points_this_round_computer += points_this_hand
 
-    print (f"Total points this hand...{points_this_hand}")
-    print (f"Total points player...{points_this_round_player}")
-    print (f"Total points computer...{points_this_round_computer}")
+    print (f"Total points for this hand...{points_this_hand}")
+    print (f"Total cumulative points for Player 1...{points_this_round_player}")
+    print (f"Total cumulative points for Computer...{points_this_round_computer}")
+
+    # Determine if Jack was hung. Flag the card as such:
+    if board_hand[0].card_suit == trump_card[0].card_suit and board_hand[1].card_suit == trump_card[0].card_suit and board_hand[0].card_value == 11 and board_hand[1].card_value > 11:
+
+        # Jack was captured by the Computer, so flag that card:
+        board_hand[0].Jack_was_hung = True
+        board_hand[0].Jack_was_hung_by = "COMPUTER"
+  
+    elif board_hand[0].card_suit == trump_card[0].card_suit and board_hand[1].card_suit == trump_card[0].card_suit and board_hand[1].card_value == 11 and board_hand[0].card_value > 11:
+
+        # Jack was captured by Player1, so flag that card:
+        board_hand[0].Jack_was_hung = True
+        board_hand[0].Jack_was_hung_by = "PLAYER1"
+
+    # Determine if Jackwas played and escaped:
+    if board_hand[0].card_suit == trump_card[0].card_suit and board_hand[1].card_suit == trump_card[0].card_suit and board_hand[0].card_value == 11 and board_hand[1].card_value < 11:
+
+        # Jack was played by Player1 and escaped, so flag that card:
+        board_hand[0].Jack_escaped = True
+        board_hand[0].Jack_escaped_by = "PLAYER1"
+
+    elif board_hand[0].card_suit == trump_card[0].card_suit and board_hand[1].card_suit == trump_card[0].card_suit and board_hand[1].card_value == 11 and board_hand[0].card_value < 11:
+
+        # Jack was played by Player1 and escaped, so flag that card:
+        board_hand[0].Jack_escaped = True
+        board_hand[0].Jack_escaped_by = "COMPUTER"
 
     # Display message showing who won and how many points were won this hand:
     if Jack_was_captured():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
-        JackHangedBy = winner
+        JackHangedBy = Jack_was_captured_by()
         winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else 'You') + " hung a Jack! Congratulations!!")
 
     elif Jack_escaped():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
-        JackEscapedBy = winner
+        JackEscapedBy = Jack_escaped_by()
         winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER''s' else 'Your') + " Jack escaped! Nice playing!!")
 
     elif points_this_hand == 0:
@@ -2716,8 +2790,8 @@ def calculate_points_this_round (winner):
 
     elif points_this_hand > 1:
 
-            # Hand was won, but more than 1 point was earned:
-            winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " points!")
+        # Hand was won, but more than 1 point was earned:
+        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " points!")
             
 ###########################################################################################
 
@@ -2836,18 +2910,18 @@ def refresh_round_summary ():
         my_lowest_Trump_card_played_text = my_lowest_Trump_card_played.card_name
 
     # For the round summary box, if JackEscapedBy or JackHangedBy is "PLAYER1", change it to "You" for clarity:
-    if JackEscapedBy == "PLAYER1":
-        JackEscapedBy = "You"
-    if JackHangedBy == "PLAYER1":
-        JackHangedBy = "You"
+    #if JackEscapedBy == "PLAYER1":
+    #    JackEscapedBy = "You"
+    #if JackHangedBy == "PLAYER1":
+    #    JackHangedBy = "You"
 
     # Generate summary of points in this round:
     summary =     '\n  Computer points: ' + points_this_round_computer.__str__() \
                 + '\n\n  Player points: ' + points_this_round_player.__str__() \
                 + '\n\n  High card: ' + my_highest_Trump_card_played_text.replace("_"," ") \
                 + '\n\n  Low card: '  + my_lowest_Trump_card_played_text.replace("_"," ") \
-                + '\n\n  Pass Jack: ' + JackEscapedBy.title() \
-                + '\n\n  Hang Jack: ' + JackHangedBy.title()
+                + '\n\n  Pass Jack: ' + ("True" if Jack_escaped () else "False") \
+                + '\n\n  Hang Jack: ' + ("True" if Jack_was_captured () else "False")
 
     # Update summary box which list all points this round:
     current_round_point_summary_text.delete ("1.0", "end")
@@ -2907,6 +2981,12 @@ def refresh_game_summary ():
     if my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'COMPUTER':
          num_chalks_dealer += 1
     elif my_lowest_Trump_card_played.lowest_Trump_card_played_by == 'PLAYER1':
+        num_chalks_player += 1
+
+    # Grant 1 point for playing Jack and getting away:
+    if Jack_escaped () and Jack_escaped_by () == 'COMPUTER':
+         num_chalks_dealer += 1
+    elif Jack_escaped () and Jack_escaped_by () == 'PLAYER1':
         num_chalks_player += 1
 
     print (f"Highest Trump card played by {my_highest_Trump_card_played.highest_Trump_card_played_by}")
