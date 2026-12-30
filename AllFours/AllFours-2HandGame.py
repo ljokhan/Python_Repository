@@ -636,9 +636,13 @@ def create_frames_and_buttons ():
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' +  '\n\n  Player chalks: ' )    
 
     # Create button to quit the application:
-    global button_quit_game
-    button_quit_game = Button(frame_right_sidebar, text="Quit Game", command=quit_game)
-    button_quit_game.grid(row=12, column=0, padx=5, pady=5)
+    image_raw = Image.open("./AllFours/Images/Push to Exit button.png").resize((60, 60), Image.Resampling.LANCZOS)
+    image_resized = ImageTk.PhotoImage(image_raw)
+
+    # Assign image to button:
+    button_quit_game = Button(frame_right_sidebar, image=image_resized, command=quit_game, borderwidth=0, highlightthickness=0, cursor="hand2"    )
+    button_quit_game.image = image_resized
+    button_quit_game.grid(row=13, column=0, padx=5, pady=5)
 
 ###########################################################################################
 
