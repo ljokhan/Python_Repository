@@ -608,7 +608,7 @@ def create_frames_and_buttons ():
 
     # Create button to for user to "beg" (or ask for an additional 6 cards):
     global beg_button
-    image_raw = Image.open("./AllFours/Images/button_beg.png").resize((120, 30), Image.Resampling.LANCZOS)
+    image_raw = Image.open("./AllFours/Images/button_beg.png").resize((110, 30), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
     beg_button = Button(frame_right_sidebar, image=image_resized, command=beg_for_6_more_cards)
     beg_button.image = image_resized
@@ -642,13 +642,13 @@ def create_frames_and_buttons ():
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' +  '\n\n  Player chalks: ' )    
 
     # Create button to quit the application:
-    image_raw = Image.open("./AllFours/Images/button_exit.png").resize((80, 30), Image.Resampling.LANCZOS)
+    image_raw = Image.open("./AllFours/Images/button_exit.png").resize((80, 25), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
 
     # Assign image to button:
     button_quit_game = Button(frame_right_sidebar, image=image_resized, command=quit_game, borderwidth=0, highlightthickness=0, cursor="hand2"    )
     button_quit_game.image = image_resized
-    button_quit_game.grid(row=13, column=0, padx=5, pady=5)
+    button_quit_game.grid(row=13, column=0, ipadx=3, ipady=3)
 
 ###########################################################################################
 
