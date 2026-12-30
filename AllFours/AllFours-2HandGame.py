@@ -175,6 +175,8 @@ def show_cards_6_to_12():
 
 def create_frames_and_buttons ():
 
+    global num_chalks_to_win
+
     ###########################################################################################
     # Split main application window into (1) side-bar to display points and (2) main board where cards are played:
     ###########################################################################################
@@ -633,7 +635,7 @@ def create_frames_and_buttons ():
     global game_point_summary_title
     game_point_summary_title = Text(frame_right_sidebar, width=10, height=1, wrap="word", background="green", foreground ="white", font=(game_font, 14), bd =0)
     game_point_summary_title.grid(row=10, column=0, sticky="nsew", padx=20, pady=0)
-    game_point_summary_title.insert("1.0",' Current game\n\n ')
+    game_point_summary_title.insert("1.0"," Current game - " + str(num_chalks_to_win) + " chalks to win\n\n ")
 
     # Create box which shows the accumulated points for this game:
     global game_point_summary_text
