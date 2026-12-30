@@ -129,7 +129,7 @@ def create_application ():
     root.attributes('-fullscreen',True)
 
     # Allow Escape key to exit full screen mode:
-    # root.bind('<Escape>', lambda e: root.attributes('-fullscreen', False))
+    root.bind('<Escape>', lambda e: root.attributes('-fullscreen', False))
 
 ###########################################################################################
 
