@@ -602,7 +602,7 @@ def create_frames_and_buttons ():
 
     # Create button to shuffle the deck:
     global shuffle_button
-    image_raw = Image.open("./AllFours/Images/button_start_new_round.png").resize((130, 35), Image.Resampling.LANCZOS)
+    image_raw = Image.open("./AllFours/Images/button_start_new_round.png").resize((130, 30), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
     shuffle_button = Button(frame_right_sidebar, image=image_resized, text="Start New Round", command=start_new_round)
     shuffle_button.image = image_resized
@@ -644,7 +644,7 @@ def create_frames_and_buttons ():
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' +  '\n\n  Player chalks: ' )    
 
     # Create button to quit the application:
-    image_raw = Image.open("./AllFours/Images/button_exit.png").resize((80, 25), Image.Resampling.LANCZOS)
+    image_raw = Image.open("./AllFours/Images/button_exit.png").resize((100, 30), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
 
     # Assign image to button:
