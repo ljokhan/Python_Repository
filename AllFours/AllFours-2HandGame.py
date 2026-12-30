@@ -2999,6 +2999,7 @@ def refresh_round_summary ():
     global current_round_low_card_name
     global JackHangedBy
     global JackEscapedBy
+    global game_point_summary_text
 
     # Get highest Trump card played this round (if it exists):
     my_highest_Trump_card_played = get_highest_Trump_card_played()
@@ -3039,6 +3040,11 @@ def refresh_round_summary ():
     # Update summary box which list all points this round:
     current_round_point_summary_text.delete ("1.0", "end")
     current_round_point_summary_text.insert ("1.0", summary)    
+   
+    # Delete current contents of text box and recreate the latest game summary:
+    game_point_summary_text.delete ("1.0", "end")
+    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
+                                    '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
 
 ######################################################################################################################################################################################
 
@@ -3392,7 +3398,10 @@ def kick_trump_card (player_or_computer):
     global points_this_round_player
     global points_this_round_computer
     global trump_frame
-    
+    global num_chalks_to_win
+    global num_chalks_dealer
+    global num_chalks_player
+
     # Pick a random card:
     one_card = random.choice(deck_of_cards)
 
@@ -3408,32 +3417,32 @@ def kick_trump_card (player_or_computer):
 
         # Assign points for kicking any Ace, any Jack:
         if trump_card[0].card_value == 14:
-            points_this_round_player += 1
-            messagebox.showinfo ("","Congratulations! You kicked an Ace for 1 point")
+            num_chalks_player += 1
+            messagebox.showinfo ("","Congratulations! You kicked an Ace for 1 chalk")
         elif trump_card[0].card_value == 11:
-            points_this_round_player += 3
-            messagebox.showinfo ("","Congratulations! You kicked a Jack for 3 points")
+            num_chalks_player += 3
+            messagebox.showinfo ("","Congratulations! You kicked a Jack for 3 chalks")
         elif trump_card[0].card_value == 6:
-            points_this_round_player += 2
-            messagebox.showinfo ("","Congratulations! You kicked a 6 for 2 points")        
+            num_chalks_player += 2
+            messagebox.showinfo ("","Congratulations! You kicked a 6 for 2 chalks")        
 
     elif player_or_computer == 'COMPUTER':
 
         # Assign points for kicking any Ace, any Jack:
         if trump_card[0].card_value == 14:
-            points_this_round_computer += 1
+            num_chalks_dealer += 1
             #messagebox.showinfo ("","Computer kicked an Ace for 1 point")
-            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 1 point. \n\n{trump_card[0].card_suit} is Trump!")
+            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 1 chalk. \n\n{trump_card[0].card_suit} is Trump!")
 
         elif trump_card[0].card_value == 11:
-            points_this_round_computer += 3
+            num_chalks_dealer += 3
             #messagebox.showinfo ("","Computer kicked a Jack for 3 points")
-            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 3 points. \n\n{trump_card[0].card_suit} is Trump!")
+            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 3 chalks. \n\n{trump_card[0].card_suit} is Trump!")
 
         elif trump_card[0].card_value == 6:
-            points_this_round_computer += 2
+            num_chalks_dealer += 2
             #messagebox.showinfo ("","Computer kicked a 6 for 2 points")
-            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 points. \n\n{trump_card[0].card_suit} is Trump!")
+            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 chalks. \n\n{trump_card[0].card_suit} is Trump!")
         else: 
             winner_of_current_hand_label.configure(text = (trump_card[0].card_suit + " is Trump!"))
 
@@ -3442,8 +3451,11 @@ def kick_trump_card (player_or_computer):
     trump_label.configure (image=my_image)
     trump_label.image = my_image 
 
-    # Update the round summary with any points earned for kicking the trump card:
+    # Update the round summary with any points earned for kicking the Trump card:
     refresh_round_summary()
+
+    print (f" Dealer chalks...{num_chalks_dealer}")
+    print (f" Player chalks...{num_chalks_player}")
 
 ###########################################################################################
 
