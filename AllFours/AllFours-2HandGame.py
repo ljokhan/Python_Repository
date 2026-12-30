@@ -202,7 +202,7 @@ def create_frames_and_buttons ():
     frame_main_board.columnconfigure(1, weight=50)
 
     # Load the background image with Pillow (supports PNG, JPG, etc.)
-    pil_img = Image.open("./AllFours/Images-BackGround/BackgroundRoot.png")
+    pil_img = Image.open("./AllFours/Images/BackgroundRoot.png")
     bg_img = ImageTk.PhotoImage(pil_img)
     
     # Stretch the background label across the entire frame using place()
@@ -600,12 +600,18 @@ def create_frames_and_buttons ():
 
     # Create button to shuffle the deck:
     global shuffle_button
-    shuffle_button = Button(frame_right_sidebar, text="Start New Round", command=start_new_round)
-    shuffle_button.grid(row=1, column=0, padx=5, pady=5)
+    image_raw = Image.open("./AllFours/Images/button_start_new_round.png").resize((130, 35), Image.Resampling.LANCZOS)
+    image_resized = ImageTk.PhotoImage(image_raw)
+    shuffle_button = Button(frame_right_sidebar, image=image_resized, text="Start New Round", command=start_new_round)
+    shuffle_button.image = image_resized
+    shuffle_button.grid(row=1, column=0, padx=0, pady=0)
 
     # Create button to for user to "beg" (or ask for an additional 6 cards):
     global beg_button
-    beg_button = Button(frame_right_sidebar, text="Beg for 6 More Cards", command=beg_for_6_more_cards)
+    image_raw = Image.open("./AllFours/Images/button_beg.png").resize((120, 30), Image.Resampling.LANCZOS)
+    image_resized = ImageTk.PhotoImage(image_raw)
+    beg_button = Button(frame_right_sidebar, image=image_resized, command=beg_for_6_more_cards)
+    beg_button.image = image_resized
     beg_button.grid(row=2, column=0, padx=5, pady=5)
 
     # Set "beg" button to hidden:
@@ -636,7 +642,7 @@ def create_frames_and_buttons ():
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' +  '\n\n  Player chalks: ' )    
 
     # Create button to quit the application:
-    image_raw = Image.open("./AllFours/Images/Push to Exit button.png").resize((60, 60), Image.Resampling.LANCZOS)
+    image_raw = Image.open("./AllFours/Images/button_exit.png").resize((80, 30), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
 
     # Assign image to button:
