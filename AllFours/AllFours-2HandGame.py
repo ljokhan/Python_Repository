@@ -3501,18 +3501,18 @@ def kick_trump_card (player_or_computer):
         # Assign points for kicking any Ace, 6 or Jack:
         if trump_card[0].card_value == 14:
             num_chalks_dealer += 1
-            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked an Ace for 1 chalk!")))
+            root.after(1500, lambda: user_message.configure(text = ("Computer kicked an Ace for 1 chalk! Your turn to play!")))
 
         elif trump_card[0].card_value == 6:
             num_chalks_dealer += 2
-            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked a 6 for 2 chalks!")))
+            root.after(1500, lambda: user_message.configure(text = ("Computer kicked a 6 for 2 chalks! Your turn to play!")))
 
         elif trump_card[0].card_value == 11:
             num_chalks_dealer += 3
-            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked a Jack for 3 chalks!")))
+            root.after(1500, lambda: user_message.configure(text = ("Computer kicked a Jack for 3 chalks! Your turn to play!")))
 
         else: 
-            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + trump_card[0].card_suit + " is Trump!")))
+            root.after(1500, lambda: user_message.configure(text = (trump_card[0].card_suit + " is Trump! Your turn to play!")))
 
     # Place the trump card in its frame:
     my_image = resize_Trump_card_image (trump_card[0].card_name)
