@@ -47,6 +47,10 @@ global image_height_reduced
 global image_width_trump_card
 global image_height_trump_card
 
+# This variable stores whose turn it is to deal:
+global is_computer_dealer
+is_computer_dealer = True
+
 # These are the image sizes for (1) normal size & (2) reducde  size (when there are 12 cards per user):
 image_width_normal = 115
 image_height_normal = 170
@@ -223,14 +227,14 @@ def create_frames_and_buttons ():
 
     global frame_dealer_cards
     frame_dealer_cards = LabelFrame(frame_main_board, width = 1200, height = 5, border=5, background=bgcolor_hands)  
-    frame_dealer_cards.grid(row=1, column=0, columnspan=6,  padx=5, pady=5)  
+    frame_dealer_cards.grid(row=1, column=0, columnspan=6,  padx=15, pady=15)  
     
     # Add text indicating this section contains the dealer hand:
     frame_main_board_label = Label(frame_dealer_cards, text="Computer Hand", background="green", foreground="white", font=(game_font, 14), width=20)
     frame_main_board_label.grid(row=0, column=0, columnspan=6, padx=5, pady=5)
         
     global dealer_frame_card_0
-    dealer_frame_card_0 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=1, background=bgcolor_hands)
+    dealer_frame_card_0 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
     #dealer_frame_card_0.grid(row=2, column=0, padx=20, ipadx=40, pady=20)
     dealer_frame_card_0.grid(row=2, column=0, padx=0, pady=0, ipadx=34, ipady=0)
 
@@ -303,7 +307,7 @@ def create_frames_and_buttons ():
     dealer_frame_card_5_label.image = my_image 
 
     global dealer_frame_card_6
-    dealer_frame_card_6 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=1, background=bgcolor_hands)
+    dealer_frame_card_6 = LabelFrame(frame_dealer_cards, width = frame_width, height = frame_height, text="", bd=0, background=bgcolor_hands)
     dealer_frame_card_6.grid(row=3, column=0, padx=0, pady=0, ipadx=34, ipady=0)
 
     global dealer_frame_card_6_label
@@ -395,7 +399,7 @@ def create_frames_and_buttons ():
 
     # Configure label to show messages for the current round. This label shows messages as the hands are played:
     global winner_of_current_hand_label
-    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="yellow", font=(game_font, 18), width=40) #e0c00b
+    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="#FCD503", font=(game_font, 18), width=40) #e0c00b
     winner_of_current_hand_label.grid(row=6, column=0, columnspan=4) #, padx=0, pady=0)
 
     # Create frame to hold card 2 for each round:
@@ -422,14 +426,14 @@ def create_frames_and_buttons ():
 
     global frame_player_cards
     frame_player_cards = LabelFrame(frame_main_board, width = 1000, height = 20, border=3, background=bgcolor_hands)  
-    frame_player_cards.grid(row=7, column=0, columnspan=6,  padx=5, pady=5)  
+    frame_player_cards.grid(row=7, column=0, columnspan=6,  padx=15, pady=15)  
 
     # Add text indicating this section contains the dealer hand:
     player_frame_card_label = Label(frame_player_cards, text="Your Hand", background="green", foreground="white", font=(game_font, 14), width=25)
     player_frame_card_label.grid(row=7, column=0, columnspan=6, padx=5, pady=5)
 
     global player_frame_card_0
-    player_frame_card_0 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=1, background=bgcolor_hands)
+    player_frame_card_0 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
     player_frame_card_0.grid(row=8, column=0, padx=0, pady=0, ipadx=34, ipady=0)
     #player_frame_card_1.bind("<Button-1>", player_frame_card_1_click)
 
@@ -442,7 +446,7 @@ def create_frames_and_buttons ():
     player_frame_card_0_label.image = my_image 
 
     global player_frame_card_1
-    player_frame_card_1 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=1, background=bgcolor_hands)
+    player_frame_card_1 = LabelFrame(frame_player_cards, width = frame_width, height = frame_height, text="",bd=0, background=bgcolor_hands)
     player_frame_card_1.grid(row=8, column=1, padx=0, pady=0, ipadx=34, ipady=0)
     #player_frame_card_2.bind("<Button-1>", player_frame_card_2_click)
 
@@ -602,7 +606,7 @@ def create_frames_and_buttons ():
 
     # Create button to shuffle the deck:
     global shuffle_button
-    image_raw = Image.open("./AllFours/Images/button_start_new_round.png").resize((130, 30), Image.Resampling.LANCZOS)
+    image_raw = Image.open("./AllFours/Images/button_start_new_round.png").resize((130, 25), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
     shuffle_button = Button(frame_right_sidebar, image=image_resized, text="Start New Round", command=start_new_round)
     shuffle_button.image = image_resized
@@ -610,7 +614,7 @@ def create_frames_and_buttons ():
 
     # Create button to for user to "beg" (or ask for an additional 6 cards):
     global beg_button
-    image_raw = Image.open("./AllFours/Images/button_beg.png").resize((110, 30), Image.Resampling.LANCZOS)
+    image_raw = Image.open("./AllFours/Images/button_beg.png").resize((110, 25), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
     beg_button = Button(frame_right_sidebar, image=image_resized, command=beg_for_6_more_cards)
     beg_button.image = image_resized
@@ -644,7 +648,7 @@ def create_frames_and_buttons ():
     game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' +  '\n\n  Player chalks: ' )    
 
     # Create button to quit the application:
-    image_raw = Image.open("./AllFours/Images/button_exit.png").resize((100, 30), Image.Resampling.LANCZOS)
+    image_raw = Image.open("./AllFours/Images/button_exit.png").resize((100, 25), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
 
     # Assign image to button:
@@ -1057,6 +1061,30 @@ def show_board_hand():
         print (board_hand[0].card_name)
     if board_hand[1] is not None:
         print (board_hand[1].card_name)        
+
+###########################################################################################
+
+def show_board_hand():
+
+    print ("\n Board hand....")
+
+    if board_hand[0] is not None:
+        print (board_hand[0].card_name)
+    if board_hand[1] is not None:
+        print (board_hand[1].card_name)
+    
+###########################################################################################
+
+def show_all_hands():
+
+    print ("\n Displaying Player 1 hand....")
+
+    for counter in range (0,num_cards_per_player):
+
+        if player_1_hand [counter] is None:
+            print (f"player_1_hand [{counter}] is None")
+        else:
+            print (f"player_1_hand [{counter}] is {player_1_hand [counter].card_name}")
 
 ###########################################################################################
 
@@ -2937,6 +2965,9 @@ def determine_winner_of_this_hand ():
 
 def is_this_hand_over ():
 
+    # Show all hands for testing:
+    show_all_hands
+
     if board_hand[0] is not None and board_hand[1] is not None:
 
         print ("This hand is over...")
@@ -2957,22 +2988,30 @@ def is_this_hand_over ():
 
 def is_this_round_over ():
 
+    global is_computer_dealer
+
     print ("\n Checking if this round is over...")
+
+    # Show all hands for testing:
+    show_all_hands
 
     if ((num_cards_per_player == 6) \
         and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None    \
         and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None))   \
         or \
         ((num_cards_per_player == 12) \
-        and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4] is None and player_1_hand [5] is None \
+        and (player_1_hand [0] is None and player_1_hand [1] is None and player_1_hand [2] is None and player_1_hand [3] is None and player_1_hand [4]  is None and player_1_hand [5] is None \
         and  player_1_hand [6] is None and player_1_hand [7] is None and player_1_hand [8] is None and player_1_hand [9] is None and player_1_hand [10] is None and player_1_hand [11] is None \
-        and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4] is None and computer_hand [5] is None \
+        and  computer_hand [0] is None and computer_hand [1] is None and computer_hand [2] is None and computer_hand [3] is None and computer_hand [4]  is None and computer_hand [5] is None \
         and  computer_hand [6] is None and computer_hand [7] is None and computer_hand [8] is None and computer_hand [9] is None and computer_hand [10] is None and computer_hand [11] is None)):
 
         print ("This round is over...")
         
         # Refresh the game summary with the results:
         #refresh_game_summary()
+
+        # Flip the dealer, so both Player1 and the Computer can deal cards and kick a card for points:
+        is_computer_dealer = not is_computer_dealer
 
         # Turn on the shuffle button:
         shuffle_button.grid()
@@ -3078,12 +3117,15 @@ def refresh_game_summary ():
     global JackHangedBy
     global JackEscapedBy
     global game_point_summary_text
+    global is_computer_dealer
 
     print (f"Function refresh_game_summary...Computer points this round: {points_this_round_computer}, Player points this round: {points_this_round_player}")
     
     # Grant 1 point for whoever score the most points this round:
-    if points_this_round_computer == points_this_round_player:
+    if points_this_round_computer == points_this_round_player and not is_computer_dealer:
         num_chalks_player += 1
+    elif points_this_round_computer == points_this_round_player and is_computer_dealer:
+        num_chalks_dealer += 1
     elif points_this_round_computer > points_this_round_player:
         num_chalks_dealer += 1
     elif points_this_round_computer < points_this_round_player:
@@ -3397,10 +3439,16 @@ def kick_trump_card (player_or_computer):
 
     global points_this_round_player
     global points_this_round_computer
-    global trump_frame
     global num_chalks_to_win
     global num_chalks_dealer
     global num_chalks_player
+    global trump_frame
+    global is_computer_dealer
+
+    # Clear out contents of user's message screen
+    winner_of_current_hand_label.configure(text = ("Computer is the dealer" if is_computer_dealer else "You are the dealer"))
+
+    messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
 
     # Pick a random card:
     one_card = random.choice(deck_of_cards)
@@ -3413,36 +3461,46 @@ def kick_trump_card (player_or_computer):
     # Update the Trump card frame with the suit of the trump card:
     trump_frame.configure(text=f"Trump Card \n {trump_card[0].card_suit}")
 
-    if player_or_computer == 'PLAYER1':
+    # Display custom message depending on outcome of kicking a card:
+    if not is_computer_dealer:
 
-        # Assign points for kicking any Ace, any Jack:
+        # Assign points for kicking any Ace, 6 or Jack:
         if trump_card[0].card_value == 14:
             num_chalks_player += 1
-            messagebox.showinfo ("","Congratulations! You kicked an Ace for 1 chalk")
-        elif trump_card[0].card_value == 11:
-            num_chalks_player += 3
-            messagebox.showinfo ("","Congratulations! You kicked a Jack for 3 chalks")
+            #messagebox.showinfo ("","Congratulations! You kicked an Ace for 1 chalk")
+            winner_of_current_hand_label.configure(text = "You kicked an Ace for 1 chalk!")
+
         elif trump_card[0].card_value == 6:
             num_chalks_player += 2
-            messagebox.showinfo ("","Congratulations! You kicked a 6 for 2 chalks")        
+            #messagebox.showinfo ("","Congratulations! You kicked a 6 for 2 chalks")
+            winner_of_current_hand_label.configure(text = "You kicked a 6 for 2 chalks!")
 
-    elif player_or_computer == 'COMPUTER':
+        elif trump_card[0].card_value == 11:
+            num_chalks_player += 3
+            #messagebox.showinfo ("","Congratulations! You kicked a Jack for 3 chalks")
+            winner_of_current_hand_label.configure(text = "You kicked a Jack for 3 chalks!")
 
-        # Assign points for kicking any Ace, any Jack:
+    elif is_computer_dealer:
+
+        # Assign points for kicking any Ace, 6 or Jack:
         if trump_card[0].card_value == 14:
             num_chalks_dealer += 1
             #messagebox.showinfo ("","Computer kicked an Ace for 1 point")
-            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 1 chalk. \n\n{trump_card[0].card_suit} is Trump!")
-
-        elif trump_card[0].card_value == 11:
-            num_chalks_dealer += 3
-            #messagebox.showinfo ("","Computer kicked a Jack for 3 points")
-            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 3 chalks. \n\n{trump_card[0].card_suit} is Trump!")
+            #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 1 chalk. \n\n{trump_card[0].card_suit} is Trump!")
+            winner_of_current_hand_label.configure(text = "Computer kicked an Ace for 1 chalk!")
 
         elif trump_card[0].card_value == 6:
             num_chalks_dealer += 2
             #messagebox.showinfo ("","Computer kicked a 6 for 2 points")
-            messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 chalks. \n\n{trump_card[0].card_suit} is Trump!")
+            #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 chalks. \n\n{trump_card[0].card_suit} is Trump!")
+            winner_of_current_hand_label.configure(text = "Computer kicked a 6 for 2 chalks!")
+
+        elif trump_card[0].card_value == 11:
+            num_chalks_dealer += 3
+            #messagebox.showinfo ("","Computer kicked a Jack for 3 points")
+            #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 3 chalks. \n\n{trump_card[0].card_suit} is Trump!")
+            winner_of_current_hand_label.configure(text = "Computer kicked a Jack for 3 chalks!")
+
         else: 
             winner_of_current_hand_label.configure(text = (trump_card[0].card_suit + " is Trump!"))
 
@@ -3916,7 +3974,7 @@ def start_new_round():
     deal_cards()
 
     # Allow user to kick the Trump card:
-    messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
+    #messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
 
     # During the 1st turn, the computer is the dealer and gets to kick the trump card:
     kick_trump_card('COMPUTER')
