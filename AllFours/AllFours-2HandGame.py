@@ -3448,10 +3448,12 @@ def kick_trump_card (player_or_computer):
     global trump_frame
     global is_computer_dealer
 
-    # Clear out contents of user's message screen
-    user_message.configure(text = ("Computer is the dealer" if is_computer_dealer else "You are the dealer"))
+    # Inform user showing who is the dealer:
+    user_message.configure(text = ("Computer kicked a card..." if is_computer_dealer else "You are the dealer")) 
 
-    messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
+    # When players turn to kick, allow them to hit enter:
+    if not is_computer_dealer:
+        messagebox.showinfo ("","Hit enter to kick your card...")
 
     # Pick a random card:
     one_card = random.choice(deck_of_cards)
@@ -3471,17 +3473,17 @@ def kick_trump_card (player_or_computer):
         if trump_card[0].card_value == 14:
             num_chalks_player += 1
             #messagebox.showinfo ("","Congratulations! You kicked an Ace for 1 chalk")
-            user_message.configure(text = "You kicked an Ace for 1 chalk!")
+            root.after(3000, lambda: user_message.configure(text = "You kicked an Ace for 1 chalk!"))
 
         elif trump_card[0].card_value == 6:
             num_chalks_player += 2
             #messagebox.showinfo ("","Congratulations! You kicked a 6 for 2 chalks")
-            user_message.configure(text = "You kicked a 6 for 2 chalks!")
+            root.after(3000, lambda: user_message.configure(text = "You kicked a 6 for 2 chalks!"))
 
         elif trump_card[0].card_value == 11:
             num_chalks_player += 3
             #messagebox.showinfo ("","Congratulations! You kicked a Jack for 3 chalks")
-            user_message.configure(text = "You kicked a Jack for 3 chalks!")
+            root.after(3000, lambda:  user_message.configure(text = "You kicked a Jack for 3 chalks!"))
 
     elif is_computer_dealer:
 
@@ -3490,22 +3492,22 @@ def kick_trump_card (player_or_computer):
             num_chalks_dealer += 1
             #messagebox.showinfo ("","Computer kicked an Ace for 1 point")
             #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 1 chalk. \n\n{trump_card[0].card_suit} is Trump!")
-            user_message.configure(text = "Computer kicked an Ace for 1 chalk!")
+            root.after(3000, lambda: user_message.configure(text = "Computer kicked an Ace for 1 chalk!"))
 
         elif trump_card[0].card_value == 6:
             num_chalks_dealer += 2
             #messagebox.showinfo ("","Computer kicked a 6 for 2 points")
             #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 chalks. \n\n{trump_card[0].card_suit} is Trump!")
-            user_message.configure(text = "Computer kicked a 6 for 2 chalks!")
+            root.after(3000, lambda: user_message.configure(text = "Computer kicked a 6 for 2 chalks!"))
 
         elif trump_card[0].card_value == 11:
             num_chalks_dealer += 3
             #messagebox.showinfo ("","Computer kicked a Jack for 3 points")
             #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 3 chalks. \n\n{trump_card[0].card_suit} is Trump!")
-            user_message.configure(text = "Computer kicked a Jack for 3 chalks!")
+            root.after(3000, lambda: user_message.configure(text = "Computer kicked a Jack for 3 chalks!"))
 
         else: 
-            user_message.configure(text = (trump_card[0].card_suit + " is Trump!"))
+            root.after(3000, lambda: user_message.configure(text = (trump_card[0].card_suit + " is Trump!")))
 
     # Place the trump card in its frame:
     my_image = resize_Trump_card_image (trump_card[0].card_name)
