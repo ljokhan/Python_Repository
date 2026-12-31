@@ -398,9 +398,9 @@ def create_frames_and_buttons ():
     round_frame_card_0_label.image = my_image 
 
     # Configure label to show messages for the current round. This label shows messages as the hands are played:
-    global winner_of_current_hand_label
-    winner_of_current_hand_label = Label(frame_main_board, background=bgcolor, foreground="#FCD503", font=(game_font, 18), width=40) #e0c00b
-    winner_of_current_hand_label.grid(row=6, column=0, columnspan=4) #, padx=0, pady=0)
+    global user_message
+    user_message = Label(frame_main_board, background=bgcolor, foreground="#FCD503", font=(game_font, 18), width=60) #e0c00b
+    user_message.grid(row=6, column=0, columnspan=4) #, padx=0, pady=0)
 
     # Create frame to hold card 2 for each round:
     global round_frame_card_1
@@ -645,7 +645,7 @@ def create_frames_and_buttons ():
     global game_point_summary_text
     game_point_summary_text = Text(frame_right_sidebar, width=5, height=5, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     game_point_summary_text.grid (row=11, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
-    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' +  '\n\n  Player chalks: ' )    
+    game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' +  '\n\n  Player chalks: ' )    
 
     # Create button to quit the application:
     image_raw = Image.open("./AllFours/Images/button_exit.png").resize((100, 25), Image.Resampling.LANCZOS)
@@ -790,7 +790,7 @@ def clear_board_for_next_round():
     round_frame_card_1_label.image = my_image 
 
     # Clear message board:
-    winner_of_current_hand_label.configure(text="")
+    user_message.configure(text="")
 
 ###########################################################################################
 
@@ -2886,28 +2886,28 @@ def calculate_points_this_round (winner):
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackHangedBy = Jack_was_captured_by()
-        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else 'You') + " hung a Jack! Congratulations!!")
+        user_message.configure(text=(winner.title() if winner == 'COMPUTER' else 'You') + " hung a Jack! Congratulations!!")
 
     elif Jack_escaped():
 
         # If someone's Jack was captured, congratulate the winner since that's the main goal of the game:
         JackEscapedBy = Jack_escaped_by()
-        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER''s' else 'Your') + " Jack escaped! Nice playing!!")
+        user_message.configure(text=(winner.title() if winner == 'COMPUTER''s' else 'Your') + " Jack escaped! Nice playing!!")
 
     elif points_this_hand == 0:
 
         # Hand was won, but no points were earned:
-        winner_of_current_hand_label.configure(text=(winner.title() if winner == "COMPUTER" else "You") + " won!")
+        user_message.configure(text=(winner.title() if winner == "COMPUTER" else "You") + " won!")
 
     elif points_this_hand == 1:
 
         # Hand was won, but only 1 point was earned:
-        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " point!")
+        user_message.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " point!")
 
     elif points_this_hand > 1:
 
         # Hand was won, but more than 1 point was earned:
-        winner_of_current_hand_label.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " points!")
+        user_message.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " points!")
             
 ###########################################################################################
 
@@ -3082,7 +3082,7 @@ def refresh_round_summary ():
    
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
-    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
+    game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
 
 ######################################################################################################################################################################################
@@ -3171,7 +3171,7 @@ def refresh_game_summary ():
 
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
-    game_point_summary_text.insert ("1.0",'\n  Dealer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
+    game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
 
 ######################################################################################################################################################################################
@@ -3449,7 +3449,7 @@ def kick_trump_card (player_or_computer):
     global is_computer_dealer
 
     # Clear out contents of user's message screen
-    winner_of_current_hand_label.configure(text = ("Computer is the dealer" if is_computer_dealer else "You are the dealer"))
+    user_message.configure(text = ("Computer is the dealer" if is_computer_dealer else "You are the dealer"))
 
     messagebox.showinfo ("Trump Card", "Click to kick the Trump card!")
 
@@ -3471,17 +3471,17 @@ def kick_trump_card (player_or_computer):
         if trump_card[0].card_value == 14:
             num_chalks_player += 1
             #messagebox.showinfo ("","Congratulations! You kicked an Ace for 1 chalk")
-            winner_of_current_hand_label.configure(text = "You kicked an Ace for 1 chalk!")
+            user_message.configure(text = "You kicked an Ace for 1 chalk!")
 
         elif trump_card[0].card_value == 6:
             num_chalks_player += 2
             #messagebox.showinfo ("","Congratulations! You kicked a 6 for 2 chalks")
-            winner_of_current_hand_label.configure(text = "You kicked a 6 for 2 chalks!")
+            user_message.configure(text = "You kicked a 6 for 2 chalks!")
 
         elif trump_card[0].card_value == 11:
             num_chalks_player += 3
             #messagebox.showinfo ("","Congratulations! You kicked a Jack for 3 chalks")
-            winner_of_current_hand_label.configure(text = "You kicked a Jack for 3 chalks!")
+            user_message.configure(text = "You kicked a Jack for 3 chalks!")
 
     elif is_computer_dealer:
 
@@ -3490,22 +3490,22 @@ def kick_trump_card (player_or_computer):
             num_chalks_dealer += 1
             #messagebox.showinfo ("","Computer kicked an Ace for 1 point")
             #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 1 chalk. \n\n{trump_card[0].card_suit} is Trump!")
-            winner_of_current_hand_label.configure(text = "Computer kicked an Ace for 1 chalk!")
+            user_message.configure(text = "Computer kicked an Ace for 1 chalk!")
 
         elif trump_card[0].card_value == 6:
             num_chalks_dealer += 2
             #messagebox.showinfo ("","Computer kicked a 6 for 2 points")
             #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 chalks. \n\n{trump_card[0].card_suit} is Trump!")
-            winner_of_current_hand_label.configure(text = "Computer kicked a 6 for 2 chalks!")
+            user_message.configure(text = "Computer kicked a 6 for 2 chalks!")
 
         elif trump_card[0].card_value == 11:
             num_chalks_dealer += 3
             #messagebox.showinfo ("","Computer kicked a Jack for 3 points")
             #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 3 chalks. \n\n{trump_card[0].card_suit} is Trump!")
-            winner_of_current_hand_label.configure(text = "Computer kicked a Jack for 3 chalks!")
+            user_message.configure(text = "Computer kicked a Jack for 3 chalks!")
 
         else: 
-            winner_of_current_hand_label.configure(text = (trump_card[0].card_suit + " is Trump!"))
+            user_message.configure(text = (trump_card[0].card_suit + " is Trump!"))
 
     # Place the trump card in its frame:
     my_image = resize_Trump_card_image (trump_card[0].card_name)
