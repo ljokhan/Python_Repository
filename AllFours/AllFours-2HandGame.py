@@ -1205,7 +1205,7 @@ def player_frame_card_0_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand! Play again.")
+            #messagebox.showinfo("!", "You won this hand! Play again.")
 
             if is_this_round_over():
                 
@@ -1342,7 +1342,7 @@ def player_frame_card_1_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -1478,7 +1478,7 @@ def player_frame_card_2_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -1614,7 +1614,7 @@ def player_frame_card_3_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -1750,7 +1750,7 @@ def player_frame_card_4_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -1886,7 +1886,7 @@ def player_frame_card_5_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2022,7 +2022,7 @@ def player_frame_card_6_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2157,7 +2157,7 @@ def player_frame_card_7_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2292,7 +2292,7 @@ def player_frame_card_8_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2427,7 +2427,7 @@ def player_frame_card_9_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2562,7 +2562,7 @@ def player_frame_card_10_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2697,7 +2697,7 @@ def player_frame_card_11_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
+            #messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2903,12 +2903,22 @@ def calculate_points_this_round (winner):
     elif points_this_hand == 1:
 
         # Hand was won, but only 1 point was earned:
-        user_message.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " point!")
+        user_message.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " point!" )
+
+        if winner == "COMPUTER":
+            local_user_message = "Sorry, Computer won " + points_this_hand.__str__() + " point!"
+        else:
+            local_user_message = "Nice, you won " + points_this_hand.__str__() + " point! Play again!"
+        user_message.configure(text=local_user_message)        
 
     elif points_this_hand > 1:
 
         # Hand was won, but more than 1 point was earned:
-        user_message.configure(text=(winner.title() if winner == 'COMPUTER' else "You") + " won " + points_this_hand.__str__() + " points!")
+        if winner == "COMPUTER":
+            local_user_message = "Sorry, Computer won " + points_this_hand.__str__() + " points!"
+        else:
+            local_user_message = "Nice, you won " + points_this_hand.__str__() + " points! Play again!"
+        user_message.configure(text=local_user_message)   
             
 ###########################################################################################
 
@@ -3450,7 +3460,7 @@ def kick_trump_card (player_or_computer):
     global is_computer_dealer
 
     # Inform user showing who is the dealer:
-    user_message.configure(text = ("Computer kicked a card..." if is_computer_dealer else "You are the dealer..")) 
+    user_message.configure(text = ("Computer kicked a card..." if is_computer_dealer else "You are the dealer...")) 
 
     # When players turn to kick, allow them to hit enter:
     if not is_computer_dealer:
@@ -3473,42 +3483,36 @@ def kick_trump_card (player_or_computer):
         # Assign points for kicking any Ace, 6 or Jack:
         if trump_card[0].card_value == 14:
             num_chalks_player += 1
-            #messagebox.showinfo ("","Congratulations! You kicked an Ace for 1 chalk")
-            root.after(2000, lambda: user_message.configure(text = "You kicked an Ace for 1 chalk!"))
+            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "You kicked an Ace for 1 chalk!")))
 
         elif trump_card[0].card_value == 6:
             num_chalks_player += 2
-            #messagebox.showinfo ("","Congratulations! You kicked a 6 for 2 chalks")
-            root.after(2000, lambda: user_message.configure(text = "You kicked a 6 for 2 chalks!"))
+            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "You kicked a 6 for 2 chalks!")))
 
         elif trump_card[0].card_value == 11:
             num_chalks_player += 3
-            #messagebox.showinfo ("","Congratulations! You kicked a Jack for 3 chalks")
-            root.after(2000, lambda:  user_message.configure(text = "You kicked a Jack for 3 chalks!"))
+            root.after(1500, lambda:  user_message.configure(text = (user_message.cget("text") + "You kicked a Jack for 3 chalks!")))
+
+        else: 
+            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + trump_card[0].card_suit + " is Trump!")))
 
     elif is_computer_dealer:
 
         # Assign points for kicking any Ace, 6 or Jack:
         if trump_card[0].card_value == 14:
             num_chalks_dealer += 1
-            #messagebox.showinfo ("","Computer kicked an Ace for 1 point")
-            #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 1 chalk. \n\n{trump_card[0].card_suit} is Trump!")
-            root.after(2000, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked an Ace for 1 chalk!")))
+            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked an Ace for 1 chalk!")))
 
         elif trump_card[0].card_value == 6:
             num_chalks_dealer += 2
-            #messagebox.showinfo ("","Computer kicked a 6 for 2 points")
-            #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 2 chalks. \n\n{trump_card[0].card_suit} is Trump!")
-            root.after(2000, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked a 6 for 2 chalks!")))
+            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked a 6 for 2 chalks!")))
 
         elif trump_card[0].card_value == 11:
             num_chalks_dealer += 3
-            #messagebox.showinfo ("","Computer kicked a Jack for 3 points")
-            #messagebox.showinfo ("", f"Computer kicked {trump_card[0].card_name.replace("_"," ")} for 3 chalks. \n\n{trump_card[0].card_suit} is Trump!")
-            root.after(2000, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked a Jack for 3 chalks!")))
+            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "Kicked a Jack for 3 chalks!")))
 
         else: 
-            root.after(2000, lambda: user_message.configure(text = (user_message.cget("text") + trump_card[0].card_suit + " is Trump!")))
+            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + trump_card[0].card_suit + " is Trump!")))
 
     # Place the trump card in its frame:
     my_image = resize_Trump_card_image (trump_card[0].card_name)
