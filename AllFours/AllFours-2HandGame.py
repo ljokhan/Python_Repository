@@ -3409,6 +3409,9 @@ def restore_all_cards_sizes():
 
 def beg_for_6_more_cards():
 
+    # You can only beg once, so hide the beg button after it is clicked:
+    beg_button.grid_remove()
+
     # Deal 6 more cards:
     deal_6_more_cards()
 
