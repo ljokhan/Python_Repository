@@ -83,7 +83,7 @@ bgcolor_hands = "green"
 bgcolor_right_sidebar = "green"
 
 # Variable for fonts:
-game_font = "Comic Sans MS"
+#game_font = "Comic Sans MS"
 game_font = "Impact"
 
 # These store the total point for a single round of play:
@@ -381,16 +381,28 @@ def create_frames_and_buttons ():
     ##########################################################################################################################
     # Create frames to show cards that are played within each round:
     ##########################################################################################################################
-    
+
+
+
+    global frame_playing_board
+    frame_playing_board = LabelFrame(frame_main_board, width = 800, height = 200, bd=4, background=bgcolor_hands)    
+    frame_playing_board.grid(row=4, column=0)
+
+
+    #frame_dealer_cards = LabelFrame(frame_main_board, width = 1200, height = 5, border=5, background=bgcolor_hands)  
+    #frame_dealer_cards.grid(row=1, column=0, columnspan=6,  padx=15, pady=15)  
+
+
+
     global round_frame_card_0
-    round_frame_card_0 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
+    round_frame_card_0 = LabelFrame(frame_playing_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
     #round_frame_card_0.grid(row=4, column=1) #, padx=20, ipadx=40, pady=20)
-    round_frame_card_0.grid(row=4, column=0)
+    round_frame_card_0.grid(row=4, column=3)
 
     global round_frame_card_0_label   
     round_frame_card_0_label = Label(round_frame_card_0)
     #round_frame_card_0_label.place(x=0, y=5)
-    round_frame_card_0_label.grid(row=4, column=2)
+    round_frame_card_0_label.grid(row=4, column=0)
 
     # The initial image for a board frame is blank, because nobody has played a card yet.
     my_image = resize_card_image("blank_card")
@@ -404,7 +416,7 @@ def create_frames_and_buttons ():
 
     # Create frame to hold card 2 for each round:
     global round_frame_card_1
-    round_frame_card_1 = LabelFrame(frame_main_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
+    round_frame_card_1 = LabelFrame(frame_playing_board, width = frame_width, height = frame_height, bd=0, background=bgcolor)    
     round_frame_card_1.grid(row=4, column=1) #, padx=20, ipadx=40, pady=20)
 
     global round_frame_card_1_label
@@ -1205,7 +1217,7 @@ def player_frame_card_0_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand! Play again.")
+            messagebox.showinfo("!", "You won this hand! Play again.")
 
             if is_this_round_over():
                 
@@ -1342,7 +1354,7 @@ def player_frame_card_1_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -1478,7 +1490,7 @@ def player_frame_card_2_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -1614,7 +1626,7 @@ def player_frame_card_3_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -1750,7 +1762,7 @@ def player_frame_card_4_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -1886,7 +1898,7 @@ def player_frame_card_5_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2022,7 +2034,7 @@ def player_frame_card_6_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2157,7 +2169,7 @@ def player_frame_card_7_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2292,7 +2304,7 @@ def player_frame_card_8_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2427,7 +2439,7 @@ def player_frame_card_9_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2562,7 +2574,7 @@ def player_frame_card_10_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2697,7 +2709,7 @@ def player_frame_card_11_click (event):
             refresh_round_summary()
 
             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            #messagebox.showinfo("!", "You won this hand!")
+            messagebox.showinfo("!", "You won this hand!")
 
             if is_this_round_over():
                 
@@ -2997,6 +3009,58 @@ def is_this_hand_over ():
 
 ###########################################################################################
 
+def popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer):
+
+    # Displays a popup window with the game summary after the game has completed:
+
+    # Define popup window for displaying round summary:
+    popup_display_round_summary = Toplevel(root)
+    popup_display_round_summary.title("Round Summary")
+    popup_display_round_summary.geometry("600x300")
+    #popup_display_round_summary.configure(bg="#B50001")
+    popup_display_round_summary.configure(bg="black")
+
+    # Block interaction with the main window until this popup closes:
+    popup_display_round_summary.transient(root)
+    popup_display_round_summary.grab_set()
+
+    # Summarize the round results in a text string to display in the popup window:
+    round_summary_text = ""
+
+    # Add the highest Trump card played by:
+    if my_highest_Trump_card_played is None:
+        round_summary_text += "High card: None\n\n"
+    else:
+        round_summary_text += "High card: " + (my_highest_Trump_card_played.highest_Trump_card_played_by.title() if my_highest_Trump_card_played.highest_Trump_card_played_by == "COMPUTER" else "You") + "\n\n"
+
+    # Add the lowest Trump card played by:
+    if my_lowest_Trump_card_played is None:
+        round_summary_text += "Low card: None\n\n"
+    else:
+        round_summary_text += "Low card: " + (my_lowest_Trump_card_played.lowest_Trump_card_played_by.title() if my_lowest_Trump_card_played.lowest_Trump_card_played_by == "COMPUTER" else "You") + "\n\n"
+
+    # Add the winner of game points:
+    if num_chalks_player > num_chalks_dealer:
+        round_summary_text += "Game: You\n\n"
+    elif num_chalks_player < num_chalks_dealer:
+        round_summary_text += "Game: Computer\n\n"
+
+    # Summarize the round results in a text string to display in the popup window:
+    #round_summary_text = "High card:" + "\n\n" + "Low card:" + "\n\n" + "Game:" + "\n\n" + "Pass Jack:" + "\n\n" + "Hang Jack:"
+
+    # Add a label to the popup window to display the round summary:
+    Label(
+        popup_display_round_summary,
+        text=round_summary_text,
+        fg="white",
+        bg="black",
+        font=(game_font, 14),
+        ).grid(row=0, column=0, padx=20, pady=20)
+
+    Button(popup_display_round_summary, text="Continue to Next Round", command=popup_display_round_summary.destroy, width=20).grid(padx=5,pady=5)
+
+###########################################################################################
+
 def is_this_round_over ():
 
     global is_computer_dealer
@@ -3020,6 +3084,10 @@ def is_this_round_over ():
         
         # Refresh the game summary with the results:
         #refresh_game_summary()
+        #messagebox.showinfo("", "Show round summary here")
+
+        # Display round summary in a popup window:
+        #display_round_summary()
 
         # Flip the dealer, so both Player1 and the Computer can deal cards and kick a card for points:
         is_computer_dealer = not is_computer_dealer
@@ -3095,6 +3163,7 @@ def refresh_round_summary ():
     game_point_summary_text.delete ("1.0", "end")
     game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
+
 
 ######################################################################################################################################################################################
 
@@ -3184,6 +3253,9 @@ def refresh_game_summary ():
     game_point_summary_text.delete ("1.0", "end")
     game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
                                     '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
+
+    # Display the game summary in a popup window for the user to see:
+    popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer)
 
 ######################################################################################################################################################################################
 
