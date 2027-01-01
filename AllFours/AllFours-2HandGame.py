@@ -70,7 +70,7 @@ global num_chalks_to_win
 global num_chalks_dealer
 global num_chalks_player
 
-num_chalks_to_win = 14
+num_chalks_to_win = 7
 num_chalks_dealer = 0
 num_chalks_player = 0
 
@@ -801,7 +801,7 @@ def clear_board_for_next_round():
     round_frame_card_1_label.configure(image=my_image)
     round_frame_card_1_label.image = my_image 
 
-    ###########################################################################################
+###########################################################################################
 
 def enable_or_disable_player_1 (enable_or_disable):
 
@@ -3009,7 +3009,7 @@ def is_this_hand_over ():
 
 ###########################################################################################
 
-def popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer):
+def popup_display_round_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer):
 
     # Displays a popup window with the game summary after the game has completed:
 
@@ -3077,7 +3077,50 @@ def popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_car
 
     Button(popup_display_round_summary, text="Continue to Next Round", command=popup_display_round_summary.destroy, width=20).grid(padx=5,pady=5)
 
-###########################################################################################
+######################################################################################################################################################################################
+
+def popup_display_end_of_game_summary():
+
+    # Displays a popup window with the game summary after the game has completed:
+
+    # Define popup window for displaying round summary:
+    popup_display_game_summary = Toplevel(root)
+    popup_display_game_summary.title("Game Summary")
+    popup_display_game_summary.configure(bg="black")
+
+    # Define the size of the popup window:
+    popup_width = 450
+    popup_height = 300
+
+    # Get screen dimensions:
+    screen_width = popup_display_game_summary.winfo_screenwidth()
+    screen_height = popup_display_game_summary.winfo_screenheight()
+
+    # Calculate top-left x and y coordinates for centering
+    x = (screen_width // 2) - (popup_width // 2)
+    y = (screen_height // 2) - (popup_height // 2)
+
+    popup_display_game_summary.geometry(f"{popup_width}x{popup_height}+{x}+{y}")
+        
+    # Block interaction with the main window until this popup closes:
+    popup_display_game_summary.transient(root)
+    popup_display_game_summary.grab_set()
+
+    # Summarize the round results in a text string to display in the popup window:
+    game_summary_text = "End of Game Summary\n\n"
+
+        # Add a label to the popup window to display the round summary:
+    Label(
+        popup_display_game_summary,
+        text=game_summary_text,
+        fg="white",
+        bg="black",
+        font=(game_font, 14),
+        ).grid(row=0, column=0, padx=20, pady=20)
+
+    Button(popup_display_game_summary, text="Start a New Game", command=popup_display_game_summary.destroy, width=20).grid(padx=5,pady=5)
+
+######################################################################################################################################################################################
 
 def is_this_round_over ():
 
@@ -3119,7 +3162,27 @@ def is_this_round_over ():
         print ("This round is NOT over...")
         return False  
 
-###########################################################################################
+######################################################################################################################################################################################
+
+def is_this_game_over ():
+
+    global num_chalks_to_win
+    global num_chalks_dealer
+    global num_chalks_player
+
+    print ("\n Checking if game is over...")
+
+    if (num_chalks_dealer >= num_chalks_to_win) or (num_chalks_player >= num_chalks_to_win):
+
+        print ("This game is over...")
+        return True
+    
+    else:
+        print ("This game is NOT over...")
+        return False  
+
+######################################################################################################################################################################################
+    
 
 def refresh_round_summary ():
 
@@ -3181,7 +3244,6 @@ def refresh_round_summary ():
     game_point_summary_text.delete ("1.0", "end")
     game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
                                     '\n\n  Your chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
-
 
 ######################################################################################################################################################################################
 
@@ -3268,7 +3330,7 @@ def refresh_game_summary ():
     print (f"Number of chalks for player {num_chalks_player}")
 
     # Display the game summary in a popup window for the user to see:
-    popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer)
+    popup_display_round_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer)
 
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
