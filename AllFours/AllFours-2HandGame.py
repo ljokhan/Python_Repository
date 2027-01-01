@@ -70,7 +70,7 @@ global num_chalks_to_win
 global num_chalks_dealer
 global num_chalks_player
 
-num_chalks_to_win = 5
+num_chalks_to_win = 7
 num_chalks_dealer = 0
 num_chalks_player = 0
 
@@ -2446,8 +2446,8 @@ def popup_display_round_summary(my_highest_Trump_card_played, my_lowest_Trump_ca
 
 
     # Define the size of the popup window:
-    popup_width = 450
-    popup_height = 300
+    popup_width = 400
+    popup_height = 500
 
     # Get screen dimensions:
     screen_width = popup_display_round_summary.winfo_screenwidth()
@@ -2465,30 +2465,29 @@ def popup_display_round_summary(my_highest_Trump_card_played, my_lowest_Trump_ca
     popup_display_round_summary.grab_set()
 
     # Summarize the round results in a text string to display in the popup window:
-    round_summary_text = "Round Summary\n\n"
+    round_summary_text = "Round Summary\n\n\n"
 
     # Add the highest Trump card played by:
     if my_highest_Trump_card_played is None:
-        round_summary_text += "High card: None\n\n"
+        round_summary_text += "High card\n" + "----------------------\n" + "None\n\n"
     else:
-        round_summary_text += "High card: Played by " + (my_highest_Trump_card_played.highest_Trump_card_played_by.title() if my_highest_Trump_card_played.highest_Trump_card_played_by == "COMPUTER" else "You") \
+        round_summary_text += "High card\n" + "----------------------\n"
+        round_summary_text += "Played by " + (my_highest_Trump_card_played.highest_Trump_card_played_by.title() if my_highest_Trump_card_played.highest_Trump_card_played_by == "COMPUTER" else "You") \
                             + ", " + my_highest_Trump_card_played.card_name.replace("_"," ") + "\n\n"
 
     # Add the lowest Trump card played by:
     if my_lowest_Trump_card_played is None:
-        round_summary_text += "Low card: None\n\n"
+        round_summary_text += "Low card\n" + "----------------------\n" + "None\n\n"
     else:
-        round_summary_text += "Low card: Played by " + (my_lowest_Trump_card_played.lowest_Trump_card_played_by.title() if my_lowest_Trump_card_played.lowest_Trump_card_played_by == "COMPUTER" else "You") \
+        round_summary_text += "Low card\n" + "----------------------\n"
+        round_summary_text += "Played by " + (my_lowest_Trump_card_played.lowest_Trump_card_played_by.title() if my_lowest_Trump_card_played.lowest_Trump_card_played_by == "COMPUTER" else "You") \
                             + ", " + my_lowest_Trump_card_played.card_name.replace("_"," ") + "\n\n"
 
-    # Add the winner of game points:
+    # Add the winner of the Game point:
     if num_chalks_player > num_chalks_dealer:
-        round_summary_text += "Game: You had more points\n\n"
+        round_summary_text += "Game Point\n" + "----------------------\n" + "You captured more face cards*\n\n" + "(face cards are Ace, King, Queen, Jack and 10)\n\n"
     elif num_chalks_player < num_chalks_dealer:
-        round_summary_text += "Game: Computer had more points\n\n"
-
-    # Summarize the round results in a text string to display in the popup window:
-    #round_summary_text = "High card:" + "\n\n" + "Low card:" + "\n\n" + "Game:" + "\n\n" + "Pass Jack:" + "\n\n" + "Hang Jack:"
+        round_summary_text += "Game Point\n" + "----------------------\n" + "The Computer captured more face cards\n\n" + "(face cards are Ace, King, Queen, Jack and 10)\n\n"
 
     # Add a label to the popup window to display the round summary:
     Label(
@@ -2499,7 +2498,7 @@ def popup_display_round_summary(my_highest_Trump_card_played, my_lowest_Trump_ca
         font=(game_font, 14),
         ).grid(row=0, column=0, padx=20, pady=20)
 
-    Button(popup_display_round_summary, text="Continue to Next Round", command=popup_display_round_summary.destroy, width=20).grid(padx=5,pady=5)
+    Button(popup_display_round_summary, text="Continue", command=popup_display_round_summary.destroy, width=20).grid(padx=5,pady=5)
 
 ######################################################################################################################################################################################
 
@@ -2531,9 +2530,14 @@ def popup_display_end_of_game_summary():
     popup_display_game_summary.grab_set()
 
     # Summarize the round results in a text string to display in the popup window:
-    game_summary_text = "End of Game Summary\n\n"
+    game_summary_text = "Game Over\n\n"
 
-        # Add a label to the popup window to display the round summary:
+    if num_chalks_player > num_chalks_dealer:
+        game_summary_text += "You won the game! Congratulations!\n\n"
+    elif num_chalks_player < num_chalks_dealer:
+        game_summary_text += "Sorry the Computer won the game. Try again.\n\n"
+
+    # Add a label to the popup window to display the round summary:
     Label(
         popup_display_game_summary,
         text=game_summary_text,
@@ -3591,5 +3595,3 @@ hide_cards_6_to_12()
 
 # Start application:
 root.mainloop()
-
-
