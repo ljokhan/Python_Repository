@@ -657,7 +657,7 @@ def create_frames_and_buttons ():
     global game_point_summary_text
     game_point_summary_text = Text(frame_right_sidebar, width=5, height=5, wrap="word", background="black", foreground ="white", font=(game_font, 14))
     game_point_summary_text.grid (row=11, column=0, sticky="nsew", padx=20, pady=10, ipadx=7)
-    game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' +  '\n\n  Player chalks: ' )    
+    game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' +  '\n\n  Your chalks: ' )    
 
     # Create button to quit the application:
     image_raw = Image.open("./AllFours/Images/button_exit.png").resize((100, 25), Image.Resampling.LANCZOS)
@@ -3016,7 +3016,7 @@ def popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_car
     # Define popup window for displaying round summary:
     popup_display_round_summary = Toplevel(root)
     popup_display_round_summary.title("Round Summary")
-    popup_display_round_summary.geometry("600x300")
+    popup_display_round_summary.geometry("450x300")
     #popup_display_round_summary.configure(bg="#B50001")
     popup_display_round_summary.configure(bg="black")
 
@@ -3025,25 +3025,27 @@ def popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_car
     popup_display_round_summary.grab_set()
 
     # Summarize the round results in a text string to display in the popup window:
-    round_summary_text = ""
+    round_summary_text = "Round Summary\n\n"
 
     # Add the highest Trump card played by:
     if my_highest_Trump_card_played is None:
         round_summary_text += "High card: None\n\n"
     else:
-        round_summary_text += "High card: " + (my_highest_Trump_card_played.highest_Trump_card_played_by.title() if my_highest_Trump_card_played.highest_Trump_card_played_by == "COMPUTER" else "You") + "\n\n"
+        round_summary_text += "High card: Played by " + (my_highest_Trump_card_played.highest_Trump_card_played_by.title() if my_highest_Trump_card_played.highest_Trump_card_played_by == "COMPUTER" else "You") \
+                            + ", " + my_highest_Trump_card_played.card_name.replace("_"," ") + "\n\n"
 
     # Add the lowest Trump card played by:
     if my_lowest_Trump_card_played is None:
         round_summary_text += "Low card: None\n\n"
     else:
-        round_summary_text += "Low card: " + (my_lowest_Trump_card_played.lowest_Trump_card_played_by.title() if my_lowest_Trump_card_played.lowest_Trump_card_played_by == "COMPUTER" else "You") + "\n\n"
+        round_summary_text += "Low card: Played by " + (my_lowest_Trump_card_played.lowest_Trump_card_played_by.title() if my_lowest_Trump_card_played.lowest_Trump_card_played_by == "COMPUTER" else "You") \
+                            + ", " + my_lowest_Trump_card_played.card_name.replace("_"," ") + "\n\n"
 
     # Add the winner of game points:
     if num_chalks_player > num_chalks_dealer:
-        round_summary_text += "Game: You\n\n"
+        round_summary_text += "Game: You had more points\n\n"
     elif num_chalks_player < num_chalks_dealer:
-        round_summary_text += "Game: Computer\n\n"
+        round_summary_text += "Game: Computer had more points\n\n"
 
     # Summarize the round results in a text string to display in the popup window:
     #round_summary_text = "High card:" + "\n\n" + "Low card:" + "\n\n" + "Game:" + "\n\n" + "Pass Jack:" + "\n\n" + "Hang Jack:"
@@ -3162,7 +3164,7 @@ def refresh_round_summary ():
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
     game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
-                                    '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
+                                    '\n\n  Your chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
 
 
 ######################################################################################################################################################################################
@@ -3252,7 +3254,7 @@ def refresh_game_summary ():
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
     game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
-                                    '\n\n  Player chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
+                                    '\n\n  Your chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
 
     # Display the game summary in a popup window for the user to see:
     popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer)
