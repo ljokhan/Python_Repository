@@ -70,7 +70,7 @@ global num_chalks_to_win
 global num_chalks_dealer
 global num_chalks_player
 
-num_chalks_to_win = 7
+num_chalks_to_win = 5
 num_chalks_dealer = 0
 num_chalks_player = 0
 
@@ -1097,6 +1097,78 @@ def show_all_hands():
 
 ###########################################################################################
 
+def process_hand():
+
+    # Determine if it is the computer's turn to play a card: 
+    if not is_this_hand_over():
+        
+        # It is the computer's turn to play:
+        play_turn ('COMPUTER')
+
+    if is_this_hand_over():
+
+        calculate_points_this_round(determine_winner_of_this_hand())
+        
+        # Update the round summary with the results:
+        refresh_round_summary()
+    
+        # Determine who won this hand:
+        if determine_winner_of_this_hand() == 'COMPUTER':
+
+            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+            messagebox.showinfo("", "Computer won this hand!")
+            
+            # It is the computer's turn to play:
+            if not is_this_round_over():
+
+                print ("process_hand: Round is NOT over...")
+                # Clear the board for the next round of play:
+                clear_board_for_next_round()
+
+                # Computer won, so computer plays a turn:
+                play_turn ('COMPUTER') 
+
+                # Then Player 1 plays a turn:
+                play_turn ('PLAYER1')             
+            
+            elif is_this_round_over():
+                
+                refresh_game_summary()
+
+                if not is_this_game_over():
+                    print ("process_hand: Round is over and Game is NOT over...")
+
+                elif is_this_round_over() and is_this_game_over():
+                    print ("process_hand: Round is over and Game is over...")
+                    popup_display_end_of_game_summary()
+
+        elif determine_winner_of_this_hand() == 'PLAYER1':
+
+             # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
+            messagebox.showinfo("", "You won this hand! Play again.")
+
+            if not is_this_round_over ():
+
+                print ("Round is NOT over...")
+
+                # Clear the board for the next round of play:
+                clear_board_for_next_round()
+                
+                play_turn ('PLAYER1') 
+
+            elif is_this_round_over():
+            
+                refresh_game_summary()
+
+                if not is_this_game_over():
+                    print ("Round is over and Game is NOT over...")
+
+                elif is_this_game_over():
+                    print ("Round is over and Game is over...")
+                    popup_display_end_of_game_summary()   
+
+###########################################################################################
+
 def player_frame_card_0_click (event):
 
     print("Frame 0 was clicked")
@@ -1174,61 +1246,7 @@ def player_frame_card_0_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand! Play again.")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand ()
 
     print ("Exitings player_frame_card_0_click")
 
@@ -1311,61 +1329,7 @@ def player_frame_card_1_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand ()
 
     print ("Exitings player_frame_card_1_click")
     
@@ -1447,61 +1411,7 @@ def player_frame_card_2_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand ()
 
     print ("Exitings player_frame_card_2_click")
 
@@ -1583,61 +1493,7 @@ def player_frame_card_3_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand () 
 
     print ("Exitings player_frame_card_3_click")
 
@@ -1719,61 +1575,7 @@ def player_frame_card_4_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand ()    
 
     print ("Exitings player_frame_card_4_click")
 
@@ -1855,61 +1657,7 @@ def player_frame_card_5_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand ()
 
     print ("Exitings player_frame_card_5_click")
   
@@ -1991,61 +1739,7 @@ def player_frame_card_6_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand ()
 
     print ("Exitings player_frame_card_6_click")
 
@@ -2126,61 +1820,7 @@ def player_frame_card_7_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand()
 
     print ("Exitings player_frame_card_7_click")
 
@@ -2261,61 +1901,7 @@ def player_frame_card_8_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand()
 
     print ("Exitings player_frame_card_8_click")
 
@@ -2396,62 +1982,8 @@ def player_frame_card_9_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
+    process_hand()
     
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
-
     print ("Exitings player_frame_card_9_click")
 
 ###########################################################################################################################################    
@@ -2531,61 +2063,7 @@ def player_frame_card_10_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
-    
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
+    process_hand() 
 
     print ("Exitings player_frame_card_10_click")
 
@@ -2666,62 +2144,8 @@ def player_frame_card_11_click (event):
 
     show_board_hand()
 
-    # Determine if it is the computer's turn to play a card: 
-    if not is_this_hand_over():
-        
-        # It is the computer's turn to play:
-        play_turn ('COMPUTER')
-
-    if is_this_hand_over():
+    process_hand()
     
-        # Determine who won this hand:
-        if determine_winner_of_this_hand() == 'COMPUTER':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("", "Computer won this hand!")
-            
-            # It is the computer's turn to play:
-            if is_this_round_over():
-
-                refresh_game_summary()
-
-            elif not is_this_round_over():
-
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-
-                # Computer won, so computer plays a turn:
-                play_turn ('COMPUTER') 
-
-                # Then Player 1 plays a turn:
-                play_turn ('PLAYER1') 
-
-        elif determine_winner_of_this_hand() == 'PLAYER1':
-
-            calculate_points_this_round(determine_winner_of_this_hand())
-
-            # Update the round summary with the results:
-            refresh_round_summary()
-
-            # Now is the computer's turn to play a card, so move the card from the computer frame to the board:
-            messagebox.showinfo("!", "You won this hand!")
-
-            if is_this_round_over():
-                
-                refresh_game_summary()
-
-            elif not is_this_round_over ():
- 
-                # Clear the board for the next round of play:
-                clear_board_for_next_round()
-                
-                play_turn ('PLAYER1') 
-
     print ("Exitings player_frame_card_110_click")
 
 ###########################################################################################################################################
@@ -3171,6 +2595,7 @@ def is_this_game_over ():
     global num_chalks_player
 
     print ("\n Checking if game is over...")
+    print (f"Number of chalks to win: {num_chalks_to_win}, Number of chalks for dealer: {num_chalks_dealer}, Number of chalks for player: {num_chalks_player}")
 
     if (num_chalks_dealer >= num_chalks_to_win) or (num_chalks_player >= num_chalks_to_win):
 
