@@ -3016,10 +3016,26 @@ def popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_car
     # Define popup window for displaying round summary:
     popup_display_round_summary = Toplevel(root)
     popup_display_round_summary.title("Round Summary")
-    popup_display_round_summary.geometry("450x300")
+    #popup_display_round_summary.geometry("450x300")
     #popup_display_round_summary.configure(bg="#B50001")
     popup_display_round_summary.configure(bg="black")
 
+
+    # Define the size of the popup window:
+    popup_width = 450
+    popup_height = 300
+
+    # Get screen dimensions:
+    screen_width = popup_display_round_summary.winfo_screenwidth()
+    screen_height = popup_display_round_summary.winfo_screenheight()
+
+    # Calculate top-left x and y coordinates for centering
+    x = (screen_width // 2) - (popup_width // 2)
+    y = (screen_height // 2) - (popup_height // 2)
+
+    #popup_display_round_summary.geometry(f"{popup_width}x{popup_height}")
+    popup_display_round_summary.geometry(f"{popup_width}x{popup_height}+{x}+{y}")
+        
     # Block interaction with the main window until this popup closes:
     popup_display_round_summary.transient(root)
     popup_display_round_summary.grab_set()
@@ -3975,17 +3991,17 @@ def resize_Trump_card_image (card):
 
 ###########################################################################################
 
-def custom_message_box():
+#def custom_message_box():
 
-    popup = Toplevel (root)
-    popup.title ("")
-    popup.geometry ("400x50")
+    #popup = Toplevel (root)
+    #popup.title ("")
+    #popup.geometry ("400x50")
 
-    popup.transient(root)
-    popup.grab_set()
+    #popup.transient(root)
+    #popup.grab_set()
 
-    entry = Entry (popup)
-    entry.pack(pady=5)
+    #entry = Entry (popup)
+    #entry.pack(pady=5)
 
 ###########################################################################################
 
