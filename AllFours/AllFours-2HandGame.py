@@ -3251,13 +3251,13 @@ def refresh_game_summary ():
     print (f"Number of chalks for dealer {num_chalks_dealer}")
     print (f"Number of chalks for player {num_chalks_player}")
 
+    # Display the game summary in a popup window for the user to see:
+    popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer)
+
     # Delete current contents of text box and recreate the latest game summary:
     game_point_summary_text.delete ("1.0", "end")
     game_point_summary_text.insert ("1.0",'\n  Computer chalks: ' + format_num_chalks_for_display(num_chalks_dealer) + \
                                     '\n\n  Your chalks: ' + format_num_chalks_for_display(num_chalks_player)   ) 
-
-    # Display the game summary in a popup window for the user to see:
-    popup_display_game_summary(my_highest_Trump_card_played, my_lowest_Trump_card_played, num_chalks_player, num_chalks_dealer)
 
 ######################################################################################################################################################################################
 
