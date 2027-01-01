@@ -3460,11 +3460,9 @@ def kick_trump_card (player_or_computer):
     global is_computer_dealer
 
     # Inform user showing who is the dealer:
-    user_message.configure(text = ("Computer kicked a card..." if is_computer_dealer else "You are the dealer...")) 
+    user_message.configure(text = ("The Computer is dealing..." if is_computer_dealer else "You are dealing...")) 
 
-    # When players turn to kick, allow them to hit enter:
-    if not is_computer_dealer:
-        messagebox.showinfo ("","Hit enter to kick your card...")
+    messagebox.showinfo ("","Click to begin dealing...")
 
     # Pick a random card:
     one_card = random.choice(deck_of_cards)
@@ -3483,36 +3481,36 @@ def kick_trump_card (player_or_computer):
         # Assign points for kicking any Ace, 6 or Jack:
         if trump_card[0].card_value == 14:
             num_chalks_player += 1
-            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "You kicked an Ace for 1 chalk!")))
+            user_message.configure(text = (user_message.cget("text") + "You kicked an Ace for 1 chalk!"))
 
         elif trump_card[0].card_value == 6:
             num_chalks_player += 2
-            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + "You kicked a 6 for 2 chalks!")))
+            user_message.configure(text = (user_message.cget("text") + "You kicked a 6 for 2 chalks!"))
 
         elif trump_card[0].card_value == 11:
             num_chalks_player += 3
-            root.after(1500, lambda:  user_message.configure(text = (user_message.cget("text") + "You kicked a Jack for 3 chalks!")))
+            user_message.configure(text = (user_message.cget("text") + "You kicked a Jack for 3 chalks!"))
 
         else: 
-            root.after(1500, lambda: user_message.configure(text = (user_message.cget("text") + trump_card[0].card_suit + " is Trump!")))
+            user_message.configure(text = (user_message.cget("text") + trump_card[0].card_suit + " is Trump!"))
 
     elif is_computer_dealer:
 
         # Assign points for kicking any Ace, 6 or Jack:
         if trump_card[0].card_value == 14:
             num_chalks_dealer += 1
-            root.after(1500, lambda: user_message.configure(text = ("Computer kicked an Ace for 1 chalk! Your turn to play!")))
+            user_message.configure(text = ("Computer kicked an Ace for 1 chalk! Your turn to play!"))
 
         elif trump_card[0].card_value == 6:
             num_chalks_dealer += 2
-            root.after(1500, lambda: user_message.configure(text = ("Computer kicked a 6 for 2 chalks! Your turn to play!")))
+            user_message.configure(text = ("Computer kicked a 6 for 2 chalks! Your turn to play!"))
 
         elif trump_card[0].card_value == 11:
             num_chalks_dealer += 3
-            root.after(1500, lambda: user_message.configure(text = ("Computer kicked a Jack for 3 chalks! Your turn to play!")))
+            user_message.configure(text = ("Computer kicked a Jack for 3 chalks! Your turn to play!"))
 
         else: 
-            root.after(1500, lambda: user_message.configure(text = (trump_card[0].card_suit + " is Trump! Your turn to play!")))
+            user_message.configure(text = (trump_card[0].card_suit + " is Trump! Your turn to play!"))
 
     # Place the trump card in its frame:
     my_image = resize_Trump_card_image (trump_card[0].card_name)
@@ -4016,4 +4014,5 @@ hide_cards_6_to_12()
 
 # Start application:
 root.mainloop()
+
 
