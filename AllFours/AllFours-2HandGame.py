@@ -139,9 +139,8 @@ def create_application ():
 
 def display_splash_page():
 
-    # Displays a popup window with a splash page which describes the game and how to play it. The user can click a button to start the game or exit the application.
+    # Displays a splash page which introduces this game and explains the objective. Also, the user can click a button to start the game or exit the application.
 
-    # Define popup window for displaying round summary:
     popup_display_splash_page = Toplevel(root)
     popup_display_splash_page.title("All-Fours Game")
     popup_display_splash_page.configure(bg="black")
@@ -150,26 +149,12 @@ def display_splash_page():
     # Block interaction with the main window until this popup closes:
     popup_display_splash_page.transient(root)
     popup_display_splash_page.grab_set()
-
-    # Define the size of the popup window:
-    #popup_width = 1200
-    #popup_height = 800
-
-    # Get screen dimensions:
-    #screen_width = popup_display_splash_page.winfo_screenwidth()
-    #screen_height = popup_display_splash_page.winfo_screenheight()
-
-    # Calculate top-left x and y coordinates for centering
-    #x = (screen_width // 2) - (popup_width // 2)
-    #y = (screen_height // 2) - (popup_height // 2)
-
-    #popup_display_splash_page.geometry(f"{popup_width}x{popup_height}+{x}+{y}")
-        
-    # Load the background image with Pillow (supports PNG, JPG, etc.)
+       
+    # Load a wallpaper background image with Pillow:
     pil_img = Image.open("./AllFours/Images/background_splash_page.jpg")
     bg_img = ImageTk.PhotoImage(pil_img)
     
-    # Stretch the background label across the entire frame:
+    # Stretch the wallpaper across the entire frame:
     bg_label = Label(popup_display_splash_page, image=bg_img)
     bg_label.image = bg_img  # Keep a reference to prevent garbage collection
     bg_label.place(x=0, y=0, relwidth=1, relheight=1)
@@ -179,11 +164,11 @@ def display_splash_page():
 
     splash_page_content_2 = "The National Card Game of Trinidad & Tobago!"
 
-    splash_page_content_3 = "\nAll-Fours is the National Card Game of Trinidad & Tobago. \n\n"
+    splash_page_content_3 = "All-Fours is the National Card Game of Trinidad & Tobago. \n\n"
     splash_page_content_3 += "It is played with a standard deck of 52 cards and is typically played by 2, 3, or 4 players.\n\n"
-    splash_page_content_3 += "This game is a one-player game where you play against the computer.\n"
+    splash_page_content_3 += "This game is a one-player game where you play against the computer."
 
-    splash_page_content_4 = "\nThe objective of the game is to earn 14 chalks (or 14 points).\n\n "
+    splash_page_content_4 = "The objective of the game is to earn 14 chalks (or 14 points).\n\n "
     splash_page_content_4 += "Points are earned at the end of each round in various ways:\n\n"
     splash_page_content_4 += "(1) Having the highest card in a suit\n"
     splash_page_content_4 += "(2) Having the lowest card in a suit\n"
@@ -191,7 +176,7 @@ def display_splash_page():
     splash_page_content_4 += "(4) Capturing the other player's Jack\n"
     splash_page_content_4 += "(5) Preventing your Jack from capture\n"
     splash_page_content_4 += "(6) Dealer kicks any Ace, Jack or 6 card\n\n"
-    splash_page_content_4 += "** Face cards are Ace, King, Queen, Jack & 10 **\n"
+    splash_page_content_4 += "** Face cards are Ace, King, Queen, Jack & 10 **"
      
     # Add a label to the popup window to display the content:
     Label(
@@ -200,7 +185,7 @@ def display_splash_page():
         fg="white",
         bg="black",
         font=(game_font, 30),
-        ).grid(row=0, column=0, padx=480, pady=5, ipadx=5, ipady=5)
+        ).grid(row=0, column=0, padx=500, pady=0, ipadx=30, ipady=4)
 
     Label(
         popup_display_splash_page,
@@ -209,37 +194,37 @@ def display_splash_page():
         bg="black",
         font=(game_font, 18),
         ).grid(row=1, column=0, padx=480, pady=0, ipadx=5, ipady=5)
-
+    
+    
     Label(
         popup_display_splash_page,
         text=splash_page_content_3,
         fg="white",
         bg="black",
         font=(game_font, 14),
-        ).grid(row=3, column=0, padx=250, pady=20, ipadx=5, ipady=5)
-
+        ).grid(row=3, column=0, padx=250, pady=20, ipadx=20, ipady=20)
+    
     Label(
         popup_display_splash_page,
         text=splash_page_content_4,
         fg="white",
         bg="black",
         font=(game_font, 14),
-        ).grid(row=4, column=0, padx=250, pady=20, ipadx=5, ipady=5)
-
+        ).grid(row=4, column=0, padx=250, pady=5, ipadx=20, ipady=20)
+    
     # Create button for starting a new game:
     image_raw = Image.open("./AllFours/Images/button_start_new_game_brown.png").resize((160, 30), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
-    button_start_game = Button(popup_display_splash_page, image=image_resized, command=popup_display_splash_page.destroy, borderwidth=3, highlightthickness=0, cursor="hand2"    )
+    button_start_game = Button(popup_display_splash_page, image=image_resized, command=popup_display_splash_page.destroy, borderwidth=2, highlightthickness=2, cursor="hand2"    )
     button_start_game.image = image_resized
-    button_start_game.grid(padx=3,pady=3)
+    button_start_game.grid(row=5, column=0, padx=250, pady=5, ipadx=0, ipady=0)
 
     # Create button for exiting game:
     image_raw = Image.open("./AllFours/Images/button_exit_game_brown.png").resize((160, 30), Image.Resampling.LANCZOS)
     image_resized = ImageTk.PhotoImage(image_raw)
-    button_quit_game = Button(popup_display_splash_page, image=image_resized, command=root.destroy, borderwidth=3, highlightthickness=0, cursor="hand2"    )
+    button_quit_game = Button(popup_display_splash_page, image=image_resized, command=root.destroy, borderwidth=2, highlightthickness=2, cursor="hand2"    )
     button_quit_game.image = image_resized
-    button_quit_game.grid(padx=3,pady=3)
-    
+    button_quit_game.grid(row=6, column=0, padx=250, pady=0, ipadx=0, ipady=0)
     
 #####################################################################################################################################################################
 
