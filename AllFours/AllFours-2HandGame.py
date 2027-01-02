@@ -175,32 +175,56 @@ def display_splash_page():
     bg_label.place(x=0, y=0, relwidth=1, relheight=1)
 
     # Define the content for the splash page:
-    splash_page_content_1 = "Welcome to All-Fours\n\nThe National Card Game of Trinidad & Tobago!"
+    splash_page_content_1 = "Welcome to All-Fours"
 
-    '''
-    splash_page_content += "-----------------------------------------------------------------------------------------------------------------------------\n\n"
-    splash_page_content += "All-Fours is the National Card Game of Trinidad & Tobago. \n\n"
-    splash_page_content += "It is played with a standard deck of 52 cards and is typically played by 2-4 players.\n\n"
-    splash_page_content += "The objective of the game is to be the first player (or team) to reach a predetermined number of points, usually 14.\n\n "
-    splash_page_content += "Points are awarded at the end of each round in various ways:\n"
-    splash_page_content += "-------------------------------------------------------------------------\n"
-    splash_page_content += "(1) Having the highest card in a suit\n"
-    splash_page_content += "(2) Having the lowest card in a suit\n"
-    splash_page_content += "(3) Capturing the most 'Face' cards**\n"
-    splash_page_content += "(4) Capturing the other player's Jack\n"
-    splash_page_content += "(5) Preventing your Jack from capture\n"
-    splash_page_content += "(6) Dealer kicks any Ace, Jack or 6 card\n\n"
-    splash_page_content += "** Face cards are Ace, King, Queen, Jack & 10 **\n"
-    '''
- 
+    splash_page_content_2 = "The National Card Game of Trinidad & Tobago!"
+
+    splash_page_content_3 = "\nAll-Fours is the National Card Game of Trinidad & Tobago. \n\n"
+    splash_page_content_3 += "It is played with a standard deck of 52 cards and is typically played by 2, 3, or 4 players.\n\n"
+    splash_page_content_3 += "This game is a one-player game where you play against the computer.\n"
+
+    splash_page_content_4 = "\nThe objective of the game is to earn 14 chalks (or 14 points).\n\n "
+    splash_page_content_4 += "Points are earned at the end of each round in various ways:\n\n"
+    splash_page_content_4 += "(1) Having the highest card in a suit\n"
+    splash_page_content_4 += "(2) Having the lowest card in a suit\n"
+    splash_page_content_4 += "(3) Capturing the most 'Face' cards**\n"
+    splash_page_content_4 += "(4) Capturing the other player's Jack\n"
+    splash_page_content_4 += "(5) Preventing your Jack from capture\n"
+    splash_page_content_4 += "(6) Dealer kicks any Ace, Jack or 6 card\n\n"
+    splash_page_content_4 += "** Face cards are Ace, King, Queen, Jack & 10 **\n"
+     
     # Add a label to the popup window to display the content:
     Label(
         popup_display_splash_page,
         text=splash_page_content_1,
         fg="white",
         bg="black",
+        font=(game_font, 30),
+        ).grid(row=0, column=0, padx=480, pady=5, ipadx=5, ipady=5)
+
+    Label(
+        popup_display_splash_page,
+        text=splash_page_content_2,
+        fg="white",
+        bg="black",
         font=(game_font, 18),
-        ).grid(row=0, column=0, padx=480, pady=50, ipadx=10, ipady=10)
+        ).grid(row=1, column=0, padx=480, pady=0, ipadx=5, ipady=5)
+
+    Label(
+        popup_display_splash_page,
+        text=splash_page_content_3,
+        fg="white",
+        bg="black",
+        font=(game_font, 14),
+        ).grid(row=3, column=0, padx=250, pady=20, ipadx=5, ipady=5)
+
+    Label(
+        popup_display_splash_page,
+        text=splash_page_content_4,
+        fg="white",
+        bg="black",
+        font=(game_font, 14),
+        ).grid(row=4, column=0, padx=250, pady=20, ipadx=5, ipady=5)
 
     # Create buttons for starting the game or exiting:
     Button(popup_display_splash_page, text="Start game", command=popup_display_splash_page.destroy, width=20).grid(padx=5,pady=5)
