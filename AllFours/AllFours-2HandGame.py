@@ -204,7 +204,7 @@ def display_splash_page():
 
     # Create buttons for starting the game or exiting:
     Button(popup_display_splash_page, text="Start game", command=popup_display_splash_page.destroy, width=20).grid(padx=5,pady=5)
-    Button(popup_display_splash_page, text="No thanks, exit game", command=popup_display_splash_page.destroy, width=20).grid(padx=5,pady=5)
+    Button(popup_display_splash_page, text="No thanks, exit game", command=quit_game, width=20).grid(padx=5,pady=5)
 
 #####################################################################################################################################################################
 
