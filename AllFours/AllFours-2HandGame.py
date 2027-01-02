@@ -137,6 +137,77 @@ def create_application ():
 
 ###########################################################################################
 
+def display_splash_page():
+
+    # Displays a popup window with a splash page which describes the game and how to play it. The user can click a button to start the game or exit the application.
+
+    # Define popup window for displaying round summary:
+    popup_display_splash_page = Toplevel(root)
+    popup_display_splash_page.title("All-Fours Game")
+    popup_display_splash_page.configure(bg="black")
+    popup_display_splash_page.attributes('-fullscreen', True) 
+
+    # Block interaction with the main window until this popup closes:
+    popup_display_splash_page.transient(root)
+    popup_display_splash_page.grab_set()
+
+    # Define the size of the popup window:
+    #popup_width = 1200
+    #popup_height = 800
+
+    # Get screen dimensions:
+    #screen_width = popup_display_splash_page.winfo_screenwidth()
+    #screen_height = popup_display_splash_page.winfo_screenheight()
+
+    # Calculate top-left x and y coordinates for centering
+    #x = (screen_width // 2) - (popup_width // 2)
+    #y = (screen_height // 2) - (popup_height // 2)
+
+    #popup_display_splash_page.geometry(f"{popup_width}x{popup_height}+{x}+{y}")
+        
+    # Load the background image with Pillow (supports PNG, JPG, etc.)
+    pil_img = Image.open("./AllFours/Images/background_splash_page.jpg")
+    bg_img = ImageTk.PhotoImage(pil_img)
+    
+    # Stretch the background label across the entire frame:
+    bg_label = Label(popup_display_splash_page, image=bg_img)
+    bg_label.image = bg_img  # Keep a reference to prevent garbage collection
+    bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+    # Define the content for the splash page:
+    splash_page_content_1 = "Welcome to All-Fours, the National Card Game of Trinidad & Tobago!\n"
+
+    '''
+    splash_page_content += "-----------------------------------------------------------------------------------------------------------------------------\n\n"
+    splash_page_content += "All-Fours is the National Card Game of Trinidad & Tobago. \n\n"
+    splash_page_content += "It is played with a standard deck of 52 cards and is typically played by 2-4 players.\n\n"
+    splash_page_content += "The objective of the game is to be the first player (or team) to reach a predetermined number of points, usually 14.\n\n "
+    splash_page_content += "Points are awarded at the end of each round in various ways:\n"
+    splash_page_content += "-------------------------------------------------------------------------\n"
+    splash_page_content += "(1) Having the highest card in a suit\n"
+    splash_page_content += "(2) Having the lowest card in a suit\n"
+    splash_page_content += "(3) Capturing the most 'Face' cards**\n"
+    splash_page_content += "(4) Capturing the other player's Jack\n"
+    splash_page_content += "(5) Preventing your Jack from capture\n"
+    splash_page_content += "(6) Dealer kicks any Ace, Jack or 6 card\n\n"
+    splash_page_content += "** Face cards are Ace, King, Queen, Jack & 10 **\n"
+    '''
+ 
+    # Add a label to the popup window to display the content:
+    Label(
+        popup_display_splash_page,
+        text=splash_page_content_1,
+        fg="white",
+        bg="black",
+        font=(game_font, 18),
+        ).grid(row=0, column=0, padx=20, pady=20)
+
+    # Create buttons for starting the game or exiting:
+    Button(popup_display_splash_page, text="Start game", command=popup_display_splash_page.destroy, width=20).grid(padx=5,pady=5)
+    Button(popup_display_splash_page, text="No thanks, exit game", command=popup_display_splash_page.destroy, width=20).grid(padx=5,pady=5)
+
+#####################################################################################################################################################################
+
 def hide_cards_6_to_12():
 
     # Hide Player cards 7-12. They are only used when a player "begs" and receives 6 additional cards:
@@ -2422,8 +2493,11 @@ def is_this_hand_over ():
         # Refresh the game summary with the results:
         refresh_round_summary()
 
-        # Turn on the shuffle button:
-        shuffle_button.grid()
+        # Turn off the shuffle button:
+        shuffle_button.grid_remove()
+
+        # Turn off the Beg button after the 1st hand. You can only beg once per round:
+        beg_button.grid_remove()
         
         return True
     
@@ -3586,6 +3660,9 @@ def start_new_round():
 
 # Create  "All Four"s game application:
 create_application()
+
+# Create a splash page to display the rules of the game before starting play:
+display_splash_page()
 
 # Create frames to hold the cards:
 create_frames_and_buttons()
