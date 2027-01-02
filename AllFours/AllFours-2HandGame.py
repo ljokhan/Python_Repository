@@ -175,7 +175,7 @@ def display_splash_page():
     bg_label.place(x=0, y=0, relwidth=1, relheight=1)
 
     # Define the content for the splash page:
-    splash_page_content_1 = "Welcome to All-Fours, the National Card Game of Trinidad & Tobago!\n"
+    splash_page_content_1 = "Welcome to All-Fours\n\nThe National Card Game of Trinidad & Tobago!"
 
     '''
     splash_page_content += "-----------------------------------------------------------------------------------------------------------------------------\n\n"
@@ -200,7 +200,7 @@ def display_splash_page():
         fg="white",
         bg="black",
         font=(game_font, 18),
-        ).grid(row=0, column=0, padx=20, pady=20)
+        ).grid(row=0, column=0, padx=480, pady=50, ipadx=10, ipady=10)
 
     # Create buttons for starting the game or exiting:
     Button(popup_display_splash_page, text="Start game", command=popup_display_splash_page.destroy, width=20).grid(padx=5,pady=5)
