@@ -226,10 +226,21 @@ def display_splash_page():
         font=(game_font, 14),
         ).grid(row=4, column=0, padx=250, pady=20, ipadx=5, ipady=5)
 
-    # Create buttons for starting the game or exiting:
-    Button(popup_display_splash_page, text="Start game", command=popup_display_splash_page.destroy, width=20).grid(padx=5,pady=5)
-    Button(popup_display_splash_page, text="No thanks, exit game", command=quit_game, width=20).grid(padx=5,pady=5)
+    # Create button for starting a new game:
+    image_raw = Image.open("./AllFours/Images/button_start_new_game_brown.png").resize((160, 30), Image.Resampling.LANCZOS)
+    image_resized = ImageTk.PhotoImage(image_raw)
+    button_start_game = Button(popup_display_splash_page, image=image_resized, command=popup_display_splash_page.destroy, borderwidth=3, highlightthickness=0, cursor="hand2"    )
+    button_start_game.image = image_resized
+    button_start_game.grid(padx=3,pady=3)
 
+    # Create button for exiting game:
+    image_raw = Image.open("./AllFours/Images/button_exit_game_brown.png").resize((160, 30), Image.Resampling.LANCZOS)
+    image_resized = ImageTk.PhotoImage(image_raw)
+    button_quit_game = Button(popup_display_splash_page, image=image_resized, command=root.destroy, borderwidth=3, highlightthickness=0, cursor="hand2"    )
+    button_quit_game.image = image_resized
+    button_quit_game.grid(padx=3,pady=3)
+    
+    
 #####################################################################################################################################################################
 
 def hide_cards_6_to_12():
